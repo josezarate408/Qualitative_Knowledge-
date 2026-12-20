@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Writing the qualitative report</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'4.1', level:3, title:'Writing the qualitative report',
+question:`Quotes, or claims?`,
+intro:`<p>A first draft of a Puentes findings section is three pages of student quotes, one after another, with a sentence of introduction. Another draft is three pages of the researcher's interpretation, with no quotes at all.</p>
+<p>Neither convinces a reader. Good qualitative writing balances <b>description</b> (the evidence) and <b>analysis</b> (what it means).</p>`,
+predict:{q:`what should a findings paragraph lead with?`, options:[`A powerful quote`,`An analytic claim, then the evidence that supports it`], answer:1,
+ go:`Write a findings paragraph for one category from the coding lab, then compare it with an expert version.`,
+ reveal:`Lead with the claim (the category and what it means), support it with selected evidence from more than one participant, interpret the evidence, and connect back to the question. Quotes illustrate; they don't argue on their own.`},
+lab:{type:'reveal', key:'find_para', label:'Findings paragraph draft', lesson:'4.1', rows:7,
+ prompt:`Category: <b>Culturally familiar words as an opening.</b> Write a findings paragraph using any of these excerpts (and the Itzel interview from 3.1). Lead with a claim; integrate short quotes; interpret.`,
+ material:`<div class="quote">Itzel: "Ms. Reyes talked about nervios… and I was like, wait, my mom has that." / "It made it feel less like being crazy and more like something that happens to people, like in our family too." / "I told my mom about the class. Not about me, just the class."<br>Marco: "When she said 'ansiedad' in Spanish it hit different. In English it sounds like a diagnosis."<br>Daniela: "My dad laughed at 'mental health' but when I said 'estrés' he was like, oh yeah, that."</div>`,
+ placeholder:'Students described culturally familiar language as...',
+ expert:`<p><b>Culturally familiar words as an opening.</b> For many students, the unit's use of culturally familiar terms for distress transformed what had seemed like a private failing into a shared, nameable experience. When Ms. Reyes introduced <i>nervios</i> and <i>ataques de nervios</i>, Itzel recognized her mother's experience and concluded that distress was "something that happens to people, like in our family too." Familiar words also seemed to lower the stakes of talking: Marco noted that <i>ansiedad</i> in Spanish "hit different" from the clinical-sounding English term, and Daniela's father dismissed "mental health" but readily accepted <i>estrés</i>. Notably, students used this language to open indirect conversations at home. Itzel told her mother "about the class. Not about me," a disclosure that protected the family while testing whether the topic was safe. Culturally familiar vocabulary thus functioned less as new knowledge than as a bridge, legitimizing distress within family frames and creating low-risk openings for help-seeking.</p><p class="small mute">Notice: claim first; evidence from three participants; short, integrated quotes; interpretation ("functioned less as… than as a bridge"); a link back to help-seeking.</p>`},
+ideaTitle:`Preparing, structuring and writing the report`,
+idea:`<h3>Prepare</h3>
+<ul><li><b>Audience:</b> who will read it (committee, journal, practitioners, participants, policymakers)? It changes emphasis, length and style.</li>
+<li><b>Focus:</b> what is the report's central message? It should be stateable in a sentence.</li>
+<li><b>Outline:</b> sort data and categories into an outline before drafting. Then just start writing; it's part of the thinking.</li></ul>
+<h3>Contents of a report</h3>
+<p>Typical sections: introduction and problem; literature and framework; <b>methodology</b> (design, sample, data collection, analysis, trustworthiness, researcher position); <b>findings</b>; discussion, implications and recommendations. Findings are often organized by category, with a figure or table showing how the categories relate.</p>
+<h3>Description vs. analysis</h3>
+<p>Readers need enough concrete description (quotes, field notes, vignettes) to see the evidence, and enough analysis to know what it means. A common guide is to weight the findings toward analysis supported by description; too much description leaves interpretation to the reader, too little leaves claims unsupported.</p>
+<p><b>Presenting evidence:</b> lead with the claim; draw quotes from several participants; keep quotes short and integrated; describe the participants and setting so readers can judge transferability.</p>
+<h3>Dissemination</h3>
+<p>Theses, journal articles, practitioner pieces, presentations, policy briefs, and reports for participants and the community each need different lengths and emphases. Case study reports often include a vignette or portrait of the case before cross-case findings.</p>`,
+terms:[[`Vignette`,`A short, vivid narrative portrait of a scene, person or event.`],[`Findings`,`The categories or themes, with evidence, that answer the research question.`],[`Discussion`,`Interprets findings in light of the literature and draws implications.`]],
+doit:{title:`Outline your report`,
+ fields:[
+ {key:'rep_audience', label:'Primary audience', short:true, placeholder:'Dissertation committee; later, school counselors'},
+ {key:'rep_focus', label:'Central message in one sentence', short:true},
+ {key:'rep_outline', label:'Findings outline: one category per line, with the 2–3 strongest pieces of evidence', rows:6},
+ {key:'rep_implications', label:'Implications for practice or policy (2–3)', rows:3}],
+ template:`<b>Audience:</b> {{rep_audience}}<br><b>Central message:</b> {{rep_focus}}<br><b>Findings:</b><br>{{rep_outline}}<br><b>Implications:</b><br>{{rep_implications}}`},
+practice:[
+ {q:`A findings paragraph that is only quotes is weak because…`, o:[`Quotes are unreliable`,`It leaves interpretation to the reader`,`It's too short`], a:1, w:`Make the analytic claim explicit.`},
+ {q:`Where do participant and setting descriptions help most?`, o:['Transferability','Sample size','Reliability coefficients'], a:0, w:`Readers judge fit to their context.`},
+ {q:`For a school board, the best format is probably…`, o:['A 200-page dissertation','A short brief with key findings and recommendations'], a:1, w:`Fit the audience.`},
+ {q:`The best order within a findings paragraph is…`, o:['Quote, quote, quote','Claim, evidence, interpretation'], a:1, w:`Lead with the claim.`},
+ {q:`Evidence for a category should come from…`, o:['One vivid participant','Several participants, where possible'], a:1, w:`Shows the pattern, not an anecdote.`},
+ {q:`Before drafting, it helps most to…`, o:['Choose fonts','Decide audience and focus and outline'], a:1, w:`Preparation shapes everything.`}],
+quiz:[
+ {q:`The focus of a report is…`, o:[`Its central message`,`Its page length`,`Its citation style`], a:0, w:`Stateable in one sentence.`},
+ {q:`Findings sections are usually organized by…`, o:['Participant','Category or theme','Interview date'], a:1, w:`Evidence nests under each category.`},
+ {q:`Too much description and too little analysis…`, o:[`Is ideal`,`Leaves the reader to do the interpretation`], a:1, w:`Balance is the goal.`}],
+defend:[
+ {q:`Why did you organize findings by category rather than by participant?`, a:`Because my question is about patterns in how students make sense of help-seeking. Organizing by category shows each pattern across participants; brief participant profiles at the start give readers the context of each voice.`},
+ {q:`How did you choose which quotes to include?`, a:`Quotes that best illustrate the category's meaning, drawn from several participants, including at least one that complicates the category. I kept them short and integrated, and my audit trail shows the full set of supporting excerpts.`},
+ {q:`What are the implications for practice?`, a:`Using culturally familiar language for distress, reducing the visibility of help-seeking (e.g., private sign-in), bilingual staffing, and recognizing extended-family "bridge adults" as part of the help-seeking pathway.`}],
+read:`Merriam (2009), Chapter 10: "Writing qualitative research reports" — preparing to write, contents of the report, placement of components, description and analysis, and disseminating the report.`,
+next:['4.2 Your methodology section','4-2-methods-section.html']
+});
+</script>
+</body></html>

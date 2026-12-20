@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My research notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--soft:light-dark(#f3f4f7,#1b1e25);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5b6070,#a2a8b6);--line:light-dark(#dfe2e8,#2c313b);--c:#0f8f7e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5rem}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:28px;margin-top:2rem}
+a{color:var(--c)}
+.band{background:var(--c);color:#fff}.band div{max-width:860px;margin:0 auto;padding:34px 18px}
+.band a{color:#fff}.band p{opacity:.92;max-width:60ch}
+main{max-width:860px;margin:0 auto;padding:10px 18px 80px}
+code{font-family:"JetBrains Mono",monospace;font-size:14px;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:12px;background:var(--c);color:#fff;text-decoration:none;font-weight:600;margin:6px 8px 6px 0}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.design{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.design div{background:var(--soft);border-radius:14px;padding:14px}
+.design b{display:block;font:600 26px/1.1 Newsreader,serif}.design span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}}
+</style>
+</head>
+<body>
+<div class="band" style="--c:#7a5af0;background:#7a5af0"><div><h1>My research notebook</h1><p>Everything you write in the "Do it" sections, the coding lab and "Explain it back," gathered in one place and assembled into a draft proposal. Saved in this browser only: download it or back it up.</p></div></div>
+<main>
+<div id="bar"></div>
+<div id="nb"></div>
+</main>
+<style>
+.nbsec{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0}
+.nbsec h2{margin-top:0;font-size:24px}
+.ent{margin:12px 0}.ent .k{font-size:13px;font-weight:600;color:var(--mute)}.ent .v{white-space:pre-wrap;font:17px/1.55 Newsreader,Georgia,serif}
+.empty{background:var(--soft);border-radius:14px;padding:16px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+label.btn{cursor:pointer}
+</style>
+<script src="assets/shell.js"></script><script>Shell({prefix:"",current:"notebook",pager:false,title:"My research notebook"})</script>
+<script>
+(function(){
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const flat=[];(window.TOC||[]).forEach(l=>l[3].forEach(m=>flat.push(m)));
+const F=get('qk-fields',{}),M=get('qk-meta',{}),C=get('qk-coding',{seg:{},cats:[],assign:{},memos:{}});
+const byLesson=id=>Object.keys(M).filter(k=>M[k].lesson===id&&(F[k]||'').trim());
+let html='',md=`# My qualitative research notebook\n\n_Exported ${new Date().toLocaleDateString()}_\n`;
+flat.forEach(([id,title])=>{const ks=byLesson(id);const cat=id==='3.1'&&C.cats&&C.cats.length;if(!ks.length&&!cat)return;
+ html+=`<section class="nbsec"><h2>${id} ${esc(title)}</h2>`;md+=`\n## ${id} ${title}\n`;
+ ks.forEach(k=>{html+=`<div class="ent"><div class="k">${esc(M[k].label)}</div><div class="v">${esc(F[k])}</div></div>`;md+=`\n**${M[k].label}**\n\n${F[k].trim()}\n`});
+ if(cat){html+=`<div class="ent"><div class="k">Coding lab categories</div>`;md+=`\n### Coding lab categories\n`;
+  C.cats.forEach(c=>{const codes=Object.keys(C.assign).filter(k=>C.assign[k]===c);html+=`<div class="v"><b>${esc(c)}</b>: ${esc(codes.join('; ')||'—')}${C.memos[c]?`<br><i>${esc(C.memos[c])}</i>`:''}</div>`;md+=`\n- **${c}**: ${codes.join('; ')||'—'}${C.memos[c]?`\n  - Memo: ${C.memos[c]}`:''}`});html+='</div>';md+='\n'}
+ html+='</section>'});
+document.getElementById('nb').innerHTML=html||'<p class="empty">Nothing here yet. Work through the modules; every answer you type in a "Do it" section appears here automatically.</p>';
+const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
+const bar=document.getElementById('bar');
+bar.innerHTML=`<button class="btn" id="md">Download notebook (Markdown)</button><button class="btn alt" id="cp">Copy all</button><button class="btn alt" id="bk">Back up progress</button><label class="btn alt">Restore backup<input type="file" id="rs" accept=".json" hidden></label><button class="btn alt" id="wipe">Erase everything</button>`;
+document.getElementById('md').onclick=()=>dl('qualitative-notebook.md',md,'text/markdown');
+document.getElementById('cp').onclick=()=>navigator.clipboard.writeText(md).then(()=>alert('Copied.'));
+const allKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('qk-'));
+document.getElementById('bk').onclick=()=>{const o={};allKeys().forEach(k=>o[k]=localStorage.getItem(k));dl('qualitative-knowledge-backup.json',JSON.stringify(o,null,1),'application/json')};
+document.getElementById('rs').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);Object.keys(o).filter(k=>k.startsWith('qk-')).forEach(k=>localStorage.setItem(k,o[k]));location.reload()}catch(err){alert('That file is not a valid backup.')}})};
+document.getElementById('wipe').onclick=()=>{if(confirm('Erase all answers and progress for this course in this browser? (Your statistics course is not affected.)')){allKeys().forEach(k=>localStorage.removeItem(k));location.reload()}};
+})();
+</script>
+</body>
+</html>

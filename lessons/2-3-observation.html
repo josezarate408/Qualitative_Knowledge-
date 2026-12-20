@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Being a careful observer</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'2.3', level:1, title:'Being a careful observer',
+question:`Can you be in the room and not change it?`,
+intro:`<p>You want to see what actually happens in the wellness center at lunch: who comes in, who hovers at the door, who leaves fast. Interviews tell you what students <i>say</i> they do. Observation shows what happens, firsthand.</p>
+<p>But the moment you sit down with a notebook, you are part of the scene.</p>`,
+predict:{q:`if you're a complete observer (not participating), do you avoid affecting the setting?`, options:[`Yes, you're invisible`,`No, every stance trades off access and influence`], answer:1,
+ go:`Move the slider across the four observer stances and read the tradeoffs.`,
+ reveal:`Every stance trades off. More participation brings insider access and greater influence; less participation brings distance and less access. The question is which tradeoff fits your purpose, and how you account for it.`},
+lab:{type:'slider', label:'Observer stance', intro:`Gold's (1958) continuum, as discussed by Merriam. Slide to explore each stance in the wellness center.`, stops:[
+ {short:'Complete participant', name:'Complete participant', text:`You're a member of the group and your research role is concealed, e.g., a peer mentor secretly studying the center. Insider access to everything, but serious ethical problems (deception) and you may be too close to see what's taken for granted.`},
+ {short:'Participant as observer', name:'Participant as observer', text:`Your research role is known, and participation comes first: you help run lunch drop-in hours. Rich access and trust; but balancing helping and recording is hard, and you may influence what happens.`},
+ {short:'Observer as participant', name:'Observer as participant', text:`Your research role is known and observation comes first; you participate a little (chatting, joining activities). The group controls what you see. The most common stance in qualitative research.`},
+ {short:'Complete observer', name:'Complete observer', text:`You're unseen (e.g., watching a public space) or ignored. Little influence on behavior, but almost no insider meaning, and hidden observation raises its own ethical questions.`}]},
+ideaTitle:`What to observe, and how to write it down`,
+idea:`<p>Observation gives a firsthand account in the natural setting, is useful when behavior can't be described in interviews (or people won't), provides context and incidents to explore later in interviews, and enables triangulation.</p>
+<h3>What to observe</h3>
+<p>What you observe depends on your purpose, but a checklist helps: the <b>physical setting</b>; the <b>participants</b> (who, how many, roles); <b>activities and interactions</b>; <b>conversation</b> (content, who speaks to whom, silences); <b>subtle factors</b> (informal and unplanned activities, symbolic meanings, nonverbal communication, what does <i>not</i> happen); and <b>your own behavior</b> and its effect.</p>
+<h3>Field notes</h3>
+<p>Take brief notes on site, then write full field notes as soon as possible (the same day). Strong field notes include the date, time, place and who's present; a description of the setting (often with a diagram); verbatim or near-verbatim talk; descriptions of activities; and <b>observer comments</b> (marked <code>OC:</code>) where you record feelings, reactions, hunches and early interpretations. Keeping description and comment visibly separate is the discipline that makes field notes useful.</p>`,
+terms:[[`Field notes`,`The written record of an observation, composed soon after.`],[`Observer comment (OC)`,`Your reflections, reactions and tentative interpretations, marked apart from description.`],[`Participant observation`,`Observing while participating to some degree in the setting.`]],
+doit:{title:`Write field notes from a scene`, intro:`<div class="quote">Tuesday, 12:10–12:40, Lincoln High wellness center. A converted classroom: beanbags, a poster in English about "naming your feelings," a sign-in tablet by the door. A counselor eats lunch at a back table. Three girls come in together speaking Spanish, glance at the tablet, sit on the beanbags without signing in. A boy stands in the doorway for about a minute, looks at the counselor, then leaves. At 12:25 the counselor walks over to the girls and asks in English if they need anything; one answers "estamos bien" and they laugh. One of them stays behind when the others go.</div><p>Write field notes on this scene. Separate description from observer comments (start those lines with <code>OC:</code>).</p>`,
+ fields:[
+ {key:'fn_desc', label:'Description: setting, people, activities, talk (concrete and low-inference)', rows:6},
+ {key:'fn_oc', label:'Observer comments (OC): reactions, hunches, questions to follow up', rows:4, placeholder:'OC: The boy in the doorway...'},
+ {key:'fn_followup', label:'What would you ask in a later interview, based on this observation?', rows:2}],
+ template:`{{fn_desc}}<br><br>{{fn_oc}}<br><br><b>Follow-up:</b> {{fn_followup}}`,
+ model:`<b>Description:</b> 12:10. Room approx. 20×25 ft; four beanbags, back table where counselor (Ms. R.) eats. English poster "naming your feelings." Sign-in tablet at door. 12:12 three girls enter talking in Spanish; one points at tablet; no one signs in; they sit together. 12:15 boy appears in doorway, looks toward Ms. R. ~1 min, leaves without entering. 12:25 Ms. R. approaches girls: "Do you need anything?" One replies "estamos bien"; group laughs. 12:38 two leave; one stays seated. <b>OC:</b> Is the sign-in tablet a barrier (visible record)? The boy seemed to want something; was the counselor's presence the draw or the deterrent? Language shift: counselor in English, answer in Spanish, then laughter. Whose space is this? The girl who stayed: did she want privacy from her friends? <b>Follow-up:</b> Ask students what it's like to sign in; what makes someone come in versus stand at the door.`},
+practice:[
+ {q:`"The counselor seemed annoyed" in the description section is…`, o:[`Good description`,`An inference that belongs in an OC or needs behavioral detail`], a:1, w:`Describe what you saw (sighed, turned away) and put the interpretation in an OC.`},
+ {q:`When should full field notes be written?`, o:[`Within a few weeks`,`As soon as possible, ideally the same day`,`Only at the end of the study`], a:1, w:`Memory fades fast.`},
+ {q:`Noticing that no student signed in is an example of observing…`, o:['Subtle factors, including what does not happen','Background demographics','Only the physical setting'], a:0, w:`Non-events can be data.`},
+ {q:`A researcher who volunteers weekly at the center, with everyone aware of her study, is a…`, o:['Complete observer','Participant as observer','Complete participant'], a:1, w:`Known role, participation first.`},
+ {q:`The most common observer stance in qualitative research is…`, o:['Observer as participant','Complete participant','Complete observer'], a:0, w:`Known role, observation primary.`},
+ {q:`A diagram of the room in your field notes is…`, o:['Unnecessary','Useful for recording the physical setting'], a:1, w:`Layout often explains interaction.`}],
+quiz:[
+ {q:`Observer comments are for…`, o:[`Verbatim talk`,`Your feelings, hunches and tentative interpretations`,`Demographics`], a:1, w:`Kept separate from description.`},
+ {q:`Why combine observation with interviews?`, o:[`To triangulate and to find incidents to ask about`,`Observation replaces interviews`,`To increase sample size`], a:0, w:`Each strengthens the other.`},
+ {q:`The complete participant stance raises concerns mainly about…`, o:['Cost','Deception and ethics','Recording equipment'], a:1, w:`Concealed research roles.`}],
+defend:[
+ {q:`Didn't your presence change what you observed?`, a:`Yes, to some extent; all observation is reactive. I took an observer-as-participant stance, visited repeatedly until my presence became routine, recorded my own behavior and its apparent effects in observer comments, and triangulated with interviews and documents.`},
+ {q:`How did you decide what to observe?`, a:`My research questions about access and help-seeking directed me to the entrance, sign-in practices, language use, and interactions between students and staff; a checklist (setting, participants, activities, conversation, subtle factors, my behavior) kept me systematic.`},
+ {q:`How did you keep description separate from interpretation?`, a:`I wrote low-inference descriptions and marked every interpretation as an observer comment. During analysis, comments became the seeds of codes and memos, but I always checked them against the descriptive record.`}],
+read:`Merriam (2009), Chapter 6: "Being a careful observer" — what to observe, the relationship between observer and observed, and recording observations (including the field-note example).`,
+next:['2.4 Mining documents and online data','2-4-documents.html']
+});
+</script>
+</body></html>

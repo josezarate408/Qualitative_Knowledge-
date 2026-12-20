@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Probes, the guide and the interview itself</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'2.2', level:1, title:'Probes, the guide and the interview itself',
+question:`What do you say after they answer?`,
+intro:`<p>Daniela, a 10th grader, says: "In my house we just don't do that. You handle it." Most of the meaning in that sentence is hidden in two words: <i>that</i> and <i>handle</i>.</p>
+<p>Your next sentence, the <b>probe</b>, decides whether you ever find out what they mean.</p>`,
+predict:{q:`what's the best move right after an interesting but vague answer?`, options:[`Move on to the next planned question`,`Ask a follow-up built from their own words`], answer:1,
+ go:`Choose the best probe for each moment.`,
+ reveal:`Probes come from what the participant just said and use their language. They ask for detail, examples and clarification, without judging or supplying your interpretation.`},
+lab:{type:'scenarios', items:[
+ {q:`Daniela: "In my house we just don't do that. You handle it."`, o:[`"Don't you think that's unhealthy?"`,`"What does 'handle it' look like in your house?"`,`"OK, next question."`], a:1, w:[`Judgmental and leading; she'll likely shut down.`,`Asks for meaning in her own words, without judgment.`,`Misses the richest thing she's said.`]},
+ {q:`Marco: "After the unit I kind of started noticing stuff more."`, o:[`"Great, so the unit worked."`,`"Can you give me an example of something you noticed?"`,`"Did you like the unit?"`], a:1, w:[`Puts your conclusion in his mouth.`,`Concrete detail.`,`Yes/no, and changes the subject.`]},
+ {q:`Itzel pauses for a long time after you ask about her first session.`, o:[`Rephrase the question immediately`,`Wait quietly; a little silence is a probe`,`Say "It's OK if it was bad."`], a:1, w:[`Rushing can cut off a thought in progress.`,`Silence gives room; an "mm-hmm" works too.`,`Supplies an answer she hasn't given.`]},
+ {q:`Jaylen: "My tía helped, kind of."`, o:[`"Kind of?"`,`"Your aunt sounds supportive."`,`"Tell me about your parents."`], a:0, w:[`Echoing the hedge invites elaboration.`,`Your interpretation, not his.`,`Drops the thread.`]}]},
+ideaTitle:`Probes, the interview guide, and the relationship`,
+idea:`<p><b>Probes</b> are follow-up questions or comments that dig deeper into what was just said. You can't fully plan them. Common forms: who else was there? what happened next? what did you mean by…? can you give an example? tell me more. Silence and "mm-hmm" are probes too.</p>
+<h3>The interview guide</h3>
+<p>The guide lists your questions, sometimes with planned probes. In a semistructured interview it is a guide, not a script. Begin with neutral, descriptive questions that are easy to answer; save demographics for the end or a short form; close with an open invitation. <b>Pilot</b> the guide with one or two people like your participants and revise.</p>
+<h3>The interaction</h3>
+<p>Be respectful, nonjudgmental and nonthreatening; explain purpose, confidentiality and time. Your <b>positionality</b> matters: insider/outsider status and the intersections of race, gender, class, age and language shape what is said. Neither insider nor outsider is automatically better; both require reflection.</p>
+<h3>Recording and afterward</h3>
+<p>Audio-record with permission and transcribe verbatim when possible; transcribing yourself is slow but is a first round of analysis. Right after each interview, write a <b>post-interview reflection</b>: setting, mood, nonverbal cues, insights, and what you'd change.</p>`,
+terms:[[`Probe`,`An unplanned follow-up that seeks detail, clarification or examples.`],[`Pilot interview`,`A trial run of the guide with someone similar to participants.`],[`Positionality`,`How your identities and roles position you relative to participants.`]],
+doit:{title:`Build your interview guide`, intro:`<p>Write 6–10 questions in order. Mix question types. This becomes part of your notebook and methods section.</p>`,
+ fields:[
+ {key:'ig_opening', label:'Opening question (easy, descriptive)', short:true},
+ {key:'ig_core', label:'Core questions, one per line, with planned probes in brackets', rows:7, placeholder:'1. Tell me about a time you or someone close to you was going through something hard. [Who did they talk to? What happened next?]\n2. ...'},
+ {key:'ig_hypo', label:'One hypothetical, devil\'s advocate, or ideal-position question', short:true},
+ {key:'ig_close', label:'Closing question', short:true, placeholder:"Is there anything I didn't ask that I should know?"},
+ {key:'position', label:'Positionality: how are you an insider or outsider to your participants, and how might that shape what they tell you?', rows:3}],
+ template:`<b>Opening:</b> {{ig_opening}}<br><b>Core:</b><br>{{ig_core}}<br><b>Hypothetical / ideal:</b> {{ig_hypo}}<br><b>Closing:</b> {{ig_close}}<br><br><b>Positionality:</b> {{position}}`,
+ task:`Pilot your guide with one person, even a friend. Note which question confused them and revise it.`},
+practice:[
+ {q:`Which is a probe?`, o:[`"Can you say more about what 'stressed' meant then?"`,`"What is your age?"`,`"Let's move on."`], a:0, w:`Asks for detail about something just said.`},
+ {q:`Where do demographic questions usually go?`, o:['First','At the end or on a short form','In the middle'], a:1, w:`Starting with them can feel like a survey and stall rapport.`},
+ {q:`Why pilot the guide?`, o:[`To get a bigger sample`,`To find confusing or unproductive questions before the study`,`It's required by statistics`], a:1, w:`Revise before real data collection.`},
+ {q:`Right after an interview, you should…`, o:[`Delete the recording`,`Write a reflection on setting, cues and insights`,`Code it fully that minute`], a:1, w:`Capture what the recording can't.`},
+ {q:`Being an insider to the group means…`, o:[`Your data are automatically better`,`You gain some access and must still reflect on what you might take for granted`,`You can skip consent`], a:1, w:`Both statuses have tradeoffs.`},
+ {q:`A participant answers in Spanish and English. You should…`, o:[`Transcribe only the English`,`Transcribe as spoken and note translation decisions`,`Summarize instead of transcribe`], a:1, w:`Language choices carry meaning.`}],
+quiz:[
+ {q:`An interview guide in a semistructured interview is…`, o:['A strict script','A flexible guide','Optional decoration'], a:1, w:`Follow the participant, return to the guide.`},
+ {q:`Why transcribe your own interviews?`, o:[`It's faster`,`It is a first round of analysis and deepens familiarity`,`It's the only legal way`], a:1, w:`Slow, but analytically valuable.`},
+ {q:`Silence after a question can be…`, o:['A failed interview','A probe that gives room to think','Rude'], a:1, w:`Wait a bit before rephrasing.`}],
+defend:[
+ {q:`How did you develop your interview guide?`, a:`From my research questions and framework I drafted open questions, mixed experience, opinion, hypothetical and ideal-position types, reviewed them for leading, multiple and jargon-laden wording, piloted with two students who weren't in the sample, and revised two questions they found confusing.`},
+ {q:`How did your identity shape the interviews?`, a:`As a bilingual Latinx clinician I had partial insider status, which helped rapport and code-switching, but students may have assumed I already understood family norms and explained less. I probed explicitly for things they took for granted and noted this in post-interview reflections.`},
+ {q:`How do you know your probes didn't lead participants?`, a:`I reviewed transcripts for moments where I introduced words or conclusions, flagged them, and gave less weight to answers that only agreed with my wording. Peer review of a sample of transcripts served as a check.`}],
+read:`Merriam (2009), Chapter 5 — probes, the interview guide, beginning the interview, interviewer–respondent interaction, and recording and transcribing.`,
+next:['2.3 Being a careful observer','2-3-observation.html']
+});
+</script>
+</body></html>

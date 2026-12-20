@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interviews: structure and questions</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'2.1', level:1, title:'Interviews: structure and questions',
+question:`Why did the interview go nowhere?`,
+intro:`<p>A new researcher's first interview lasted nine minutes. Her questions: "Did the unit help you?" "Don't you think stigma stops people?" "How was your counselor and would you go back and did your parents know?" Her participant answered "Yeah," "I guess," and "It was fine."</p>
+<p>The participant wasn't the problem. The questions were.</p>`,
+predict:{q:`what mostly decides the quality of interview data?`, options:[`How talkative the participant is`,`How the questions are asked`], answer:1,
+ go:`Diagnose each question: is it a good open question, or does it have a flaw?`,
+ reveal:`Yes/no, leading, multiple and jargon-heavy questions shut talk down or plant your answer. Open questions that ask for experiences and stories in the participant's language open it up.`},
+lab:{type:'sort', intro:`Question doctor: diagnose each question.`, buckets:['Good open question','Leading','Multiple','Yes/no','Jargon-heavy'], items:[
+ {t:`Did the unit help you?`, b:'Yes/no', why:`Invites one word. Try: "What, if anything, from the unit has stayed with you?"`},
+ {t:`How did your family's machismo stop you from getting help?`, b:'Leading', why:`Assumes a cause and a stereotype. Try: "How does your family talk about getting help for feelings?"`},
+ {t:`What was your first session like, and how did your parents react, and would you go back?`, b:'Multiple', why:`Three questions; you'll get an answer to one. Split them.`},
+ {t:`How would you characterize your help-seeking self-efficacy?`, b:'Jargon-heavy', why:`Researcher language. Try: "If a friend was having a hard time, how sure would you feel about what to do?"`},
+ {t:`Tell me about a time you noticed a friend was struggling. What happened?`, b:'Good open question', why:`Invites a concrete story in their own terms.`},
+ {t:`Walk me through what you did the last time you felt overwhelmed.`, b:'Good open question', why:`Experience and behavior, specific and open.`}]},
+ideaTitle:`Structure, question types, and questions to avoid`,
+idea:`<p>Interviewing is needed when you can't observe what you want to know: feelings, interpretations, past events, how people make sense of their world.</p>
+<h3>A continuum of structure</h3>
+<table class="cmp"><tr><th>Highly structured</th><th>Semistructured</th><th>Unstructured</th></tr>
+<tr><td>Fixed wording and order; an oral survey. Good for demographics.</td><td>A guide of open questions with flexible wording and order. <b>The most common qualitative format.</b></td><td>Conversational and exploratory, used when you don't yet know enough to ask good questions.</td></tr></table>
+<p>Interviews can also be classed by orientation (neopositivist, romantic, constructionist, transformative). <b>Focus groups</b> interview a group that shares knowledge of the topic; the data are constructed in the group's interaction.</p>
+<h3>Useful question types</h3>
+<table class="cmp"><tr><th>Type</th><th>Puentes example</th></tr>
+<tr><td>Experience / behavior</td><td>Tell me about the last time you felt really stressed. What did you do?</td></tr>
+<tr><td>Opinion / values</td><td>What do you think about talking to a school counselor?</td></tr>
+<tr><td>Feeling</td><td>How did you feel walking out of that first session?</td></tr>
+<tr><td>Knowledge</td><td>What kinds of help are available at your school?</td></tr>
+<tr><td>Sensory</td><td>When you walk into the wellness center, what do you see?</td></tr>
+<tr><td>Background</td><td>Which languages do you speak at home?</td></tr>
+<tr><td><b>Hypothetical</b></td><td>Suppose your cousin hadn't slept for weeks. What would you do?</td></tr>
+<tr><td><b>Devil's advocate</b></td><td>Some people say therapy is only for people who are "locos." What would you say to them?</td></tr>
+<tr><td><b>Ideal position</b></td><td>What would the perfect place to get help at school look like?</td></tr>
+<tr><td><b>Interpretive</b></td><td>So telling your mom feels like adding to her worries?</td></tr></table>
+<p>The last four are especially productive. Devil's advocate questions let participants respond to a controversial view without owning it; interpretive questions check your understanding in the moment.</p>
+<h3>Avoid</h3>
+<ul><li><b>Multiple</b> questions in one breath.</li><li><b>Leading</b> questions that reveal your assumptions.</li><li><b>Yes/no</b> questions.</li><li>"Why" questions can sound accusatory; "What led you to…" often works better.</li></ul>`,
+terms:[[`Semistructured interview`,`A flexible guide of open questions; some information is wanted from everyone.`],[`Devil's advocate question`,`Presents an opposing view as someone else's for the participant to respond to.`],[`Interpretive question`,`Offers a tentative interpretation for the participant to confirm or correct.`]],
+doit:{title:`Rewrite weak questions`, intro:`<p>Fix each question. Then compare.</p>`,
+ fields:[
+ {key:'rw1', label:`Rewrite: "Don't you think teachers should talk more about mental health?"`, short:true},
+ {key:'rw2', label:`Rewrite: "Why didn't you tell anyone?"`, short:true},
+ {key:'rw3', label:`Rewrite: "Was the counselor culturally competent and did she speak Spanish?"`, short:true},
+ {key:'rw4', label:`Write one devil's advocate question for your own study`, short:true}],
+ model:`(1) "What do you think teachers could do, if anything, about mental health?" (removes leading). (2) "What went through your mind when you were deciding whether to tell someone?" (removes accusatory why). (3) Split: "Tell me about your counselor." then "What language did you talk in together? What was that like?" (removes multiple and jargon). (4) "Some people say talking to a counselor is airing your family's business. How would you respond?"`},
+practice:[
+ {q:`"Did you feel supported?" is a…`, o:['Yes/no question','Ideal position question','Sensory question'], a:0, w:`Try "What, if anything, made you feel supported?"`},
+ {q:`"If you could design the wellness center, what would it be like?" is a…`, o:['Hypothetical','Ideal position question','Leading question'], a:1, w:`It asks for an ideal and reveals values.`},
+ {q:`"So it sounds like you worried about being a burden?" is a…`, o:['Interpretive question','Leading question','Knowledge question'], a:0, w:`A tentative interpretation offered for checking, after the participant raised it.`},
+ {q:`You know little about a youth subculture and want to explore. Best structure:`, o:['Highly structured','Unstructured / informal','Survey'], a:1, w:`Explore first; structure later.`},
+ {q:`"What happened, who was there, and how did it end?" is a…`, o:['Multiple question','Good probe','Sensory question'], a:0, w:`Three questions in one.`},
+ {q:`"Some students say the unit was boring. What would you say to them?" is a…`, o:[`Devil's advocate question`,'Leading question','Background question'], a:0, w:`An opposing view attributed to others.`},
+ {q:`Which interview structure is most common in qualitative research?`, o:['Highly structured','Semistructured','Unstructured'], a:1, w:`Flexible guide, open questions.`}],
+quiz:[
+ {q:`What makes a semistructured interview "semi"?`, o:[`It's half survey, half observation`,`It uses a guide but allows flexible wording, order and follow-up`,`It lasts half as long`], a:1, w:`Structure plus responsiveness.`},
+ {q:`Why might "why" questions be a problem?`, o:[`They're illegal`,`They can feel accusatory and invite cause-effect speculation`,`They're too short`], a:1, w:`"What led you to…" is gentler.`},
+ {q:`In a focus group, the data are…`, o:[`Individual opinions only`,`Socially constructed in the group's interaction`,`Numerical`], a:1, w:`Interaction is part of the data.`}],
+defend:[
+ {q:`Why semistructured interviews?`, a:`I need comparable information across students on core topics (meaning of mental health, whom they turn to, the unit), but also the flexibility to follow each student's way of telling it. A semistructured guide gives both.`},
+ {q:`Why not focus groups?`, a:`Disclosure about mental health and family can be sensitive; individual interviews offer more privacy. I might add a focus group later to explore shared meanings of the unit, where group interaction is useful.`},
+ {q:`How do you avoid leading participants?`, a:`I wrote open questions, removed assumptions and jargon, piloted the guide, and reviewed transcripts to catch moments where I supplied words. I use interpretive questions only after the participant has raised the idea.`}],
+read:`Merriam (2009), Chapter 5: "Conducting effective interviews" — types of interviews and asking good questions, including the tables of question types and questions to avoid.`,
+next:['2.2 Probes, the guide and the interview itself','2-2-interview-guide.html']
+});
+</script>
+</body></html>

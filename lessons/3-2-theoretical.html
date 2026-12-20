@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Becoming more theoretical; analysis by type</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'3.2', level:2, title:'Becoming more theoretical; analysis by type',
+question:`Are four categories the end of the analysis?`,
+intro:`<p>You have four strong Puentes categories: protecting the family, bridge adults, visible and linguistic barriers, and culturally familiar words as an opening. A committee member asks: "How do these relate to each other?"</p>
+<p>That question pushes the analysis from <b>describing</b> categories toward <b>explaining</b> how they connect.</p>`,
+predict:{q:`is a list of well-supported categories the highest level of analysis?`, options:[`Yes, that's the finding`,`No, you can go further by linking them`], answer:1,
+ go:`Match each analysis strategy to the type of study it belongs to.`,
+ reveal:`Analysis can move from description, to categories, to linking categories into a model or theory. Each type of qualitative study also has its own analytic tools on top of the shared core of coding and constant comparison.`},
+lab:{type:'sort', intro:`Which type of study is each analytic strategy most associated with?`, buckets:['Phenomenology','Grounded theory','Ethnography','Narrative analysis','Case study','Content analysis'], items:[
+ {t:`Bracketing, horizontalization, clustering meaning units into themes, and writing a composite description of the essence.`, b:'Phenomenology', why:`Toward the essence of the lived experience.`},
+ {t:`Open, axial and selective coding toward a core category; theoretical memos.`, b:'Grounded theory', why:`Building a substantive theory.`},
+ {t:`Interpreting data through the lens of culture, sometimes using preexisting category schemes for cultural domains.`, b:'Ethnography', why:`A cultural interpretation.`},
+ {t:`Analyzing a story's structure, turning points, and how it is told.`, b:'Narrative analysis', why:`Stories as the unit of analysis.`},
+ {t:`Within-case analysis first, then cross-case analysis to find patterns across sites.`, b:'Case study', why:`Especially in multisite case studies.`},
+ {t:`Systematically identifying and sometimes counting the occurrence of concepts in documents.`, b:'Content analysis', why:`Often used with documents; counting is optional.`}]},
+ideaTitle:`Levels of analysis, and analysis by type`,
+idea:`<p>Analysis can be pictured as levels of abstraction:</p>
+<ol class="steps"><li><b>Description:</b> organizing data chronologically or topically to tell what happened.</li>
+<li><b>Category construction:</b> themes, patterns or findings that answer the question (Module 3.1).</li>
+<li><b>Becoming more theoretical:</b> linking categories in a meaningful way, proposing how they relate, building a model or theory. A diagram often helps you see the relationships.</li></ol>
+<p>Thinking about how categories relate (which are conditions, which are processes, which are outcomes) is how a basic study can yield a framework that explains the phenomenon, and how grounded theory arrives at a core category.</p>
+<h3>Analysis by type</h3>
+<ul>
+<li><b>Phenomenological analysis</b>: epoche, phenomenological reduction, horizontalization, imaginative variation; the product is a description of the essence.</li>
+<li><b>Grounded theory</b>: open coding, axial coding (relating categories and their properties), selective coding (integrating around a core category), and hypotheses linking them.</li>
+<li><b>Ethnographic analysis</b>: description and interpretation of the culture; may use preexisting category schemes.</li>
+<li><b>Narrative analysis</b>: biographical, psychological, or linguistic/discourse approaches to stories.</li>
+<li><b>Case studies</b>: within-case analysis, then cross-case analysis in multisite studies.</li>
+<li><b>Content analysis</b> and <b>analytic induction</b>: the first systematically analyzes content (counting optional); the second refines a hypothesis by seeking negative cases until it fits all cases.</li></ul>`,
+terms:[[`Axial coding`,`Relating categories to their properties and to each other.`],[`Selective coding`,`Integrating categories around a core category.`],[`Analytic induction`,`Revising a hypothesis case by case until it accounts for every case, including negative ones.`],[`Cross-case analysis`,`Building general explanations that fit the individual cases.`]],
+doit:{title:`Link your categories into a model`, intro:`<p>Use your categories from Module 3.1 (or the example ones).</p>`,
+ fields:[
+ {key:'model_core', label:'Is one category central (a core idea that links the others)? Which, and why?', rows:3},
+ {key:'model_links', label:'Describe the relationships as arrows, one per line (A → B: how)', rows:4, placeholder:'Protecting the family → hiding distress: students weigh help against burdening parents\nCulturally familiar words → talking to mom: ...'},
+ {key:'model_statement', label:'One-paragraph explanatory statement of your model', rows:4}],
+ template:`<b>Core:</b> {{model_core}}<br><b>Relationships:</b><br>{{model_links}}<br><br>{{model_statement}}`,
+ model:`<b>Core:</b> "Negotiating loyalty": students frame help-seeking as a question of loyalty to the family. <b>Relationships:</b> protecting the family → concealment; school barriers (English-only, public sign-in) → reinforce concealment; bridge adults → private naming of distress; culturally familiar words in the unit → reframe distress as normal "in our family too" → indirect disclosure to parents (talking about the class). <b>Statement:</b> Students' help-seeking was organized around negotiating loyalty. Where school structures made help public or foreign, concealment held; where culturally familiar language and trusted bridge adults made distress nameable without betraying the family, students began indirect, family-safe forms of disclosure.`},
+practice:[
+ {q:`"Students first protect the family; when bridge adults appear, they disclose privately" is an example of…`, o:['Description','Category construction','Becoming more theoretical'], a:2, w:`It links categories into a process.`},
+ {q:`Selective coding belongs to…`, o:['Grounded theory','Phenomenology','Content analysis'], a:0, w:`Integrating around a core category.`},
+ {q:`Searching for a negative case to revise your hypothesis is…`, o:['Analytic induction','Horizontalization','Snowball sampling'], a:0, w:`The hypothesis must fit every case.`},
+ {q:`A multisite case study usually analyzes…`, o:['Across cases first','Within each case, then across cases'], a:1, w:`Within-case, then cross-case.`},
+ {q:`A composite description of an experience's essence is the product of…`, o:['Phenomenology','Ethnography','Narrative'], a:0, w:`The essential structure of the experience.`},
+ {q:`Drawing a diagram of how categories connect helps you…`, o:['Become more theoretical','Avoid memos','Increase sample size'], a:0, w:`Visual models expose relationships and gaps.`}],
+quiz:[
+ {q:`The highest level of analysis described here is…`, o:['Description','Categories','Linking categories into a model or theory'], a:2, w:`Explanation, not just description.`},
+ {q:`Axial coding…`, o:[`Relates categories to their properties and to each other`,`Counts words`,`Is used only in surveys`], a:0, w:`A grounded theory step that many basic studies borrow.`},
+ {q:`Must a basic qualitative study produce a theory?`, o:['Yes','No, but it can link categories to explain the phenomenon'], a:1, w:`Theory building is optional outside grounded theory.`}],
+defend:[
+ {q:`Is your model a grounded theory?`, a:`No. It's an explanatory framework from a basic qualitative study that links my categories. A grounded theory would require theoretical sampling and selective coding aimed at a substantive theory; my model could be the starting point for one.`},
+ {q:`How did you arrive at the relationships between categories?`, a:`Through constant comparison and memoing: I looked at sequences within each student's account (what came before disclosure), compared across students, drew diagrams, and checked the model against negative cases, such as a student who disclosed directly to a parent.`},
+ {q:`Why phenomenological analysis rather than thematic coding?`, a:`(If doing phenomenology) Because I want the essence of one shared experience. I bracketed my assumptions in a written epoche, horizontalized every statement, clustered meaning units into themes, and wrote textural and structural descriptions leading to a composite description.`}],
+read:`Merriam (2009), Chapter 8 — "Becoming more theoretical," computers and qualitative data analysis, and the sections on analysis in phenomenology, grounded theory, ethnography, narrative, case studies, content analysis and analytic induction.`,
+next:['3.3 Validity and reliability','3-3-trustworthiness.html']
+});
+</script>
+</body></html>

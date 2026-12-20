@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ethics</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'3.4', level:2, title:'Ethics',
+question:`Is a signed consent form enough?`,
+intro:`<p>Your IRB approved the Puentes study. Every student and parent signed consent. Then, in an interview, a student mentions her uncle "might get deported if anyone finds out" about a family conflict. Another asks you not to tell her counselor something, and you're also a clinician.</p>
+<p>The consent form didn't anticipate any of this. Most ethical work in qualitative research happens <b>during</b> the study.</p>`,
+predict:{q:`once the IRB approves and consent is signed, are the ethical issues settled?`, options:[`Mostly, yes`,`No, they arise throughout collection, analysis and reporting`], answer:1,
+ go:`Work through each dilemma and choose the most defensible response.`,
+ reveal:`Ethical guidelines and IRBs set a floor. In practice the researcher's own values and judgment decide what happens in each interaction, what's recorded, how data are protected, and how participants are portrayed.`},
+lab:{type:'scenarios', items:[
+ {q:`A student mentions her family's immigration situation in passing. It isn't central to your question.`, o:[`Transcribe it and quote it; it's vivid`,`Remove or mask it in the transcript and never report it`,`End the interview`], a:1, w:[`Reporting it could cause serious harm and isn't needed.`,`Yes: minimize risk; collect and keep only what's needed.`,`Overreaction; continue respectfully.`]},
+ {q:`A participant discloses thoughts of self-harm.`, o:[`Keep it confidential as promised`,`Follow the risk protocol in your approved consent: provide resources and notify as specified`,`Ignore it; you're a researcher now`], a:1, w:[`Confidentiality has stated limits when someone is at risk.`,`Yes: plan this before data collection and tell participants the limits of confidentiality up front.`,`A duty of care remains.`]},
+ {q:`You want to recruit students from your own health class.`, o:[`Fine, it's convenient`,`Avoid it, or have someone else recruit so students don't feel coerced`,`Offer extra credit for participating`], a:1, w:[`Power over grades creates pressure to participate.`,`Yes: reduce coercion from your dual role.`,`Increases coercion.`]},
+ {q:`Only one Mixteco-speaking counselor works in the district. You want to quote her.`, o:[`Use a pseudonym; that's sufficient`,`Recognize she's identifiable even with a pseudonym; ask her, mask details, or aggregate`,`Use her real name for credibility`], a:1, w:[`A pseudonym doesn't protect someone whose role identifies them.`,`Yes: deductive disclosure is a real risk in small settings.`,`Violates confidentiality.`]},
+ {q:`During observation, a staff member who didn't consent says something revealing.`, o:[`Use it; it's public`,`Don't record or use it without consent; note only the context`,`Confront the staff member`], a:1, w:[`Being present isn't consent.`,`Yes: respect consent boundaries in observation.`,`Not your role.`]}]},
+ideaTitle:`Ethics across the whole study`,
+idea:`<p>Credibility depends on the researcher's integrity, so ethics and trustworthiness are linked. Guidelines (federal regulations, IRBs, professional codes) protect participants through <b>informed consent</b>, protection from harm, and <b>privacy and confidentiality</b>. But many issues arise only during the study:</p>
+<ul><li><b>Interviews</b> can be intrusive, stir up painful memories, or lead participants to share more than they intended. Interviewing is not therapy, even for a clinician-researcher.</li>
+<li><b>Observation</b> raises consent questions (covert observation, people who didn't consent) and the question of what to do if you witness harm.</li>
+<li><b>Documents and online data</b>: who owns them, and does public mean consented?</li>
+<li><b>Analysis</b>: whose interpretation counts; leaving out data that don't support your view is an ethical as well as a validity problem.</li>
+<li><b>Dissemination</b>: protecting identity in small settings, and portraying participants fairly.</li></ul>
+<p>Dual roles (teacher, clinician, insider) create special obligations: reduce coercion in recruitment, clarify the limits of confidentiality, and decide in advance how you'll respond to risk.</p>
+<p>Ultimately the researcher's own values and ethical stance govern countless small decisions. Reflect on them explicitly.</p>`,
+terms:[[`Informed consent`,`Voluntary agreement based on understanding the study, risks and rights; for minors, parental permission plus the youth's assent.`],[`Deductive disclosure`,`Identifying a participant from contextual details despite pseudonyms.`],[`Dual role`,`Being both researcher and teacher, clinician or colleague to participants.`]],
+doit:{title:`Your ethics plan`,
+ fields:[
+ {key:'eth_consent', label:'Consent and assent: who consents, in what languages, and how will you make clear participation is voluntary?', rows:3},
+ {key:'eth_risk', label:'Risks and your protocol (including disclosures of harm)', rows:3},
+ {key:'eth_conf', label:'Confidentiality: data storage, pseudonyms, and how you\'ll prevent deductive disclosure', rows:3},
+ {key:'eth_dual', label:'Dual roles or power differences, and how you\'ll handle them', rows:2}],
+ template:`<b>Consent.</b> {{eth_consent}}<br><b>Risk.</b> {{eth_risk}}<br><b>Confidentiality.</b> {{eth_conf}}<br><b>Dual roles.</b> {{eth_dual}}`,
+ model:`Parental permission and student assent in Spanish and English (and Mixteco orally via interpreter); consent obtained by a team member who doesn't teach participants. Distress or risk disclosures: pause, offer resources, follow the IRB-approved protocol including school counselor notification for imminent risk, stated up front. Recordings on encrypted storage, deleted after transcription; pseudonyms chosen by students; immigration details and identifying roles removed from transcripts; small-role participants described in aggregate. As a clinician I don't provide therapy in interviews and refer instead.`},
+practice:[
+ {q:`For a 15-year-old participant you typically need…`, o:['Only the student\'s consent','Parental permission plus the student\'s assent','Only the principal\'s approval'], a:1, w:`Both, per most IRB rules for minors.`},
+ {q:`Interviewing your own students raises concerns about…`, o:['Coercion and dual roles','Sample size','Transcription'], a:0, w:`Power over grades.`},
+ {q:`Leaving out data that contradict your favored interpretation is…`, o:['An ethical and validity problem','Good editing'], a:0, w:`Report discrepant data.`},
+ {q:`A clinician-researcher's participant asks for advice mid-interview. Best response:`, o:['Provide therapy','Acknowledge, refer to appropriate support after the interview, and stay in the research role'], a:1, w:`Interviewing isn't therapy.`},
+ {q:`When should you plan for a risk disclosure?`, o:['When it happens','Before data collection, and explain it in consent'], a:1, w:`Participants should know the limits of confidentiality.`},
+ {q:`Information posted publicly online is automatically fine to quote.`, o:['True','False'], a:1, w:`Consider expectations of privacy and identifiability.`}],
+quiz:[
+ {q:`IRB approval means…`, o:[`All ethical issues are resolved`,`Minimum protections are in place; judgment is still needed throughout`,`You can skip consent`], a:1, w:`Ethics is ongoing.`},
+ {q:`Deductive disclosure is…`, o:[`A logic error`,`Identifying someone from contextual details`,`A consent form section`], a:1, w:`A risk in small settings.`},
+ {q:`Why are ethics and trustworthiness linked?`, o:[`They aren't`,`Readers' trust depends on the researcher's integrity`], a:1, w:`Credibility rests on integrity.`}],
+defend:[
+ {q:`How did you protect minors in your study?`, a:`Parental permission and student assent in the family's language; recruitment by someone without authority over students; a stated, IRB-approved protocol for risk disclosures; pseudonyms and removal of immigration and other identifying details; encrypted storage.`},
+ {q:`You're a clinician. Did that compromise the research relationship?`, a:`It created a dual role. I clarified at the start that I was there as a researcher, didn't provide therapy, referred students to school or community resources when needed, and documented these moments in my reflexive journal.`},
+ {q:`How did you decide what not to report?`, a:`Anything that could identify participants or expose families to harm, and that wasn't necessary to answer the question, was excluded or masked. I still reported data that contradicted my categories.`}],
+read:`Merriam (2009), Chapter 9 — the section on ethics, including ethical issues in interviews, observation and dissemination.`,
+next:['4.1 Writing the qualitative report','4-1-writing.html']
+});
+</script>
+</body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mining documents and online data</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'2.4', level:1, title:'Mining documents and online data',
+question:`What can a flyer tell you that a student can't?`,
+intro:`<p>The district's mental health flyer went home with every student. It's in English, mentions "behavioral health services," and lists a phone number that's answered 9 to 5. Nobody had to interview anyone to learn that.</p>
+<p>Documents are already there. They weren't produced for your study, which is both their strength and their weakness.</p>`,
+predict:{q:`are documents "second-class" data compared with interviews?`, options:[`Yes, they're just background`,`No, they're data in their own right`], answer:1,
+ go:`Classify each source by document type.`,
+ reveal:`Documents (public records, personal documents, popular culture, visual materials, physical artifacts, and researcher-generated documents) are analyzed like any other qualitative data. They're stable and unobtrusive, but you must judge their authenticity and why they were made.`},
+lab:{type:'sort', intro:`Classify each Puentes source.`, buckets:['Public record','Personal document','Popular culture','Visual / artifact','Researcher-generated'], items:[
+ {t:`The district's mental health flyer and board meeting minutes.`, b:'Public record', why:`Official records produced for public purposes.`},
+ {t:`A student's private journal she chooses to share.`, b:'Personal document', why:`A first-person account of experiences and beliefs.`},
+ {t:`Popular TikTok videos about "therapy in Latino families."`, b:'Popular culture', why:`Media produced for public consumption.`},
+ {t:`The sign-in tablet and the layout of the wellness center.`, b:'Visual / artifact', why:`Physical material culture and traces.`},
+ {t:`Photos students take of "where I go when I'm stressed," made for your study.`, b:'Researcher-generated', why:`Created at the researcher's request (photovoice-style).`},
+ {t:`The curriculum unit's lesson plans.`, b:'Public record', why:`An institutional document of the program.`}]},
+ideaTitle:`Documents, authenticity and online data`,
+idea:`<p>"Documents" is an umbrella term for written, visual, digital and physical material relevant to the study. Main types:</p>
+<ul><li><b>Public records</b>: official, ongoing records (policies, minutes, program documents, census data).</li>
+<li><b>Personal documents</b>: first-person accounts (diaries, letters, social posts, autobiographies). Reliable for the person's perspective, but subjective by nature.</li>
+<li><b>Popular culture</b>: media for public consumption (film, TV, social media, magazines).</li>
+<li><b>Visual documents and physical artifacts</b>: photos, video, objects and physical traces.</li>
+<li><b>Researcher-generated documents</b>: prepared by participants at the researcher's request after the study begins (journals, photographs, logs).</li></ul>
+<h3>Using documents well</h3>
+<p>Search systematically, keep an open mind about what counts as data, and <b>assess authenticity</b>: who wrote it, when, for what purpose and audience, and whether it is complete and genuine. Distinguish primary sources (firsthand) from secondary. Then code documents like transcripts; quantified <b>content analysis</b> is one option but not required.</p>
+<p><b>Limitations:</b> not produced for research, so often incomplete or not in a usable form; authenticity can be hard to establish. <b>Strengths:</b> stable, unobtrusive, cheap, and grounded in the setting.</p>
+<h3>Online data</h3>
+<p>Online sources raise new issues: how online and offline selves differ, how the medium shapes communication, and ethics. Is a forum post public? Do members expect privacy? Can a quoted post be searched back to its author? Get informed consent where expectations of privacy exist, and paraphrase or disguise quotes that could identify people.</p>`,
+terms:[[`Authenticity`,`Whether a document is genuine and what it is: author, date, purpose, completeness.`],[`Content analysis`,`Systematic analysis of document content, sometimes counting frequencies.`],[`Unobtrusive`,`Collected without affecting the people or setting studied.`]],
+doit:{title:`Plan your document collection`,
+ fields:[
+ {key:'doc_list', label:'Which documents would help answer your question? List 3–5 with their type.', rows:4},
+ {key:'doc_auth', label:'Pick one. How will you assess its authenticity and purpose?', rows:3, hint:'Who made it, when, for whom, why? Is it complete? What might it leave out?'},
+ {key:'doc_online', label:'Any online data? How will you handle consent and identifiability?', rows:2}],
+ template:`<b>Documents:</b><br>{{doc_list}}<br><b>Authenticity:</b> {{doc_auth}}<br><b>Online data:</b> {{doc_online}}`,
+ model:`(1) District mental health flyer and webpage (public record): language, service hours, framing. (2) Unit lesson plans and slides (public record). (3) Board minutes on the interpreter policy (public record). (4) Student photo-journals of "where I go when I'm stressed" (researcher-generated). Authenticity of the flyer: produced by district communications, 2026, for families; compare English and Spanish versions; check whether the version that went home matches the website. Online: no forum data; public district social posts only, quoted by date, not by commenters' names.`},
+practice:[
+ {q:`A participant keeps a journal for two weeks at your request. Type?`, o:['Personal document','Researcher-generated document','Public record'], a:1, w:`Produced after the study began, for the study.`},
+ {q:`A major strength of documents is that they are…`, o:['Unobtrusive and stable','Always complete','Written for researchers'], a:0, w:`They exist regardless of your presence.`},
+ {q:`Asking who wrote a memo, for whom and why is…`, o:['Assessing authenticity and purpose','Member checking','Coding'], a:0, w:`Context determines what a document can tell you.`},
+ {q:`Quoting a public forum post word for word may…`, o:[`Be harmless always`,`Make the author identifiable through search`,`Be required`], a:1, w:`Paraphrase or disguise when risk exists.`},
+ {q:`Board meeting minutes are…`, o:['Public records','Personal documents','Popular culture'], a:0, w:`Official ongoing records.`},
+ {q:`Must document analysis count frequencies?`, o:['Yes','No, documents can be coded qualitatively'], a:1, w:`Quantification is optional.`}],
+quiz:[
+ {q:`A limitation of documents is that…`, o:[`They change when observed`,`They weren't produced for research and may be incomplete`,`They're always fake`], a:1, w:`Fit to your question varies.`},
+ {q:`Researcher-generated documents are created…`, o:[`Before the study`,`At the researcher's request after the study begins`,`By other researchers`], a:1, w:`For example, journals or photos.`},
+ {q:`An ethical question specific to online data is…`, o:[`Whether posters expect privacy`,`Whether the font is readable`,`Sample size`], a:0, w:`Public availability is not the same as consent.`}],
+defend:[
+ {q:`Why include documents at all?`, a:`They show the institutional framing students encounter (language, hours, labels) without my influence, they let me triangulate interview claims about access, and they sometimes reveal what participants take for granted.`},
+ {q:`How did you analyze documents?`, a:`I treated them as data: assessed authenticity and purpose, then coded them with the same evolving codebook as transcripts, noting where the institution's framing matched or clashed with students' accounts.`},
+ {q:`How did you handle online material ethically?`, a:`I used only official public posts, cited them by date and account, and avoided quoting individual commenters; anything from spaces with an expectation of privacy would have required consent.`}],
+read:`Merriam (2009), Chapter 7: "Mining data from documents" — types of documents, using documents, limitations and strengths, and online data sources.`,
+next:['3.1 Coding and category construction','3-1-coding.html']
+});
+</script>
+</body></html>

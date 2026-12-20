@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Validity and reliability</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'3.3', level:2, title:'Validity and reliability',
+question:`Why should anyone trust your findings?`,
+intro:`<p>At your proposal defense a committee member asks: "If another researcher interviewed the same students, would they get the same findings? And how do I know you didn't just find what you expected?"</p>
+<p>Qualitative research can't answer with a reliability coefficient. It answers with <b>strategies</b>, each matched to a specific threat.</p>`,
+predict:{q:`in qualitative research, does "reliability" mean another researcher would get identical results?`, options:[`Yes, replication is the standard`,`No, it means results are consistent with the data collected`], answer:1,
+ go:`For each threat to trustworthiness, choose the strategy that best addresses it.`,
+ reveal:`Each criterion has matching strategies: credibility (triangulation, member checks, adequate engagement, reflexivity, peer review), consistency (audit trail, triangulation, reflexivity), and transferability (rich, thick description; maximum variation).`},
+lab:{type:'scenarios', items:[
+ {q:`You worry that your interpretation of "handle it" isn't what students meant.`, o:['Member checks','Maximum variation','Audit trail'], a:0, w:[`Yes: take tentative interpretations back to participants to see if they ring true.`,`That's about transferability, not accuracy of interpretation.`,`An audit trail documents decisions; it doesn't check meaning with participants.`]},
+ {q:`Students say the counselor is inaccessible, but you rely only on interviews.`, o:['Triangulation with observation and documents','Longer transcripts','More quotes'], a:0, w:[`Yes: multiple methods and sources (sign-in observation, flyer hours) corroborate.`,`More of the same source doesn't triangulate.`,`Quotes don't add a new source.`]},
+ {q:`A reader asks how you got from raw transcripts to four categories.`, o:['Audit trail','Peer review only','Member checks'], a:0, w:[`Yes: a detailed log of how data were collected, categories derived and decisions made.`,`Helpful, but the reader needs the documented path.`,`That checks interpretations, not the path.`]},
+ {q:`You've done 8 interviews and still hear new ideas in each one.`, o:['Adequate engagement: keep collecting until saturation','Stop and write up','Switch to a survey'], a:0, w:[`Yes: collect until data feel saturated, and actively seek variation and negative cases.`,`Findings would be premature.`,`Changes the question.`]},
+ {q:`A teacher in Arizona wants to know whether your findings apply to her students.`, o:['Rich, thick description','Inter-rater kappa','Random sampling'], a:0, w:[`Yes: enough detail on setting, participants and findings lets readers judge transfer themselves.`,`A statistic doesn't tell her about context.`,`Not the logic of qualitative generalization.`]},
+ {q:`You were a counselor in a similar school and may expect to find stigma everywhere.`, o:['Reflexivity: state your position and assumptions','Ignore it to stay objective','Use only closed questions'], a:0, w:[`Yes: explain your biases, dispositions and assumptions, and how you monitored them.`,`Unacknowledged bias is the bigger threat.`,`Undermines the qualitative design.`]}]},
+ideaTitle:`Credibility, consistency, transferability`,
+idea:`<p>Rigor in qualitative research comes from how the study is conceptualized, how data are collected, analyzed and interpreted, and how findings are presented. Merriam pairs the conventional terms with qualitative equivalents:</p>
+<table class="cmp"><tr><th>Criterion</th><th>Question</th><th>Strategies</th></tr>
+<tr><td><b>Internal validity → credibility</b></td><td>Do findings match reality as participants construct it?</td><td>Triangulation (methods, sources, investigators, theories); member checks (respondent validation); adequate engagement and saturation, including searching for negative cases; researcher's position / reflexivity; peer examination or review.</td></tr>
+<tr><td><b>Reliability → consistency / dependability</b></td><td>Are results consistent with the data collected?</td><td>Triangulation; peer examination; investigator's position; <b>audit trail</b>.</td></tr>
+<tr><td><b>External validity → transferability</b></td><td>To what extent do findings apply elsewhere?</td><td>Rich, thick description; maximum variation in the sample. Readers (not the researcher) make the transfer: reader or user generalizability.</td></tr></table>
+<p>Because human behavior isn't static, replication isn't the standard. The question is whether, given the data, the results make sense: they are <b>consistent and dependable</b>.</p>
+<p>Some writers prefer crystallization to triangulation, arguing there's no single fixed point to triangulate; Merriam still treats triangulation as a principal strategy.</p>`,
+terms:[[`Member check`,`Taking tentative findings back to participants to see whether they ring true.`],[`Audit trail`,`A detailed record of how the study was conducted and how decisions were made.`],[`Reflexivity`,`Critical self-reflection on your biases, assumptions and relationship to the study.`],[`Thick description`,`Detailed description of setting, participants and findings, with evidence.`]],
+doit:{title:`Your rigor plan`,
+ fields:[
+ {key:'rig_cred', label:'Credibility: which strategies will you use, concretely?', rows:3, placeholder:'Triangulate interviews with wellness-center observations and district documents; member checks on tentative categories with 5 students...'},
+ {key:'rig_cons', label:'Consistency: how will you document your process (audit trail)?', rows:2},
+ {key:'rig_trans', label:'Transferability: what will you describe so readers can judge fit?', rows:2},
+ {key:'rig_reflex', label:'Reflexivity statement: your position, assumptions and how you will monitor them', rows:4}],
+ template:`<b>Credibility.</b> {{rig_cred}}<br><b>Consistency.</b> {{rig_cons}}<br><b>Transferability.</b> {{rig_trans}}<br><b>Researcher position.</b> {{rig_reflex}}`,
+ model:`<b>Credibility:</b> methods triangulation (interviews, 12 wellness-center observations, district documents); member checks on tentative categories with 6 students in Spanish or English as they preferred; collection until saturation with a deliberate search for students who did seek counseling (negative cases); monthly peer review with two colleagues. <b>Consistency:</b> audit trail of contact summaries, coding memos, codebook versions with dates, and a decision log. <b>Transferability:</b> thick description of school, district policy and participants; maximum variation on home language and counseling use. <b>Position:</b> bilingual Latinx former school clinician; I expect stigma to matter and may overlook strengths; I journal after each interview and ask peer reviewers to look for places where my data don't support my claims.`},
+practice:[
+ {q:`Having a colleague review a sample of your codes and categories is…`, o:['Peer review / examination','Member checking','Triangulation of methods'], a:0, w:`A knowledgeable outsider checks plausibility.`},
+ {q:`Using interviews, observations and documents together is…`, o:['Methods triangulation','An audit trail','Thick description'], a:0, w:`Multiple methods corroborate.`},
+ {q:`Transferability in qualitative research is judged mainly by…`, o:['The researcher','The reader, using thick description'], a:1, w:`Reader or user generalizability.`},
+ {q:`Deliberately seeking a student whose story contradicts your emerging category is…`, o:['Negative case analysis','Convenience sampling','Bias'], a:0, w:`Part of adequate engagement.`},
+ {q:`A dated log of codebook versions and analytic decisions is…`, o:['An audit trail','A member check','Triangulation'], a:0, w:`Supports consistency.`},
+ {q:`Interviewing both students and counselors about the same events is…`, o:['Triangulation of sources','Maximum variation','Peer review'], a:0, w:`Multiple data sources.`},
+ {q:`"Reliability" in qualitative terms means…`, o:['Replicable identical results','Results consistent with the data'], a:1, w:`Dependability, not replication.`}],
+quiz:[
+ {q:`Member checks primarily support…`, o:['Credibility','Transferability','Sample size'], a:0, w:`Checking interpretations with participants.`},
+ {q:`Rich, thick description primarily supports…`, o:['Credibility only','Transferability','Reliability coefficients'], a:1, w:`So readers can judge fit.`},
+ {q:`Researcher reflexivity means…`, o:[`Removing yourself from the study`,`Critically reflecting on and disclosing your position and assumptions`,`Using reflective surveys`], a:1, w:`Your influence is made visible.`}],
+defend:[
+ {q:`How do you know your findings are credible?`, a:`I triangulated across interviews, observations and documents; took tentative categories back to six participants, who confirmed and refined them; collected until saturation and examined negative cases; disclosed my position and monitored it in a reflexive journal; and had peers review my coding and claims.`},
+ {q:`Would another researcher get the same results?`, a:`Not necessarily identical, because meaning is constructed and contexts change. The question is whether my results are consistent with my data. My audit trail lets someone follow every step from raw data to findings and judge that.`},
+ {q:`Can your findings generalize?`, a:`Not statistically. I provide thick description of the setting and participants and sought maximum variation, so readers can judge how well the findings transfer to their own contexts.`}],
+read:`Merriam (2009), Chapter 9: "Dealing with validity, reliability, and ethics" — internal validity or credibility, reliability or consistency, external validity or transferability, and the summary table of strategies.`,
+next:['3.4 Ethics','3-4-ethics.html']
+});
+</script>
+</body></html>

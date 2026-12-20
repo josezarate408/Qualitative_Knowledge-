@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Purposeful sampling</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'1.5', level:0, title:'Purposeful sampling',
+question:`Should you pick participants at random?`,
+intro:`<p>A quantitative colleague reviews your proposal: "Randomly sample 15 students from the district roster. Otherwise your sample is biased."</p>
+<p>But a random 15 might include no one who has ever interpreted for a parent, sought counseling, or been the first in their family in a U.S. school. Would they help you understand your question?</p>`,
+predict:{q:`for a qualitative study of help-seeking, is random selection the best way to choose 15 students?`, options:[`Yes, it avoids bias`,`No, choose information-rich cases on purpose`], answer:1,
+ go:`Identify the purposeful sampling strategy in each scenario.`,
+ reveal:`Qualitative studies aim at understanding, not statistical generalization, so they select information-rich cases on purpose, using explicit criteria and a named strategy.`},
+lab:{type:'sort', intro:`Name the sampling strategy.`, buckets:['Typical','Unique','Maximum variation','Convenience','Snowball','Theoretical'], items:[
+ {t:`Each student you interview tells a friend who has also interpreted for their parents at the doctor.`, b:'Snowball', why:`Participants refer others who meet the criteria.`},
+ {t:`You choose students who differ by gender, family country of origin, home language, and counseling use.`, b:'Maximum variation', why:`Deliberate spread on key dimensions.`},
+ {t:`Early interviews suggest older siblings matter, so you seek out oldest children next.`, b:'Theoretical', why:`The emerging analysis drives the next selection.`},
+ {t:`You interview students in the class you teach because they're easy to reach.`, b:'Convenience', why:`Availability. (Also an ethics issue when you're their teacher; see Module 3.4.)`},
+ {t:`You select the one school where students designed their own peer-support app.`, b:'Unique', why:`Chosen because it's unusual.`},
+ {t:`You pick a school whose demographics and resources resemble most district schools.`, b:'Typical', why:`Represents the average case.`}]},
+ideaTitle:`Purposeful sampling, criteria and saturation`,
+idea:`<p>Because the goal is understanding, qualitative researchers use <b>purposeful (purposive) sampling</b>: selecting cases from which the most can be learned. The first step is to decide your <b>selection criteria</b>, the attributes essential to your study, and to say why each matters.</p>
+<table class="cmp"><tr><th>Strategy</th><th>Logic</th></tr>
+<tr><td>Typical</td><td>reflects the average instance</td></tr>
+<tr><td>Unique</td><td>unusual or rare attributes</td></tr>
+<tr><td>Maximum variation</td><td>wide range on key dimensions; shared patterns across difference are especially meaningful</td></tr>
+<tr><td>Convenience</td><td>time, money, location, availability (use sparingly and report honestly)</td></tr>
+<tr><td>Snowball / chain / network</td><td>participants refer others; good for hard-to-reach groups</td></tr>
+<tr><td>Theoretical</td><td>ongoing selection guided by the emerging theory</td></tr></table>
+<p>In a <b>case study</b>, sampling happens twice: first the case, then people, events, sites and documents within it.</p>
+<h3>How many?</h3>
+<p>There's no formula. Propose an approximate number for planning and ethics review, then keep collecting until you reach <b>saturation</b> (or redundancy): new data no longer produce new insights.</p>`,
+terms:[[`Purposeful sampling`,`Deliberately selecting information-rich cases.`],[`Selection criteria`,`The attributes a participant or case must have, with a rationale.`],[`Saturation`,`The point where additional data add no new understanding.`]],
+doit:{title:`Write your sampling plan`,
+ fields:[
+ {key:'samp_criteria', label:'Selection criteria (one per line, with a reason)', rows:4, placeholder:'- In 10th grade at Lincoln High (the case)\n- First in family to attend a U.S. high school (centers first-gen experience)\n- Completed the unit (can speak to its content)'},
+ {key:'samp_type', label:'Primary sampling strategy', options:['Typical','Unique','Maximum variation','Convenience','Snowball / chain / network','Theoretical','Combination']},
+ {key:'samp_n', label:'Approximate number and how you will know when to stop', short:true, placeholder:'About 15–20 students, continuing until saturation'},
+ {key:'samp_access', label:'Access and recruitment', rows:2}],
+ template:`Participants will be selected through <b>{{samp_type}}</b> sampling. Criteria:<br>{{samp_criteria}}<br>Sample size: {{samp_n}}. Recruitment: {{samp_access}}`,
+ model:`Maximum variation sampling within one school. Criteria: 10th grader at Lincoln High; first in family to attend a U.S. high school; completed the unit. Variation sought on gender, family country of origin, home language, and prior contact with counseling. About 16–20 students, continuing until saturation. Recruitment through flyers in Spanish and English, a presentation in health classes by someone other than the students' teacher, and parent information nights; snowball referrals to reach students with counseling experience.`},
+practice:[
+ {q:`You need students who have used school counseling, but few will volunteer publicly. Which strategy helps?`, o:['Snowball','Typical','Random'], a:0, w:`Trusted referrals reach hard-to-find participants.`},
+ {q:`A study wants findings meaningful across very different students. Strategy?`, o:['Maximum variation','Unique','Convenience'], a:0, w:`Patterns across difference carry weight.`},
+ {q:`"I'll interview until new interviews stop adding new ideas." This describes…`, o:['Saturation','Random sampling','Power analysis'], a:0, w:`The working rule for sample size.`},
+ {q:`In a case study, the first sampling decision is…`, o:['Which people to interview','Which case to study','How many documents'], a:1, w:`Then you sample within the case.`},
+ {q:`Picking the only bilingual Mixteco–Spanish counselor in the state is…`, o:['Typical','Unique','Theoretical'], a:1, w:`Rare attributes.`},
+ {q:`What is the first step of purposeful sampling?`, o:['Recruit volunteers','Set selection criteria','Calculate sample size'], a:1, w:`Decide what attributes are essential and why.`}],
+quiz:[
+ {q:`Why do qualitative studies use purposeful rather than random sampling?`, o:[`Random sampling is too expensive`,`The goal is understanding, so information-rich cases are needed`,`Random sampling is unethical`], a:1, w:`Statistical generalization isn't the aim.`},
+ {q:`Convenience sampling is…`, o:[`Ideal`,`Acceptable but should be used sparingly and reported honestly`,`Never acceptable`], a:1, w:`It has some role, but credibility suffers if it's the only rationale.`},
+ {q:`Theoretical sampling is most associated with…`, o:['Phenomenology','Grounded theory','Narrative'], a:1, w:`The emerging theory drives selection.`}],
+defend:[
+ {q:`Isn't your sample biased?`, a:`It is deliberately selected, not biased in the sense of distorting an estimate: I'm not estimating a population parameter. I selected information-rich cases using explicit criteria tied to my purpose, sought maximum variation, and I describe the sample fully so readers can judge transferability.`},
+ {q:`How did you decide on your sample size?`, a:`I proposed 16–20 for planning, then collected until saturation: the last three interviews produced no new codes or categories, which I tracked in my codebook and analytic memos.`},
+ {q:`Why those criteria?`, a:`Each follows from the purpose: first-generation status centers the experience the gap is about; completing the unit lets students speak to its content; variation in home language and counseling contact lets me see how the process differs across students.`}],
+read:`Merriam (2009), Chapter 4 — "Sample selection," the types of purposeful sampling, and sampling in case studies.`,
+next:['2.1 Interviews: structure and questions','2-1-interview-questions.html']
+});
+</script>
+</body></html>

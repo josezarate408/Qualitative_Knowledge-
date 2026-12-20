@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn qualitative research by doing</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--soft:light-dark(#f3f4f7,#1b1e25);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5b6070,#a2a8b6);--line:light-dark(#dfe2e8,#2c313b);--hero:light-dark(#15171c,#0b0c10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.06;margin:0}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero-in{max-width:980px;margin:0 auto;padding:40px 18px 30px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;padding:56px 18px 44px}}
+.hero h1{font-size:clamp(42px,9vw,68px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:#f4a261}
+.hero p{color:#cfd3dc;font-size:17px;max-width:46ch;margin:14px 0 0}
+#galton{width:100%;height:250px;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none}
+.cta .go{background:#f4a261;color:#15171c}.cta .alt{border:1.5px solid #4a505c;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:980px;margin:-1px auto 0;padding:0 18px}
+.stat{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:18px}
+.stat b{display:block;font:600 30px/1.1 Newsreader,serif}.stat span{font-size:13px;color:var(--mute)}
+</style>
+<header class="hero">
+<div class="hero-in">
+<div>
+<h1>Learn qualitative research <em>by doing.</em></h1>
+<p>15 hands-on modules, from worldview and design to interviews, coding, trustworthiness and your methods section. Predict, try it, meet the theory, then do it on one running school mental health study, building a real proposal as you go.</p>
+<div class="cta"><a class="go" id="continue" href="lessons/1-1-what-is-qualitative.html">Start with module 1.1 →</a><a class="alt" href="case-study.html">Meet the case study</a><a class="alt" href="notebook.html">My notebook</a></div>
+</div>
+<svg id="galton" role="img" aria-label="Animated codes drifting together into a few labeled categories, illustrating qualitative analysis"></svg>
+</div>
+</header>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="s-done">0</b><span>modules complete</span></div>
+<div class="stat"><b id="s-streak">0</b><span>day streak</span></div>
+<div class="stat"><b id="s-days">0</b><span>days studied</span></div>
+</div>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:12px 18px 80px}
+.level{margin-top:34px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.lv-head{background:var(--c);color:#fff;padding:20px 20px 18px;display:flex;justify-content:space-between;gap:14px;align-items:flex-end}
+.lv-head h2{font-size:clamp(24px,4.6vw,32px)}
+.lv-head p{margin:0 0 4px;opacity:.9;font-size:14px}
+.ring{flex:none;width:58px;height:58px}
+.lv-body{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.lv-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lv-body .les{display:flex;gap:12px;align-items:center;padding:14px 18px;text-decoration:none;border-top:1px solid var(--line);min-height:64px}
+.lv-body .les:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.dot{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;border:2px solid var(--c);color:var(--c)}
+.dot.full{background:var(--c);color:#fff}
+.lv-body .les b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.lv-body .les small{color:var(--mute);font-size:13px}
+.study{margin-top:30px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);background:var(--soft);border-radius:20px;padding:22px}
+@media(min-width:720px){.study{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}}
+.study h2{font-size:30px;margin-bottom:8px}
+.study p{margin:0 0 10px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.facts div{background:var(--bg);border-radius:14px;padding:12px}
+.facts b{display:block;font:600 26px/1 Newsreader,serif}
+.facts span{font-size:13px;color:var(--mute)}
+footer{margin-top:40px;font-size:14px;color:var(--mute)}
+</style>
+<main>
+<section class="study">
+<div><h2>One study, start to finish</h2><p>Every module's "Do it" section works on the same invented study, <b>Puentes</b>: how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help after a culturally responsive literacy unit. Or use your own topic. Everything you write is saved and assembled into a draft proposal and methods section in your notebook.</p><p><a href="case-study.html"><b>About the Puentes study →</b></a></p></div>
+<div class="facts"><div><b>15</b><span>modules</span></div><div><b>4</b><span>parts</span></div><div><b>1</b><span>coding lab</span></div><div><b>1</b><span>proposal you build</span></div></div>
+</section>
+<div id="levels"></div>
+<footer>Modules follow Merriam, S. B. (2009). <i>Qualitative research: A guide to design and implementation</i> (3rd ed.). Jossey-Bass. Module text, cases and data are original to this site; read the book for the full treatment. Your progress is saved in this browser only.</footer>
+</main>
+
+<script>
+{
+const LV=['#0f8f7e','#e8643c','#7a5af0','#2f6fe0'];/* module list mirrors assets/shell.js */
+const L=[
+['Part 1','Designing a qualitative study','Merriam chapters 1–4',[['1.1','What is qualitative research?','1-1-what-is-qualitative'],['1.2','Types of qualitative research','1-2-types'],['1.3','Qualitative case study','1-3-case-study'],['1.4','Problem, purpose and theoretical framework','1-4-problem-framework'],['1.5','Purposeful sampling','1-5-sampling']]],
+['Part 2','Collecting qualitative data','Merriam chapters 5–7',[['2.1','Interviews: structure and questions','2-1-interview-questions'],['2.2','Probes, the guide and the interview itself','2-2-interview-guide'],['2.3','Being a careful observer','2-3-observation'],['2.4','Mining documents and online data','2-4-documents']]],
+['Part 3','Analyzing qualitative data','Merriam chapters 8–9',[['3.1','Coding and category construction','3-1-coding'],['3.2','Becoming more theoretical; analysis by type','3-2-theoretical'],['3.3','Validity and reliability','3-3-trustworthiness'],['3.4','Ethics','3-4-ethics']]],
+['Part 4','Writing it up','Merriam chapter 10 and appendix',[['4.1','Writing the qualitative report','4-1-writing'],['4.2','Your methodology section','4-2-methods-section']]]];
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const prog=id=>{const s=get('qk-lesson-'+id);if(!s||!s.ans)return 0;return((s.pick!==null&&s.pick!==undefined)+(!!s.lab)+s.ans.filter(a=>a!==null).length)/(2+s.ans.length)};
+let done=0;
+const ring=p=>{const r=24,C=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="${r}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="6"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="Inter,sans-serif">${Math.round(p*100)}%</text></svg>`};
+document.getElementById('levels').innerHTML=L.map(([lv,name,sub,ms],i)=>{const ps=ms.map(m=>prog(m[0]));ps.forEach(p=>{if(p>=1)done++});const avg=ps.reduce((a,b)=>a+b,0)/ps.length;
+ return`<section class="level" style="--c:${LV[i]}"><div class="lv-head"><div><p>${lv} · ${sub}</p><h2>${name}</h2></div>${ring(avg)}</div><div class="lv-body">${ms.map(([id,t,f],j)=>{const p=ps[j];return`<a class="les" href="lessons/${f}.html"><span class="dot ${p>=1?'full':''}">${p>=1?'✓':id}</span><span><b>${t}</b><small>${p>=1?'Complete':p>0?Math.round(p*100)+'% done':'Not started'}</small></span></a>`}).join('')}</div></section>`}).join('');
+document.getElementById('s-done').textContent=done+' / 15';
+const days=get('qk-days')||[];document.getElementById('s-days').textContent=days.length;
+const key=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;let streak=0,d=new Date();if(!days.includes(key(d)))d.setDate(d.getDate()-1);while(days.includes(key(d))){streak++;d.setDate(d.getDate()-1)}
+document.getElementById('s-streak').textContent=streak;
+const last=get('qk-last');if(last&&last.href){const c=document.getElementById('continue');c.href='lessons/'+last.href;c.textContent=`Continue: ${last.id} ${last.title} →`}
+
+// Codes drift in and cluster into a few categories (open coding → category construction)
+const svg=document.getElementById('galton');const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cats=[['Protecting the family','#f4a261'],['Bridge adults','#2a9d8f'],['Visible barriers','#e76f51'],['Familiar words','#8ab4f8']];
+const words=[['handle it',0],['not a burden',0],['family stuff',0],['betraying family',0],['pray, stay busy',0],['my tía',1],['texts at night',1],['named anxiety',1],['someone who gets it',1],['English only',2],['sign-in iPad',2],['friends will see',2],['loca',2],['nervios',3],['ansiedad',3],['in our family too',3],['told mom about class',3],['estrés',3]];
+let W=400,H=250,nodes=[];
+const setup=()=>{W=svg.clientWidth||400;svg.innerHTML='';nodes=[];
+ const cx=i=>W*(0.16+0.225*i);
+ cats.forEach(([n,c],i)=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',cx(i));t.setAttribute('y',H-8);t.setAttribute('text-anchor','middle');t.setAttribute('fill',c);t.setAttribute('font-size',W<480?9:11);t.setAttribute('font-weight','600');t.setAttribute('font-family','Inter,sans-serif');t.textContent=n;t.style.opacity=0;t.style.transition='opacity .8s';svg.appendChild(t);cats[i].el=t;cats[i].x=cx(i)});
+ words.forEach(([w,k],j)=>{const g=document.createElementNS(NS,'g');const t=document.createElementNS(NS,'text');t.setAttribute('font-size',W<480?9.5:11.5);t.setAttribute('font-family','Inter,sans-serif');t.setAttribute('fill','#cfd3dc');t.setAttribute('text-anchor','middle');t.textContent=w;g.appendChild(t);svg.appendChild(g);
+  const n={g,t,k,x:20+Math.random()*(W-40),y:16+Math.random()*(H-80),tx:0,ty:0};nodes.push(n);g.setAttribute('transform',`translate(${n.x},${n.y})`)});
+ const per=[0,0,0,0];nodes.forEach(n=>{n.tx=cats[n.k].x;n.ty=H-30-per[n.k]++*17});};
+let phase=0,t0=0;
+const tick=t=>{if(!t0)t0=t;const u=(t-t0)/1000;
+ if(u>2.2&&phase===0){phase=1;nodes.forEach(n=>n.t.setAttribute('fill',cats[n.k][1]))}
+ if(phase>=1){nodes.forEach(n=>{n.x+=(n.tx-n.x)*0.035;n.y+=(n.ty-n.y)*0.035;n.g.setAttribute('transform',`translate(${n.x},${n.y})`)});if(u>3.4)cats.forEach(c=>c.el.style.opacity=1)}
+ else nodes.forEach((n,i)=>{n.g.setAttribute('transform',`translate(${n.x+Math.sin(u*1.3+i)*4},${n.y+Math.cos(u+i)*3})`)});
+ if(u>11){t0=t;phase=0;setup()}
+ requestAnimationFrame(tick)};
+setup();new ResizeObserver(()=>{if(Math.abs((svg.clientWidth||400)-W)>20){setup();t0=0;phase=0}}).observe(svg);
+if(reduce){nodes.forEach(n=>{n.t.setAttribute('fill',cats[n.k][1]);n.g.setAttribute('transform',`translate(${n.tx},${n.ty})`)});cats.forEach(c=>c.el.style.opacity=1)}else requestAnimationFrame(tick);
+}
+</script>
+<script src="assets/shell.js"></script><script>Shell({prefix:"",current:"home",pager:false,title:"Learn qualitative research by doing"})</script>
+</body>
+</html>

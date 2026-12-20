@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Problem, purpose and theoretical framework</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'1.4', level:0, title:'Problem, purpose and theoretical framework',
+question:`Does an inductive study need a theory?`,
+intro:`<p>A doctoral student writes in her proposal: "Because this is an inductive qualitative study, there is no theoretical framework." Her committee disagrees, and asks her to look at the words in her own problem statement: <i>mental health literacy, stigma, familismo, help-seeking</i>.</p>
+<p>Each of those words comes from a body of literature. They are already shaping what she will notice.</p>`,
+predict:{q:`can a qualitative study have no theoretical framework?`, options:[`Yes, if it's inductive`,`No, every study has one, named or not`], answer:1,
+ go:`Sort each sentence of a problem statement into its move: context, gap, or purpose.`,
+ reveal:`Every study has a framework: the concepts and orientation that shape the problem, purpose, sample, what you notice, and how you interpret. And every problem statement makes the same three moves: context, gap, purpose.`},
+lab:{type:'sort', intro:`These sentences come from one problem statement. Sort each into its move.`, buckets:['Context','Gap','Purpose'], items:[
+ {t:`Anxiety and depression among U.S. adolescents have risen sharply over the last decade.`, b:'Context', why:`Establishes the topic and why it matters.`},
+ {t:`Schools are increasingly where young people first learn about mental health.`, b:'Context', why:`More background that sets up the problem.`},
+ {t:`However, most mental health literacy curricula were developed with mostly white, English-speaking students.`, b:'Gap', why:`"However" signals the turn to what's missing.`},
+ {t:`Little is known about how first-generation Latinx students interpret this content in light of family and language.`, b:'Gap', why:`The precise gap the study fills.`},
+ {t:`The purpose of this study is to understand how first-generation Latinx 10th graders make sense of mental health and help-seeking.`, b:'Purpose', why:`The study's response to the gap.`}]},
+ideaTitle:`From topic to problem, purpose and framework`,
+idea:`<p>A <b>topic</b> is an area of interest. A <b>research problem</b> is a specific puzzle within it: something we don't know or understand. Topics often come from practice, everyday puzzlement, social issues, or the literature.</p>
+<p>A problem statement funnels from general to specific in three moves:</p>
+<ol class="steps"><li><b>Context:</b> what's the topic and why should anyone care?</li><li><b>Gap:</b> what's missing in our knowledge? ("however," "yet," "little is known")</li><li><b>Purpose:</b> "The purpose of this study is to…" followed by research questions.</li></ol>
+<h3>The theoretical framework</h3>
+<p>The <b>theoretical framework</b> is the underlying structure, the scaffolding, of your study: the concepts, models and orientation drawn from the literature of your discipline. It shapes the problem you see, the purpose and questions, the sample, what you notice in the field, how you analyze, and the conversation your findings join.</p>
+<p>Inductive studies don't <i>test</i> their framework, but they are informed by it. To locate yours, look at the key words in your problem statement and ask which literatures they come from.</p>
+<h3>Reviewing the literature</h3>
+<p>The review shows what is known, frames the problem, establishes the gap, and later lets you show what your findings add. Organize it by themes, critique rather than summarize, and stop when you keep meeting the same references and findings.</p>`,
+terms:[[`Research problem`,`A specific gap or puzzle that the study addresses.`],[`Purpose statement`,`One sentence stating what the study will do, usually beginning "The purpose of this study is to…"`],[`Theoretical framework`,`The concepts and theory that form the lens for the whole study.`]],
+doit:{title:`Build your problem statement and name your framework`, intro:`<p>Write each move; the preview stitches them together.</p>`,
+ fields:[
+ {key:'ps_context', label:'1 · Context: why this topic matters', rows:3, placeholder:'Rates of anxiety and depression among adolescents have risen...'},
+ {key:'ps_gap', label:"2 · Gap: what we don't know", rows:3, placeholder:'However, little is known about how...'},
+ {key:'ps_purpose', label:'3 · Purpose', short:true, placeholder:'The purpose of this study is to understand how...'},
+ {key:'ps_rqs', label:'Research questions (2–3)', rows:3, placeholder:'1. How do ...?\n2. What ...?'},
+ {key:'tf_name', label:'Theoretical framework', short:true, placeholder:'e.g., culturally relevant mental health literacy; ecological systems theory'},
+ {key:'tf_shapes', label:'How will the framework shape your questions, sample and analysis?', rows:3}],
+ template:`{{ps_context}} {{ps_gap}} {{ps_purpose}}<br><br><b>Research questions:</b><br>{{ps_rqs}}<br><br><b>Framework:</b> {{tf_name}}. {{tf_shapes}}`,
+ previewLabel:'Your problem statement (goes in your notebook)',
+ model:`<i>Context:</i> Adolescent anxiety and depression have risen sharply, and Latinx youth are among the least likely to receive services. <i>Gap:</i> Yet most mental health literacy curricula were developed with mostly white, English-speaking students; little is known about how first-generation Latinx students interpret this content in light of family, language and cultural understandings of distress. <i>Purpose:</i> The purpose of this study is to understand how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help after a culturally responsive literacy unit. <i>Framework:</i> culturally relevant mental health literacy, which directs attention to cultural idioms of distress, family processes and structural barriers, and sensitizes the analysis to those concepts without testing them.`},
+practice:[
+ {q:`"Yet few studies have examined how students who interpret for their parents experience mental health appointments." This sentence is the…`, o:['Context','Gap','Purpose'], a:1, w:`It names what's missing.`},
+ {q:`"The purpose of this study is to describe…" belongs to the…`, o:['Context','Gap','Purpose'], a:2, w:`The purpose responds to the gap.`},
+ {q:`Your framework influences…`, o:['Only the literature review','Every stage, from problem to interpretation','Only the analysis'], a:1, w:`It's the lens for the whole study.`},
+ {q:`You keep finding the same authors and findings. This signals…`, o:['Your search is broken','You can probably stop reviewing','You need a new topic'], a:1, w:`A kind of saturation in the literature.`},
+ {q:`Which is a topic rather than a research problem?`, o:[`Latinx youth mental health`,`How first-gen students reconcile school and family definitions of distress`], a:0, w:`A topic is an area; a problem is a specific puzzle within it.`},
+ {q:`A good literature review is organized by…`, o:['Author, alphabetically','Theme or concept, with critique','Publication year only'], a:1, w:`Integrated critique by theme.`}],
+quiz:[
+ {q:`The three moves of a problem statement are…`, o:[`Hypothesis, method, result`,`Context, gap, purpose`,`Sample, data, analysis`], a:1, w:`General to specific, ending in the purpose.`},
+ {q:`In an inductive study, the theoretical framework…`, o:[`Is tested with statistics`,`Informs and sensitizes the study without being tested`,`Doesn't exist`], a:1, w:`A lens, not a hypothesis.`},
+ {q:`Where in the report does the literature usually reappear after the review?`, o:[`Nowhere`,`In the discussion, to show what findings add`,`Only in the abstract`], a:1, w:`Findings are positioned against prior work.`}],
+defend:[
+ {q:`What is your theoretical framework and why that one?`, a:`Culturally relevant mental health literacy, because my problem is about how culturally situated understandings of distress shape help-seeking. It tells me to attend to cultural idioms, family roles and structural barriers, it shaped my questions and sampling, and it gives me the conversation my findings will contribute to.`},
+ {q:`Won't a framework bias an inductive analysis?`, a:`All researchers bring a lens; naming it makes its influence visible. I use it to sensitize, not to pre-code. I watch for data that don't fit it, report those, and use reflexive memos and peer review to check that the framework isn't forcing the findings.`},
+ {q:`How do you know there's a gap?`, a:`My review, organized by themes, shows that most literacy curricula and evaluations studied predominantly white, English-speaking samples, and that existing studies of Latinx youth measure stigma scores rather than how students make sense of content. Recent reviews make the same observation.`}],
+read:`Merriam (2009), Chapter 4: "Designing your study and selecting a sample" — the sections on the research problem, the theoretical framework, and reviewing the literature.`,
+next:['1.5 Purposeful sampling','1-5-sampling.html']
+});
+</script>
+</body></html>

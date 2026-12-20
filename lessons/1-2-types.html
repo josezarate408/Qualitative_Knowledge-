@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Types of qualitative research</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'1.2', level:0, title:'Types of qualitative research',
+question:`Basic study, plus what?`,
+intro:`<p>A graduate student writes: "My study is grounded theory because I'm coding interviews into themes." Her advisor circles the sentence in red.</p>
+<p>Nearly every qualitative study codes data. What distinguishes the types is not coding but the <b>extra dimension</b> each adds to the basic interpretive study.</p>`,
+predict:{q:`is a study grounded theory because it uses coding?`, options:[`Yes, coding is what grounded theory is`,`No, the type is set by its purpose and product`], answer:1,
+ go:`Match each proposal to its type by asking what it adds beyond themes.`,
+ reveal:`Every type shares the basic study's core: meaning, the researcher as instrument, inductive analysis, rich description. Each adds one thing: an essence (phenomenology), a theory (grounded theory), culture (ethnography), stories (narrative), or power (critical).`},
+lab:{type:'sort', intro:`Each is a (fictional) proposal. Pick the type that fits best.`, buckets:['Basic qualitative','Phenomenology','Grounded theory','Ethnography','Narrative analysis','Critical qualitative'], items:[
+ {t:`Twelve students who've interpreted for a parent in therapy are interviewed to capture the essential structure of that experience.`, b:'Phenomenology', why:`One shared lived experience; the goal is its essence.`},
+ {t:`A researcher spends a year with a youth soccer club, documenting rituals, slang and norms about "toughness" and emotion.`, b:'Ethnography', why:`Immersion and a cultural interpretation.`},
+ {t:`Interviews, sampled step by step as concepts emerge, produce a model of how teens move from self-reliance to formal help.`, b:'Grounded theory', why:`Theoretical sampling and constant comparison yield a substantive theory of a process.`},
+ {t:`Counselors are interviewed about how they adapt the curriculum; the report presents recurring themes.`, b:'Basic qualitative', why:`Meaning and process, themes as product, nothing extra.`},
+ {t:`Students co-analyze discipline referrals with the researcher to show how "defiance" hides unmet mental health needs, then present to the board.`, b:'Critical qualitative', why:`Power, participation and action.`},
+ {t:`Three young women each tell their life story; the analysis examines turning points and how each story is told.`, b:'Narrative analysis', why:`Stories are both the data and the unit of analysis.`}]},
+ideaTitle:`Six common types`,
+idea:`<p>The <b>basic qualitative study</b> is by far the most common type in applied fields. It seeks to understand how people interpret their experiences; data come from interviews, observations or documents; analysis identifies recurring patterns; findings are richly described. Every other type shares all of that and adds a dimension:</p>
+<table class="cmp"><tr><th>Type</th><th>…plus</th><th>Typical product</th></tr>
+<tr><td><b>Phenomenology</b></td><td>the essence of a lived experience</td><td>composite description of what the experience is</td></tr>
+<tr><td><b>Grounded theory</b></td><td>a substantive theory built from data</td><td>core category and a model of a process</td></tr>
+<tr><td><b>Ethnography</b></td><td>culture, via immersion</td><td>cultural description of a group</td></tr>
+<tr><td><b>Narrative analysis</b></td><td>stories as data and unit of analysis</td><td>analysis of structure, content, function of stories</td></tr>
+<tr><td><b>Critical qualitative</b></td><td>power, with an aim to change it</td><td>critique and action</td></tr></table>
+<h3>Distinctive tools</h3>
+<p><b>Phenomenology</b> brackets the researcher's prior assumptions (epoche), then uses phenomenological reduction, horizontalization (treating every statement as equally weighted at first) and imaginative variation to reach the essence. <b>Grounded theory</b> (Glaser &amp; Strauss) uses theoretical sampling and the constant comparative method, building toward a core category. <b>Ethnography</b> requires time in the field and a cultural lens; observation alone doesn't make a study ethnographic. <b>Narrative</b> approaches can be biographical, psychological or linguistic. <b>Critical</b> research is an umbrella for feminist, critical race, queer, postcolonial and participatory action work.</p>`,
+terms:[[`Epoche / bracketing`,`Setting aside your prior assumptions to see an experience freshly.`],[`Horizontalization`,`Laying out all data and treating each statement as having equal weight at first.`],[`Theoretical sampling`,`Choosing the next data source based on what the emerging theory needs.`],[`Core category`,`The central concept that links the other categories in a grounded theory.`]],
+doit:{title:`Pick and justify your type`, intro:`<p>Look back at your question from Module 1.1, then decide.</p>`,
+ fields:[
+ {key:'type', label:'Type of qualitative study', options:['Basic qualitative study','Phenomenology','Grounded theory','Ethnography','Narrative analysis','Critical qualitative research','Qualitative case study (Module 1.3)']},
+ {key:'type_why', label:'Justify the choice (2–3 sentences)', hint:'What does your question need that this type provides? Why not the nearest alternative?'},
+ {key:'rq_revised', label:'Revise your research question so it fits the type', short:true}],
+ template:`This is a <b>{{type}}</b>. {{type_why}}<br><br>Revised question: <i>{{rq_revised}}</i>`,
+ model:`<b>Basic qualitative study.</b> The goal is to understand how students interpret mental health and the process of deciding whether to seek help, not to capture the essence of one shared experience (phenomenology) or to produce a formal theory (grounded theory). A grounded theory could follow once key concepts are known.`},
+practice:[
+ {q:`A study asks "What is the lived experience of being the only bilingual member of a family in a crisis?" Best type:`, o:['Phenomenology','Ethnography','Narrative analysis'], a:0, w:`One experience, its essence.`},
+ {q:`The product will be "a model explaining how school staff decide to refer a student." Best type:`, o:['Basic qualitative','Grounded theory','Ethnography'], a:1, w:`A theory of a process.`},
+ {q:`A researcher spends two years at a migrant education program studying its shared beliefs and practices. Best type:`, o:['Ethnography','Case study only','Phenomenology'], a:0, w:`Culture via immersion. (It could also be framed as an ethnographic case study.)`},
+ {q:`Analysis focuses on how participants structure accounts of their first therapy session: beginning, conflict, resolution. Best type:`, o:['Narrative analysis','Grounded theory','Basic qualitative'], a:0, w:`The story's structure is the object of analysis.`},
+ {q:`Which tool belongs to phenomenology?`, o:['Theoretical sampling','Epoche','Participant observation as primary method'], a:1, w:`Bracketing prior assumptions.`},
+ {q:`Which tool belongs to grounded theory?`, o:['Imaginative variation','Constant comparative method','Horizontalization'], a:1, w:`Constant comparison is grounded theory's signature (and widely borrowed).`},
+ {q:`A study uses feminist theory to examine how mothers' caregiving labor is erased in school mental health plans, with an aim to change those plans. Best type:`, o:['Critical qualitative','Basic qualitative','Phenomenology'], a:0, w:`Power and change.`}],
+quiz:[
+ {q:`What do all six types share?`, o:[`A focus on meaning, inductive analysis, rich description`,`Theoretical sampling`,`Extended immersion`], a:0, w:`They all build on the basic interpretive study.`},
+ {q:`A study that observes a classroom for two weeks and reports themes is most accurately called…`, o:['Ethnography','A basic qualitative study using observation','Grounded theory'], a:1, w:`Without a cultural interpretation and extended immersion, it isn't ethnography.`},
+ {q:`Horizontalization means…`, o:[`Comparing across sites`,`Treating all statements as equally weighted at first`,`Sampling horizontally across grades`], a:1, w:`A phenomenological analytic step.`}],
+defend:[
+ {q:`Why not call your study phenomenology?`, a:`Phenomenology seeks the essence of a single shared lived experience. My question is about a broader process of meaning-making and decision-making across varied experiences, which fits a basic qualitative design better.`},
+ {q:`What would make your study grounded theory?`, a:`A goal of producing a substantive theory of the help-seeking process; theoretical sampling guided by emerging concepts; constant comparison toward a core category; and a final model linking conditions, actions and consequences.`},
+ {q:`Isn't a "basic" study less rigorous?`, a:`No. "Basic" describes the purpose (understanding meaning and process), not the quality. It uses the same rigor strategies as any type: purposeful sampling, systematic analysis, triangulation, member checks, reflexivity and thick description.`}],
+read:`Merriam (2009), Chapter 2: "Types of qualitative research," including the summary table comparing the six types.`,
+next:['1.3 Qualitative case study','1-3-case-study.html']
+});
+</script>
+</body></html>
