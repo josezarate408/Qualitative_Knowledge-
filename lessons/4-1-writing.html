@@ -18,7 +18,7 @@ lab:{type:'reveal', key:'find_para', label:'Findings paragraph draft', lesson:'4
  expert:`<p><b>Culturally familiar words as an opening.</b> For many students, the unit's use of culturally familiar terms for distress transformed what had seemed like a private failing into a shared, nameable experience. When Ms. Reyes introduced <i>nervios</i> and <i>ataques de nervios</i>, Itzel recognized her mother's experience and concluded that distress was "something that happens to people, like in our family too." Familiar words also seemed to lower the stakes of talking: Marco noted that <i>ansiedad</i> in Spanish "hit different" from the clinical-sounding English term, and Daniela's father dismissed "mental health" but readily accepted <i>estrés</i>. Notably, students used this language to open indirect conversations at home. Itzel told her mother "about the class. Not about me," a disclosure that protected the family while testing whether the topic was safe. Culturally familiar vocabulary thus functioned less as new knowledge than as a bridge, legitimizing distress within family frames and creating low-risk openings for help-seeking.</p><p class="small mute">Notice: claim first; evidence from three participants; short, integrated quotes; interpretation ("functioned less as… than as a bridge"); a link back to help-seeking.</p>`},
 ideaTitle:`Preparing, structuring and writing the report`,
 idea:`<h3>Prepare</h3>
-<ul><li><b>Audience:</b> who will read it (committee, journal, practitioners, participants, policymakers)? It changes emphasis, length and style.</li>
+<ul><li><b>Audience:</b> who will read it (instructors, journals, practitioners, participants, policymakers)? It changes emphasis, length and style.</li>
 <li><b>Focus:</b> what is the report's central message? It should be stateable in a sentence.</li>
 <li><b>Outline:</b> sort data and categories into an outline before drafting. Then just start writing; it's part of the thinking.</li></ul>
 <h3>Contents of a report</h3>
@@ -31,25 +31,34 @@ idea:`<h3>Prepare</h3>
 terms:[[`Vignette`,`A short, vivid narrative portrait of a scene, person or event.`],[`Findings`,`The categories or themes, with evidence, that answer the research question.`],[`Discussion`,`Interprets findings in light of the literature and draws implications.`]],
 doit:{title:`Outline your report`,
  fields:[
- {key:'rep_audience', label:'Primary audience', short:true, placeholder:'Dissertation committee; later, school counselors'},
+ {key:'rep_audience', label:'Primary audience', short:true, placeholder:'Journal readers; later, school counselors'},
  {key:'rep_focus', label:'Central message in one sentence', short:true},
  {key:'rep_outline', label:'Findings outline: one category per line, with the 2–3 strongest pieces of evidence', rows:6},
  {key:'rep_implications', label:'Implications for practice or policy (2–3)', rows:3}],
  template:`<b>Audience:</b> {{rep_audience}}<br><b>Central message:</b> {{rep_focus}}<br><b>Findings:</b><br>{{rep_outline}}<br><b>Implications:</b><br>{{rep_implications}}`},
+goals:[`Prepare to write by deciding audience and focus`,`Structure a qualitative report`,`Write findings that balance claims, evidence and interpretation`,`Choose ways to share findings with different audiences`],
+book:[
+ {h:`Writing is part of analysis`, level:'basic', html:`<p>Many people imagine research as: collect data, analyze data, then "write it up." In qualitative research, writing is where much of the thinking happens. Drafting a findings section forces you to decide what each category means, which evidence supports it, and how the categories fit together. Expect to discover things as you write.</p>
+<p>Before drafting, answer two questions: <b>Who is the audience?</b> (Instructors, a journal, teachers, families, policymakers.) And <b>what is the main message?</b> If you can't say it in a sentence, keep thinking.</p>`},
+ {h:`Writing a findings paragraph`, level:'basic', html:`<p>Draft a paragraph for one category, then compare it with an expert version.</p>`, sim:'main', simTitle:`Claim, evidence, interpretation`},
+ {idea:true},
+ {h:`Anatomy of a findings section`, level:'core', html:`<p>A common structure for each finding:</p>
+<ol class="steps"><li><b>Name the category</b> in a claim-like heading.</li><li><b>State the claim</b> in one or two sentences.</li><li><b>Present evidence</b> from several participants: short quotes woven into your sentences, a longer block quote only when the wording itself matters.</li><li><b>Interpret</b> what the evidence shows, including variation and exceptions.</li><li><b>Connect</b> back to the research question and forward to the next category.</li></ol>
+<p>Open the findings with a brief overview (often a table or figure of categories) so readers can see the whole before the parts.</p>`},
+ {h:`Outlining your report`, level:'core', doit:true}
+],
+summary:[`Writing is part of analysis; decide audience and main message first.`,`Reports typically include introduction, literature and framework, methodology, findings and discussion.`,`Each finding: claim, evidence from several participants, interpretation, connection.`,`Balance description and analysis; adapt format to each audience.`],
 seminar:{
- intro:`Doctoral writing treats representation as a methodological and ethical question, not just style.`,
  debates:[
  {title:`The crisis of representation`, text:`From the 1980s (Clifford & Marcus; Denzin & Lincoln's "fifth moment"), qualitative researchers questioned whether texts can straightforwardly represent others' lives. Responses include reflexive writing, polyvocal texts, and writing as a method of inquiry (Richardson & St. Pierre).`},
  {title:`Whose voice?`, positions:[[`Giving voice`,`Findings amplify participants' perspectives.`],[`Critique`,`Researchers select, edit and frame voices; "giving voice" can obscure the researcher's authority. Make selection and framing transparent.`],[`Counter-storytelling`,`Critical race methodology uses composite and counter-stories to challenge majoritarian narratives (Solórzano & Yosso, 2002).`]]},
  {title:`Reporting standards in writing`, text:`JARS-Qual specifies what to report in the method (researcher description, participants, data collection, analysis, methodological integrity) and results (findings with evidence, synthesis). It's widely used in psychology and education journals.`}],
- readings:[`Richardson, L., & St. Pierre, E. A. (2005). Writing: A method of inquiry. In N. K. Denzin & Y. S. Lincoln (Eds.), <i>The SAGE handbook of qualitative research</i> (3rd ed., pp. 959–978). Sage.`,`Wolcott, H. F. (2009). <i>Writing up qualitative research</i> (3rd ed.). Sage.`,`Levitt, H. M., Bamberg, M., Creswell, J. W., Frost, D. M., Josselson, R., & Suárez-Orozco, C. (2018). Journal article reporting standards for qualitative primary, qualitative meta-analytic, and mixed methods research in psychology: The APA Publications and Communications Board task force report. <i>American Psychologist, 73</i>(1), 26–46.`,`Solórzano, D. G., & Yosso, T. J. (2002). Critical race methodology: Counter-storytelling as an analytical framework for education research. <i>Qualitative Inquiry, 8</i>(1), 23–44.`],
- comps:{q:`Discuss the crisis of representation and its implications for writing up qualitative findings about marginalized youth. How would you represent participants' voices responsibly in a dissertation and a journal article?`,
-  outline:`<ol><li>Explain the crisis and responses (reflexivity, polyvocality, writing as inquiry).</li><li>Risks: extracting quotes, deficit framing, the researcher's hidden authority.</li><li>Practices: transparent selection criteria for quotes; original-language quotes; describing participants as whole people; reflexive passages; member reflections on representations; counter-stories where appropriate.</li><li>Genre differences: dissertation depth vs. article constraints (JARS-Qual).</li></ol>`}
+ readings:[`Richardson, L., & St. Pierre, E. A. (2005). Writing: A method of inquiry. In N. K. Denzin & Y. S. Lincoln (Eds.), <i>The SAGE handbook of qualitative research</i> (3rd ed., pp. 959–978). Sage.`,`Wolcott, H. F. (2009). <i>Writing up qualitative research</i> (3rd ed.). Sage.`,`Levitt, H. M., Bamberg, M., Creswell, J. W., Frost, D. M., Josselson, R., & Suárez-Orozco, C. (2018). Journal article reporting standards for qualitative primary, qualitative meta-analytic, and mixed methods research in psychology: The APA Publications and Communications Board task force report. <i>American Psychologist, 73</i>(1), 26–46.`,`Solórzano, D. G., & Yosso, T. J. (2002). Critical race methodology: Counter-storytelling as an analytical framework for education research. <i>Qualitative Inquiry, 8</i>(1), 23–44.`]
 },
 practice:[
  {q:`A findings paragraph that is only quotes is weak because…`, o:[`Quotes are unreliable`,`It leaves interpretation to the reader`,`It's too short`], a:1, w:`Make the analytic claim explicit.`},
  {q:`Where do participant and setting descriptions help most?`, o:['Transferability','Sample size','Reliability coefficients'], a:0, w:`Readers judge fit to their context.`},
- {q:`For a school board, the best format is probably…`, o:['A 200-page dissertation','A short brief with key findings and recommendations'], a:1, w:`Fit the audience.`},
+ {q:`For a school board, the best format is probably…`, o:['A 200-page report','A short brief with key findings and recommendations'], a:1, w:`Fit the audience.`},
  {q:`The best order within a findings paragraph is…`, o:['Quote, quote, quote','Claim, evidence, interpretation'], a:1, w:`Lead with the claim.`},
  {q:`Evidence for a category should come from…`, o:['One vivid participant','Several participants, where possible'], a:1, w:`Shows the pattern, not an anecdote.`},
  {q:`Before drafting, it helps most to…`, o:['Choose fonts','Decide audience and focus and outline'], a:1, w:`Preparation shapes everything.`}],

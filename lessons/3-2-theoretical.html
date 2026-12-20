@@ -6,7 +6,7 @@
 Lesson({
 id:'3.2', level:2, title:'Becoming more theoretical; analysis by type',
 question:`Are four categories the end of the analysis?`,
-intro:`<p>You have four strong Puentes categories: protecting the family, bridge adults, visible and linguistic barriers, and culturally familiar words as an opening. A committee member asks: "How do these relate to each other?"</p>
+intro:`<p>You have four strong Puentes categories: protecting the family, bridge adults, visible and linguistic barriers, and culturally familiar words as an opening. A colleague asks: "How do these relate to each other?"</p>
 <p>That question pushes the analysis from <b>describing</b> categories toward <b>explaining</b> how they connect.</p>`,
 predict:{q:`is a list of well-supported categories the highest level of analysis?`, options:[`Yes, that's the finding`,`No, you can go further by linking them`], answer:1,
  go:`Match each analysis strategy to the type of study it belongs to.`,
@@ -21,7 +21,7 @@ lab:{type:'sort', intro:`Which type of study is each analytic strategy most asso
 ideaTitle:`Levels of analysis, and analysis by type`,
 idea:`<p>Analysis can be pictured as levels of abstraction:</p>
 <ol class="steps"><li><b>Description:</b> organizing data chronologically or topically to tell what happened.</li>
-<li><b>Category construction:</b> themes, patterns or findings that answer the question (Module 3.1).</li>
+<li><b>Category construction:</b> themes, patterns or findings that answer the question (Chapter 3.1).</li>
 <li><b>Becoming more theoretical:</b> linking categories in a meaningful way, proposing how they relate, building a model or theory. A diagram often helps you see the relationships.</li></ol>
 <p>Thinking about how categories relate (which are conditions, which are processes, which are outcomes) is how a basic study can yield a framework that explains the phenomenon, and how grounded theory arrives at a core category.</p>
 <h3>Analysis by type</h3>
@@ -33,23 +33,32 @@ idea:`<p>Analysis can be pictured as levels of abstraction:</p>
 <li><b>Case studies</b>: within-case analysis, then cross-case analysis in multisite studies.</li>
 <li><b>Content analysis</b> and <b>analytic induction</b>: the first systematically analyzes content (counting optional); the second refines a hypothesis by seeking negative cases until it fits all cases.</li></ul>`,
 terms:[[`Axial coding`,`Relating categories to their properties and to each other.`],[`Selective coding`,`Integrating categories around a core category.`],[`Analytic induction`,`Revising a hypothesis case by case until it accounts for every case, including negative ones.`],[`Cross-case analysis`,`Building general explanations that fit the individual cases.`]],
-doit:{title:`Link your categories into a model`, intro:`<p>Use your categories from Module 3.1 (or the example ones).</p>`,
+doit:{title:`Link your categories into a model`, intro:`<p>Use your categories from Chapter 3.1 (or the example ones).</p>`,
  fields:[
  {key:'model_core', label:'Is one category central (a core idea that links the others)? Which, and why?', rows:3},
  {key:'model_links', label:'Describe the relationships as arrows, one per line (A → B: how)', rows:4, placeholder:'Protecting the family → hiding distress: students weigh help against burdening parents\nCulturally familiar words → talking to mom: ...'},
  {key:'model_statement', label:'One-paragraph explanatory statement of your model', rows:4}],
  template:`<b>Core:</b> {{model_core}}<br><b>Relationships:</b><br>{{model_links}}<br><br>{{model_statement}}`,
  model:`<b>Core:</b> "Negotiating loyalty": students frame help-seeking as a question of loyalty to the family. <b>Relationships:</b> protecting the family → concealment; school barriers (English-only, public sign-in) → reinforce concealment; bridge adults → private naming of distress; culturally familiar words in the unit → reframe distress as normal "in our family too" → indirect disclosure to parents (talking about the class). <b>Statement:</b> Students' help-seeking was organized around negotiating loyalty. Where school structures made help public or foreign, concealment held; where culturally familiar language and trusted bridge adults made distress nameable without betraying the family, students began indirect, family-safe forms of disclosure.`},
+goals:[`Distinguish description, categories and theory as levels of analysis`,`Link categories into an explanatory model`,`Recognize the distinctive analytic strategies of each type of qualitative study`],
+book:[
+ {h:`Climbing the ladder of abstraction`, level:'basic', html:`<p>Imagine three versions of a findings section. The first retells what each student said, interview by interview. The second presents four categories with evidence. The third shows how those categories <i>relate</i>: family loyalty leads to concealment; school structures reinforce it; trusted bridge adults and familiar words open safe paths to disclosure. Each version climbs higher on a ladder of abstraction: <b>description → categories → theory</b>.</p>
+<p>Not every study must reach the top rung, but knowing the ladder helps you see what your analysis could become.</p>`},
+ {h:`Strategies by type`, level:'basic', html:`<p>Each type of qualitative study has signature analytic moves. Match them.</p>`, sim:'main', simTitle:`Which analysis belongs to which type?`},
+ {idea:true},
+ {h:`How to link categories`, level:'core', html:`<p>Useful questions for moving from categories to a model:</p>
+<ul><li>Which category seems to come <b>first</b> in students' accounts, and which later?</li><li>Which are <b>conditions</b> (what has to be in place), which are <b>actions</b> (what people do), and which are <b>consequences</b>?</li><li>Does one category <b>explain variation</b> in the others? That may be a core category.</li><li>Where does the pattern <b>break</b>? Negative cases sharpen the model.</li></ul>
+<p>Drawing a diagram (boxes and arrows) often reveals gaps you can't see in text. Then return to the data to check each arrow.</p>`},
+ {h:`Linking your categories`, level:'core', doit:true}
+],
+summary:[`Analysis can stay descriptive, construct categories, or link categories into a model or theory.`,`Linking categories asks about sequence, conditions, actions, consequences and core categories.`,`Each study type has signature strategies: phenomenological reduction, GT coding toward a core category, cultural interpretation, narrative analysis, within- and cross-case analysis.`],
 seminar:{
- intro:`How qualitative research produces theory, and what counts as theory, is a core doctoral question.`,
  debates:[
  {title:`Induction, deduction, abduction`, positions:[[`Induction`,`Generalizing from data to concepts (classic GT ideal).`],[`Deduction`,`Applying existing theory to data (template or framework analysis).`],[`Abduction`,`Inference to the best explanation for surprising observations; theory and data in iterative dialogue (Peirce; Timmermans & Tavory, 2012). Many argue all real qualitative analysis is abductive.`]],
   take:`Describe your analysis honestly: few studies are purely inductive.`},
  {title:`Data displays`, text:`Miles, Huberman and Saldaña advocate matrices and networks for systematic analysis: case-ordered matrices, conceptually clustered matrices, causal networks, and checklists. Displays make cross-case patterns visible and auditable.`},
  {title:`Levels of theory`, positions:[[`Substantive theory`,`Explains a specific area (e.g., help-seeking among first-gen Latinx teens).`],[`Formal theory`,`A more abstract theory across substantive areas (e.g., disclosure under loyalty constraints).`],[`Middle-range theory`,`Merton: theories between working hypotheses and grand theory; where most qualitative theorizing sits.`]]}],
- readings:[`Timmermans, S., & Tavory, I. (2012). Theory construction in qualitative research: From grounded theory to abductive analysis. <i>Sociological Theory, 30</i>(3), 167–186.`,`Miles, M. B., Huberman, A. M., & Saldaña, J. (2020). <i>Qualitative data analysis: A methods sourcebook</i> (4th ed.). Sage.`,`Glaser, B. G., & Strauss, A. L. (1967). <i>The discovery of grounded theory: Strategies for qualitative research</i>. Aldine.`,`Swedberg, R. (Ed.). (2014). <i>Theorizing in social science: The context of discovery</i>. Stanford University Press.`],
- comps:{q:`Explain abductive analysis and argue whether it better describes how qualitative researchers build theory than pure induction. Illustrate with a surprising finding from a study of adolescent help-seeking.`,
-  outline:`<ol><li>Define induction, deduction, abduction; Peirce; Timmermans & Tavory.</li><li>Argument: researchers always bring theoretical sensitivity; surprises are recognized only against expectations; abduction makes this explicit.</li><li>Illustration: a surprising finding (students disclosing to parents indirectly "about the class") that existing stigma theory doesn't predict; abduct an explanation (disclosure as loyalty-preserving testing), check it against other cases and literature (e.g., family systems, disclosure theories).</li><li>Implications: methodological memos documenting surprises; variation in sampling to test the explanation.</li></ol>`}
+ readings:[`Timmermans, S., & Tavory, I. (2012). Theory construction in qualitative research: From grounded theory to abductive analysis. <i>Sociological Theory, 30</i>(3), 167–186.`,`Miles, M. B., Huberman, A. M., & Saldaña, J. (2020). <i>Qualitative data analysis: A methods sourcebook</i> (4th ed.). Sage.`,`Glaser, B. G., & Strauss, A. L. (1967). <i>The discovery of grounded theory: Strategies for qualitative research</i>. Aldine.`,`Swedberg, R. (Ed.). (2014). <i>Theorizing in social science: The context of discovery</i>. Stanford University Press.`]
 },
 practice:[
  {q:`"Students first protect the family; when bridge adults appear, they disclose privately" is an example of…`, o:['Description','Category construction','Becoming more theoretical'], a:2, w:`It links categories into a process.`},

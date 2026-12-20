@@ -28,7 +28,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 </style>
 </head>
 <body>
-<div class="band" style="--c:#7a5af0;background:#7a5af0"><div><h1>My research notebook</h1><p>Everything you write in the "Do it" sections, the coding lab and "Explain it back," gathered in one place and assembled into a draft proposal. Saved in this browser only: download it or back it up.</p></div></div>
+<div class="band" style="--c:#7a5af0;background:#7a5af0"><div><h1>My research notebook</h1><p>Everything you write in the chapter exercises, the coding lab and "Write to learn," gathered in one place and assembled into a draft proposal. Saved in this browser only: download it or back it up.</p></div></div>
 <main>
 <div id="bar"></div>
 <div id="nb"></div>
@@ -56,7 +56,7 @@ flat.forEach(([id,title])=>{const ks=byLesson(id);const cat=id==='3.1'&&C.cats&&
  if(cat){html+=`<div class="ent"><div class="k">Coding lab categories</div>`;md+=`\n### Coding lab categories\n`;
   C.cats.forEach(c=>{const codes=Object.keys(C.assign).filter(k=>C.assign[k]===c);html+=`<div class="v"><b>${esc(c)}</b>: ${esc(codes.join('; ')||'—')}${C.memos[c]?`<br><i>${esc(C.memos[c])}</i>`:''}</div>`;md+=`\n- **${c}**: ${codes.join('; ')||'—'}${C.memos[c]?`\n  - Memo: ${C.memos[c]}`:''}`});html+='</div>';md+='\n'}
  html+='</section>'});
-document.getElementById('nb').innerHTML=html||'<p class="empty">Nothing here yet. Work through the modules; every answer you type in a "Do it" section appears here automatically.</p>';
+document.getElementById('nb').innerHTML=html||'<p class="empty">Nothing here yet. Work through the chapters; every answer you type in an exercise appears here automatically.</p>';
 const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
 const bar=document.getElementById('bar');
 bar.innerHTML=`<button class="btn" id="md">Download notebook (Markdown)</button><button class="btn alt" id="cp">Copy all</button><button class="btn alt" id="bk">Back up progress</button><label class="btn alt">Restore backup<input type="file" id="rs" accept=".json" hidden></label><button class="btn alt" id="wipe">Erase everything</button>`;

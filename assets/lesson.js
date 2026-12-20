@@ -53,6 +53,27 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
 .pill select{min-height:28px;max-width:96px;font-size:12px;border:0;padding:0 2px;background:transparent}
 .cb input[type=text],.codeIn{width:100%;font:15px Inter,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);min-height:42px}
 .cat textarea{width:100%;min-height:56px;font:14px Inter,sans-serif;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink);margin-top:6px}
+.book section h2 .secno{color:var(--lv);font-variant-numeric:tabular-nums;margin-right:4px}
+.lvtag{display:inline-block;font:600 11.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin:0 0 6px}
+.lv-basic{background:color-mix(in srgb,#0f8f7e 14%,transparent);color:#0b6f62}.lv-core{background:color-mix(in srgb,var(--lv) 14%,transparent);color:var(--lv)}.lv-advanced{background:color-mix(in srgb,#c2185b 13%,transparent);color:#a3144d}
+figure.sim{margin:18px 0;border:1.5px solid color-mix(in srgb,var(--lv) 40%,var(--line));border-radius:16px;padding:16px 18px;background:var(--bg)}
+figure.sim figcaption{font:600 13px Inter,sans-serif;color:var(--lv);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.exercise{border-left:4px solid var(--lv);background:var(--soft);border-radius:0 14px 14px 0;padding:14px 16px;margin:14px 0}
+.exk{font:600 12.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--lv);margin:0 0 6px}
+.goalbox{border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 8px;background:var(--soft)}
+.goalbox ul{margin:4px 0 0;padding-left:1.2em}
+.sumlist li{margin:6px 0}
+dl.gloss{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 16px}dl.gloss dt{font-weight:600}dl.gloss dd{margin:0}
+@media(max-width:600px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dd{margin-bottom:8px}}
+.book p,.book li{font-size:17px;line-height:1.7}
+.dlg{border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:340px;overflow:auto;background:var(--soft);margin:8px 0}
+.dlg .r{margin:6px 0}.dlg .r b{font:600 12px Inter,sans-serif;color:var(--mute);margin-right:6px}
+.meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--lv);transition:width .4s}
+.satsvg{width:100%;height:auto;display:block;margin:8px 0}
+.alrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.alrow select{width:100%;font:15px Inter,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--bg);color:var(--ink)}
+.alout li{margin:6px 0}.alout .ok{color:var(--g)}.alout .bad{color:var(--bad)}
+@media(max-width:600px){.alrow{grid-template-columns:minmax(0,1fr)}}
 .pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 12px}
 .posc{background:var(--soft);border-radius:14px;padding:12px 14px;border-left:4px solid var(--lv)}
 .posc p{margin:4px 0 0;font-size:15px}
@@ -63,57 +84,72 @@ ul.refs{padding-left:0;list-style:none}ul.refs li{padding-left:2em;text-indent:-
 `;
 
   const LV = ['#0f8f7e', '#e8643c', '#7a5af0', '#2f6fe0', '#c2185b'];
-  const LN = ['Designing a qualitative study', 'Collecting qualitative data', 'Analyzing qualitative data', 'Writing it up', 'Doctoral seminar: the qualitative research process in depth'];
+  const LN = ['Designing a qualitative study', 'Collecting qualitative data', 'Analyzing qualitative data', 'Writing it up', 'Advanced: the research process in depth'];
 
   window.Lesson = function (L) {
     const key = 'qk-lesson-' + L.id;
-    let st = { pick: null, lab: false, ans: L.quiz.map(() => null), labState: {}, streak: 0, solved: 0 };
+    let st = { pick: null, lab: false, ans: L.quiz.map(() => null), labState: {}, extra: {}, streak: 0, solved: 0 };
     const s0 = get(key, null); if (s0 && s0.ans && s0.ans.length === L.quiz.length) st = Object.assign(st, s0);
+    st.extra = st.extra || {};
     const save = () => put(key, st);
     document.title = L.title + ' · Qualitative research by doing';
     const style = document.createElement('style'); style.textContent = extraCss; document.head.appendChild(style);
     document.documentElement.style.setProperty('--lv', LV[L.level] || LV[0]);
     try { put('qk-last', { id: L.id, title: L.title, href: location.pathname.split('/').pop() }); const d = new Date(), k = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, days = get('qk-days', []); if (!days.includes(k)) { days.push(k); put('qk-days', days.slice(-400)); } } catch (e) { }
 
+    // ---------- assemble the chapter: sections in reading order ----------
     const D = L.doit;
-    document.body.insertAdjacentHTML('afterbegin', `
-<header class="lhead"><div class="prog"><i id="progbar"></i></div><div class="bar"><span>Module ${L.id}</span><span id="pct">0% complete</span></div></header>
-<div class="band" id="top"><div class="band-in"><p class="kicker">Part ${L.level + 1} · ${LN[L.level] || ''} · Module ${L.id}</p><h1>${L.question}</h1><p class="topic">${esc(L.title)}</p></div></div>
-<main>
-<div class="hero">
-${L.intro}
-<div class="card">
-<p style="font-weight:500;margin-bottom:4px">Predict first: ${L.predict.q}</p>
+    let seq = (L.book || []).slice();
+    if (!seq.some(x => x.idea)) seq.splice(Math.min(1, seq.length), 0, { idea: true });
+    if (!seq.some(x => x.sim === 'main')) { const i = seq.findIndex(x => x.idea); seq.splice(i, 0, { h: L.simTitle || 'Try it first', level: 'basic', html: '', sim: 'main' }); }
+    (L.seminar && L.seminar.debates || []).forEach(d => seq.push({ h: d.title, level: 'advanced', html: (d.text ? `<p>${d.text}</p>` : '') + (d.positions || []).map(([w, t]) => `<p><b>${w}.</b> ${t}</p>`).join('') + (d.take ? `<p>${d.take}</p>` : '') }));
+    { const di = seq.findIndex(x => x.doit); if (di >= 0) seq.push(seq.splice(di, 1)[0]); else if (D) seq.push({ h: D.title, level: 'core', html: '', doit: true }); }
+    const tags = { basic: 'Foundations', core: 'Core', advanced: 'Going further' };
+    let simN = 0;
+    const secHtml = (x, n) => {
+      const id = 'sec-' + n;
+      const head = `<h2><span class="secno">${L.id}.${n}</span> ${x.idea ? L.ideaTitle : x.h}</h2>`;
+      const tag = `<p class="lvtag lv-${x.idea ? 'core' : (x.level || 'core')}">${tags[x.idea ? 'core' : (x.level || 'core')]}</p>`;
+      let body = x.idea ? L.idea : (x.html || '');
+      if (x.sim === 'main') { simN++; body += `<figure class="sim" id="mainsim"><figcaption>Simulation ${L.id}.${String.fromCharCode(96 + simN)} · ${esc(L.lab.title || x.simTitle || 'Learn by doing')}</figcaption>
+<p style="font-weight:500;margin:0 0 4px">Before you start, predict: ${L.predict.q}</p>
 <div class="choices" id="pred">${L.predict.options.map((o, i) => `<button data-i="${i}" aria-pressed="false">${o}</button>`).join('')}</div>
 <div class="lab locked" id="lab" aria-hidden="true"></div>
-<p class="fb" id="fb" aria-live="polite" aria-atomic="true">Pick an answer to unlock the activity.</p>
-</div>
-<p class="small mute" style="margin-top:8px">People, quotes and documents on this site are invented for practice.</p>
-</div>
-<section id="idea-sec"><p class="mute small">The idea, now that you've tried it</p><h2>${L.ideaTitle}</h2><div id="idea">${L.idea}</div>
-${L.terms ? `<details class="decode" open style="border-top:1px solid var(--line);border-radius:14px"><summary>Key terms</summary><dl>${L.terms.map(([t, d]) => `<div style="grid-template-columns:9.5em minmax(0,1fr)"><dt style="text-align:left;padding:2px 8px">${t}</dt><dd>${d}</dd></div>`).join('')}</dl></details>` : ''}
-</section>
-${L.seminar ? seminarHtml(L) : ''}
-${D ? `<section id="case"><p class="mute small">Do it · the Puentes study (or your own)</p><h2>${D.title}</h2>${D.intro || ''}<div id="doit"></div></section>` : ''}
-${L.practice ? `<section id="practice"><p class="mute small">Learn by doing · fresh scenarios</p><h2>Practice</h2><p>Each round draws a new scenario. Decide, then read why. Aim for a streak of five.</p>
+<p class="fb" id="fb" aria-live="polite" aria-atomic="true">Make your prediction to unlock the simulation.</p></figure>`; }
+      else if (x.sim) { simN++; body += `<figure class="sim"><figcaption>Simulation ${L.id}.${String.fromCharCode(96 + simN)} · ${esc(x.sim.title || '')}</figcaption><div class="xsim" data-n="${n}"></div><p class="fb xfb" style="display:none"></p></figure>`; }
+      if (x.doit) body += `<div class="exercise"><p class="exk">Exercise ${L.id} · Apply it to the Puentes study (or your own)</p>${D.intro || ''}<div id="doit"></div></div>`;
+      if (x.after) body += x.after;
+      return `<section id="${id}">${tag}${head}${body}</section>`;
+    };
+    const R = L.seminar && L.seminar.readings;
+    document.body.insertAdjacentHTML('afterbegin', `
+<header class="lhead"><div class="prog"><i id="progbar"></i></div><div class="bar"><span>Chapter ${L.id}</span><span id="pct">0% complete</span></div></header>
+<div class="band" id="top"><div class="band-in"><p class="kicker">Part ${L.level + 1} · ${LN[L.level] || ''}</p><h1><span style="opacity:.8">${L.id}</span> ${esc(L.title)}</h1><p class="topic">${L.question}</p></div></div>
+<main class="book">
+${L.goals ? `<div class="goalbox"><p class="exk">In this chapter you will</p><ul>${L.goals.map(g => `<li>${g}</li>`).join('')}</ul><p class="small mute" style="margin:6px 0 0">Sections are marked <span class="lvtag lv-basic">Foundations</span> <span class="lvtag lv-core">Core</span> <span class="lvtag lv-advanced">Going further</span> so you can move from first principles to advanced understanding.</p></div>` : ''}
+<section id="opening"><p class="lvtag lv-basic">Opening case</p>${L.intro}<p class="small mute">People, quotes and documents in this book are invented for teaching.</p></section>
+${seq.map((x, i) => secHtml(x, i + 1)).join('\n')}
+${L.summary ? `<section id="summary"><h2>Chapter summary</h2><ul class="sumlist">${L.summary.map(t => `<li>${t}</li>`).join('')}</ul></section>` : ''}
+${L.terms ? `<section id="terms"><h2>Key terms</h2><dl class="gloss">${L.terms.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></section>` : ''}
+${L.practice ? `<section id="practice"><h2>Practice simulation</h2><p>Each round draws a new scenario. Decide, then read why. Aim for a streak of five.</p>
 <div class="card"><div id="pq"></div><div class="btns"><button id="pnext">Next scenario</button></div>
 <div class="stats"><div class="stat"><span>Current streak</span><b id="pstreak">0</b></div><div class="stat"><span>Solved</span><b id="psolved">0</b></div></div></div></section>` : ''}
-<section id="quiz-sec"><p class="mute small">Check yourself</p><h2>${L.quiz.length} quick questions</h2><div id="qs"></div>
+<section id="quiz-sec"><h2>Review questions</h2><div id="qs"></div>
 <p id="score" class="fb" aria-live="polite" aria-atomic="true"></p></section>
-${L.defend ? `<section id="defend"><p class="mute small">Exam and committee practice</p><h2>Defend your choices</h2><p>Answer each question out loud or on paper first, then open the model answer.</p>${L.defend.map((d, i) => `<div class="q"><p>${i + 1}. ${d.q}</p><details class="exp"><summary>Show a model answer</summary><div class="why" style="margin:0 0 8px">${d.a}</div></details></div>`).join('')}</section>` : ''}
-<section id="explain-sec"><p class="mute small">Make it stick</p><h2>Explain it back</h2>
-<p>Explain the key idea of this module in your own words, as if to a student or a committee member. Then copy it with a feedback prompt and paste it into a Claude chat for a critique.</p>
+${L.defend ? `<section id="defend"><h2>Questions to think with</h2><p>Answer each in your own words first, then compare with a sample answer.</p>${L.defend.map((d, i) => `<div class="q"><p>${i + 1}. ${d.q}</p><details class="exp"><summary>Show a sample answer</summary><div class="why" style="margin:0 0 8px">${d.a}</div></details></div>`).join('')}</section>` : ''}
+<section id="explain-sec"><h2>Write to learn</h2>
+<p>Explain the main idea of this chapter in your own words, as if teaching a classmate. Then, if you like, copy it with a feedback prompt into a Claude chat.</p>
 <label for="explain" class="small mute">Your explanation (saved in this browser)</label>
 <textarea id="explain" style="width:100%;min-height:140px;font:16px/1.5 Inter,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)"></textarea>
 <div class="btns"><button id="copyex">Copy with feedback prompt</button></div>
 <p class="small mute" id="exmsg" aria-live="polite"></p></section>
-<section><p class="mute small">Go deeper</p><h2>Check it against the source</h2><p>${L.read}</p>
-${L.next ? `<p>Next: <a href="${L.next[1]}">${L.next[0]}</a></p>` : ''}
+<section id="reading"><h2>Further reading</h2><p>${L.read}</p>${R ? `<ul class="refs">${R.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
+${L.next ? `<p>Next chapter: <a href="${L.next[1]}">${L.next[0]}</a></p>` : ''}
 <p><a href="../notebook.html">Open your research notebook →</a></p>
-<button id="restart">Reset this module</button></section>
+<button id="restart">Reset this chapter</button></section>
 </main>`);
 
-    const secs = [['top', 'Predict and try it'], ['idea-sec', 'The idea']].concat(L.seminar ? [['seminar', 'Doctoral seminar']] : [], D ? [['case', 'Do it']] : [], L.practice ? [['practice', 'Practice']] : [], [['quiz-sec', 'Check yourself']], L.defend ? [['defend', 'Defend your choices']] : [], [['explain-sec', 'Explain it back']]);
+    const secs = [['top', 'Opening case']].concat(seq.map((x, i) => ['sec-' + (i + 1), `${L.id}.${i + 1} ${x.idea ? L.ideaTitle : x.h}`]), L.summary ? [['summary', 'Summary']] : [], L.terms ? [['terms', 'Key terms']] : [], L.practice ? [['practice', 'Practice simulation']] : [], [['quiz-sec', 'Review questions']], L.defend ? [['defend', 'Questions to think with']] : [], [['explain-sec', 'Write to learn']], [['reading', 'Further reading']]);
     const sh = document.createElement('script'); sh.src = '../assets/shell.js'; sh.onload = () => window.Shell({ prefix: '../', current: L.id, title: `${L.id} ${L.title}`, sections: secs }); document.head.appendChild(sh);
     const $ = id => document.getElementById(id), lab = $('lab'), fb = $('fb');
     const prog = () => { const tot = 2 + L.quiz.length, done = (st.pick !== null) + st.lab + st.ans.filter(a => a !== null).length, p = Math.round(done / tot * 100); $('pct').textContent = p + '% complete'; $('progbar').style.width = p + '%'; if (p === 100) celebrate(); };
@@ -121,21 +157,21 @@ ${L.next ? `<p>Next: <a href="${L.next[1]}">${L.next[0]}</a></p>` : ''}
     function celebrate() {
       if (celebrated) return; celebrated = true;
       const box = document.createElement('div'); box.className = 'done-banner'; box.setAttribute('role', 'status');
-      box.innerHTML = `Module ${L.id} complete.${L.next ? ` <a href="${L.next[1]}">Next: ${L.next[0]} →</a>` : ''}`;
+      box.innerHTML = `Chapter ${L.id} complete.${L.next ? ` <a href="${L.next[1]}">Next: ${L.next[0]} →</a>` : ''}`;
       $('score').after(box);
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const cols = ['#0f8f7e', '#e8643c', '#7a5af0', '#2f6fe0', '#f4a261'];
       for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length]; c.style.animationDelay = Math.random() * 0.6 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3200); }
     }
-    const labDone = () => { if (!st.lab) { st.lab = true; save(); prog(); fb.innerHTML = `<b>Activity complete.</b> ${L.predict.reveal}`; } };
+    const labDone = () => { if (!st.lab) { st.lab = true; save(); prog(); fb.innerHTML = `<b>Simulation complete.</b> ${L.predict.reveal}`; } };
 
-    // ---------- predict + lab ----------
+    // ---------- predict + main simulation ----------
     let labBuilt = false;
     const unlock = () => {
       lab.classList.remove('locked'); lab.removeAttribute('aria-hidden');
       if (!labBuilt) { labBuilt = true; LABS[L.lab.type](lab, L.lab, st.labState, labDone, save); }
       const right = st.pick === L.predict.answer;
-      fb.innerHTML = st.lab ? `<b>Activity complete.</b> ${L.predict.reveal}` : `${right ? 'Good instinct.' : 'Hold that thought.'} ${L.predict.go}`;
+      fb.innerHTML = st.lab ? `<b>Simulation complete.</b> ${L.predict.reveal}` : `${right ? 'Good instinct.' : 'Hold that thought.'} ${L.predict.go}`;
     };
     $('pred').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
       st.pick = +b.dataset.i; save(); prog();
@@ -143,7 +179,15 @@ ${L.next ? `<p>Next: <a href="${L.next[1]}">${L.next[0]}</a></p>` : ''}
     }));
     if (st.pick !== null) { $('pred').querySelector(`[data-i="${st.pick}"]`).setAttribute('aria-pressed', 'true'); unlock(); }
 
-    // ---------- do it ----------
+    // ---------- additional simulations inside sections ----------
+    document.querySelectorAll('.xsim').forEach(el => {
+      const n = +el.dataset.n, x = seq[n - 1], c = x.sim, k = 'x' + n;
+      st.extra[k] = st.extra[k] || {};
+      const out = el.parentNode.querySelector('.xfb');
+      LABS[c.type](el, c, st.extra[k], () => { if (c.done) { out.style.display = 'block'; out.innerHTML = c.done; } }, save);
+    });
+
+    // ---------- exercise ----------
     if (D) buildDoit($('doit'), D, L.id);
 
     // ---------- practice ----------
@@ -164,7 +208,7 @@ ${L.next ? `<p>Next: <a href="${L.next[1]}">${L.next[0]}</a></p>` : ''}
       $('pnext').onclick = show; show();
     }
 
-    // ---------- quiz ----------
+    // ---------- review questions ----------
     const qs = $('qs');
     L.quiz.forEach((q, qi) => {
       const d = document.createElement('div'); d.className = 'q';
@@ -177,28 +221,17 @@ ${L.next ? `<p>Next: <a href="${L.next[1]}">${L.next[0]}</a></p>` : ''}
     const score = () => { const n = st.ans.filter(a => a !== null).length, r = st.ans.filter((a, i) => a === L.quiz[i].a).length; $('score').textContent = n ? `${r} of ${L.quiz.length} correct${n < L.quiz.length ? ` (${n} answered)` : ''}.` : ''; };
     score();
 
-    // ---------- explain it back ----------
+    // ---------- write to learn ----------
     const ex = $('explain'), exKey = 'explain-' + L.id;
     ex.value = NB.val(exKey);
-    ex.oninput = () => NB.set(exKey, ex.value, `Explain it back: ${L.title}`, L.id);
+    ex.oninput = () => NB.set(exKey, ex.value, `Write to learn: ${L.title}`, L.id);
     $('copyex').onclick = () => {
-      const txt = `I'm learning qualitative research (Merriam, 2009). Here is my explanation of "${L.title}". Please critique it like a methods instructor: what is accurate, what is missing or confused, and one question that would test whether I really understand it. Don't rewrite it for me.\n\n${ex.value}`;
+      const txt = `I'm learning qualitative research. Here is my explanation of "${L.title}". Please critique it like a patient methods teacher: what is accurate, what is missing or confused, and one question that would test whether I really understand it. Don't rewrite it for me.\n\n${ex.value}`;
       navigator.clipboard.writeText(txt).then(() => $('exmsg').textContent = 'Copied. Paste it into a Claude chat.', () => $('exmsg').textContent = 'Copy failed. Select the text and copy it manually.');
     };
-    if (L.seminar && L.seminar.comps) { const ck = 'comps-' + L.id, ct = $('comps'); ct.value = NB.val(ck); ct.oninput = () => NB.set(ck, ct.value, `Comprehensive exam answer: ${L.title}`, L.id); }
-    $('restart').onclick = () => { if (confirm('Reset your predictions, activity and quiz for this module? Your notebook entries stay.')) { localStorage.removeItem(key); location.reload(); } };
+    $('restart').onclick = () => { if (confirm('Reset your predictions, simulations and review answers for this chapter? Your notebook entries stay.')) { localStorage.removeItem(key); location.reload(); } };
     prog();
   };
-
-  // ---------- Doctoral seminar ----------
-  function seminarHtml(L) {
-    const S = L.seminar;
-    return `<section id="seminar"><p class="mute small">Doctoral seminar</p><h2>${S.title || 'Going deeper: debates and positions'}</h2>${S.intro ? `<p>${S.intro}</p>` : ''}
-${(S.debates || []).map(d => `<h3>${d.title}</h3>${d.text ? `<p>${d.text}</p>` : ''}<div class="pos">${(d.positions || []).map(([who, what]) => `<div class="posc"><b>${who}</b><p>${what}</p></div>`).join('')}</div>${d.take ? `<p class="task"><b>Where you'd stand:</b> ${d.take}</p>` : ''}`).join('')}
-${S.readings ? `<h3>Core readings</h3><ul class="refs">${S.readings.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
-${S.comps ? `<div class="card" style="margin-top:18px"><p style="font-weight:600;margin-bottom:6px">Comprehensive exam question</p><p>${S.comps.q}</p><label for="comps" class="small mute">Your answer (saved to your notebook). Outline it before opening the model.</label><textarea id="comps" style="width:100%;min-height:160px;font:16px/1.5 Inter,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)"></textarea><details class="exp"><summary>Show an answer outline</summary><div class="why">${S.comps.outline}</div></details></div>` : ''}
-</section>`;
-  }
 
   // ---------- Do it: auto-saved fields + live preview ----------
   function fill(tpl) {
@@ -271,6 +304,104 @@ ${S.comps ? `<div class="card" style="margin-top:18px"><p style="font-weight:600
       el.querySelector('#rvout').innerHTML = `<div class="card" style="margin-top:10px">${c.expert}</div>`; done();
     };
   };
+  // Branching interview simulator: your question shapes what the participant says
+  LABS.interview = (el, c, S, done, save) => {
+    let node = c.start, depth = 0, log = [];
+    const render = () => {
+      const n = c.nodes[node];
+      el.innerHTML = `${c.intro ? `<p style="margin:12px 0 6px">${c.intro}</p>` : ''}<div class="small mute">Depth of data</div><div class="meter"><i style="width:${Math.max(0, Math.min(100, depth))}%"></i></div>
+<div class="dlg">${log.map(r => `<div class="r"><b>${r[0]}</b>${r[1]}</div>`).join('')}<div class="r"><b>${esc(c.who || 'Participant')}</b>${n.p}</div></div>
+${n.end ? `<p class="why" style="display:block">${depth >= (c.need || 60) ? '<b>Rich data.</b> ' : '<b>Thin data.</b> '}${n.note || ''}</p><div class="btns"><button type="button" class="primary" id="again">Interview again</button></div>`
+ : `<p class="small mute" style="margin:8px 0 4px">What do you say next?</p><div class="opts">${n.opts.map((o, i) => `<button data-i="${i}">${o.q}</button>`).join('')}</div><div class="why" id="inote"></div>`}`;
+      if (n.end) { if (depth >= (c.need || 60)) done(); el.querySelector('#again').onclick = () => { node = c.start; depth = 0; log = []; render(); }; return; }
+      el.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+        const o = n.opts[+b.dataset.i];
+        log.push([esc(c.who || 'Participant'), n.p]); log.push(['You', o.q]);
+        depth += o.d || 0; node = o.to;
+        render(); const ni = el.querySelector('#inote'); if (ni && o.note) { ni.innerHTML = `<i>Coach:</i> ${o.note}`; }
+        const ex = el.querySelector('.dlg'); ex.scrollTop = ex.scrollHeight;
+      });
+    };
+    render();
+  };
+
+  // Saturation simulator: watch new codes per interview level off (code saturation) while understanding keeps deepening (meaning saturation)
+  LABS.saturation = (el, c, S, done, save) => {
+    let mode = 'homogeneous', seen = {}, hist = [], seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const pools = { homogeneous: { n: 26, alpha: 1.15, per: 8 }, heterogeneous: { n: 48, alpha: .55, per: 8 } };
+    const draw = () => { const P = pools[mode]; const w = Array.from({ length: P.n }, (_, i) => 1 / Math.pow(i + 1, P.alpha)); const tot = w.reduce((a, b) => a + b, 0); const got = new Set(); while (got.size < P.per) { let r = rnd() * tot, i = 0; while (r > w[i]) { r -= w[i]; i++; } got.add(i); } return [...got]; };
+    const interview = () => { const codes = draw(); let nw = 0; codes.forEach(k => { if (!seen[k]) { seen[k] = 0; nw++; } seen[k]++; }); hist.push({ nw, total: Object.keys(seen).length, deep: Object.values(seen).filter(v => v >= 3).length }); };
+    const svg = () => { const W = 640, H = 220, pad = 34, n = Math.max(20, hist.length), bw = (W - pad * 2) / n, maxY = pools[mode].n;
+      const y = v => H - pad - (v / maxY) * (H - pad * 1.6);
+      const bars = hist.map((h, i) => `<rect x="${pad + i * bw + 2}" y="${y(h.nw)}" width="${bw - 4}" height="${H - pad - y(h.nw)}" fill="var(--lv)" opacity=".55"/>`).join('');
+      const line = (k, col, dash) => hist.length ? `<polyline fill="none" stroke="${col}" stroke-width="2.5" ${dash ? 'stroke-dasharray="5 4"' : ''} points="${hist.map((h, i) => `${pad + i * bw + bw / 2},${y(h[k])}`).join(' ')}"/>` : '';
+      return `<svg class="satsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart of new codes per interview and cumulative codes"><line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="currentColor" opacity=".3"/><line x1="${pad}" y1="${pad * .6}" x2="${pad}" y2="${H - pad}" stroke="currentColor" opacity=".3"/>${bars}${line('total', '#e8643c')}${line('deep', '#0f8f7e', 1)}<text x="${pad}" y="${H - 10}" font-size="11" fill="currentColor" opacity=".6">Interview 1 → ${n}</text><text x="${pad + 4}" y="${pad * .6 + 10}" font-size="11" fill="currentColor" opacity=".6">codes</text></svg>`; };
+    const render = () => {
+      const last = hist[hist.length - 1] || { nw: 0, total: 0, deep: 0 };
+      const recent = hist.slice(-3).reduce((a, h) => a + h.nw, 0);
+      el.innerHTML = `${c.intro ? `<p style="margin:12px 0 6px">${c.intro}</p>` : ''}
+<div class="choices" id="smode"><button data-m="homogeneous" aria-pressed="${mode === 'homogeneous'}">Homogeneous sample</button><button data-m="heterogeneous" aria-pressed="${mode === 'heterogeneous'}">Heterogeneous sample</button></div>
+${svg()}<p class="small mute" style="margin:0">Bars: new codes in each interview · <span style="color:#e8643c">solid line: total codes found</span> · <span style="color:#0f8f7e">dashed line: codes heard 3+ times (understood in depth)</span></p>
+<div class="stats"><div class="stat"><span>Interviews</span><b>${hist.length}</b></div><div class="stat"><span>Codes found</span><b>${last.total}</b></div><div class="stat"><span>Understood in depth</span><b>${last.deep}</b></div><div class="stat"><span>New codes, last 3</span><b>${hist.length >= 3 ? recent : '–'}</b></div></div>
+<div class="btns"><button type="button" class="primary" id="one">Conduct next interview</button><button type="button" id="five">Conduct 5</button><button type="button" id="reset">Start over</button></div>
+<p class="why" style="display:${hist.length >= 12 ? 'block' : 'none'}">${hist.length >= 12 ? (recent <= 1 ? `New codes have almost stopped (<b>code saturation</b>), yet the dashed line shows you still understand only ${last.deep} of ${last.total} codes in depth. Hennink et al. (2017) call reaching depth <b>meaning saturation</b>, and it takes longer.` : `New codes are still appearing. A ${mode} sample with more varied experiences needs more interviews before codes stop appearing.`) + (mode === 'homogeneous' ? ' Now switch to a heterogeneous sample and compare.' : ' Compare with the homogeneous sample: variety raises the number of interviews needed.') : ''}</p>`;
+      el.querySelectorAll('#smode button').forEach(b => b.onclick = () => { mode = b.dataset.m; seen = {}; hist = []; seed = mode === 'homogeneous' ? 7 : 11; render(); });
+      el.querySelector('#one').onclick = () => { if (hist.length < 40) interview(); render(); };
+      el.querySelector('#five').onclick = () => { for (let i = 0; i < 5 && hist.length < 40; i++) interview(); render(); };
+      el.querySelector('#reset').onclick = () => { seen = {}; hist = []; seed = mode === 'homogeneous' ? 7 : 11; render(); };
+      S.modes = S.modes || []; if (hist.length >= 12 && !S.modes.includes(mode)) { S.modes.push(mode); save(); }
+      if (S.modes.length >= (c.needBoth ? 2 : 1)) done();
+    };
+    render();
+  };
+
+  // Alignment builder: choose each layer of a study and see where it holds together or breaks
+  LABS.align = (el, c, S, done, save) => {
+    const F = {
+      ep: ['Objectivism', 'Constructionism', 'Critical realism', 'Subjectivism'],
+      tp: ['Post-positivism', 'Symbolic interactionism', 'Phenomenology (philosophy)', 'Hermeneutics', 'Critical theory / CRT / LatCrit', 'Poststructuralism'],
+      me: ['Basic interpretive study', 'Classic grounded theory', 'Constructivist grounded theory', 'Descriptive phenomenology', 'Interpretative phenomenological analysis (IPA)', 'Ethnography', 'Narrative inquiry', 'Youth participatory action research', 'Case study (Yin)'],
+      an: ['Reflexive thematic analysis', 'Coding-reliability TA with kappa', 'Constant comparison toward a theory', 'IPA (idiographic) analysis', "Giorgi's descriptive method", 'Narrative (whole-story) analysis', 'Quantitative content counts'],
+      ql: ['Findings are the objective truth', 'Inter-rater agreement proves accuracy', 'Trustworthiness: reflexivity, thick description, member reflections', 'Authenticity and catalytic validity']
+    };
+    const lab = { ep: 'Epistemology', tp: 'Theoretical perspective', me: 'Methodology', an: 'Analysis', ql: 'Quality claim' };
+    S.v = S.v || {};
+    const rules = v => {
+      const out = [], bad = (m) => out.push(['bad', m]), warn = (m) => out.push(['warn', m]);
+      const has = (k, x) => v[k] === x;
+      if (has('ep', 'Constructionism') && (has('an', 'Coding-reliability TA with kappa') || has('ql', 'Findings are the objective truth') || has('ql', 'Inter-rater agreement proves accuracy'))) bad('Constructionism says meaning is constructed, so there is no single correct coding or objective truth to prove.');
+      if (has('ep', 'Objectivism') && (has('an', 'Reflexive thematic analysis') || has('me', 'Constructivist grounded theory') || has('me', 'Interpretative phenomenological analysis (IPA)'))) bad('Reflexive TA, constructivist GT and IPA treat the researcher as an interpreter; objectivism assumes a detached knower.');
+      if (has('tp', 'Poststructuralism') && (has('ql', 'Findings are the objective truth') || has('ep', 'Objectivism'))) bad('Poststructuralism treats meaning as unstable and produced by discourse; it cannot support objective truth claims.');
+      if (has('me', 'Descriptive phenomenology') && has('tp', 'Hermeneutics')) bad('Descriptive phenomenology brackets assumptions (Husserl); hermeneutics holds that interpretation can\'t be bracketed (Heidegger, Gadamer).');
+      if (has('me', 'Descriptive phenomenology') && v.an && !has('an', "Giorgi's descriptive method")) bad("Descriptive phenomenology calls for a descriptive phenomenological analysis such as Giorgi's method.");
+      if (has('me', 'Interpretative phenomenological analysis (IPA)') && v.an && !has('an', 'IPA (idiographic) analysis')) bad('IPA has its own idiographic analytic steps; another analysis breaks the methodology.');
+      if ((has('me', 'Classic grounded theory') || has('me', 'Constructivist grounded theory')) && v.an && !has('an', 'Constant comparison toward a theory')) bad('Grounded theory must build a theory through constant comparison; otherwise call it a basic study.');
+      if (has('me', 'Narrative inquiry') && v.an && !has('an', 'Narrative (whole-story) analysis')) warn('Narrative inquiry usually keeps stories whole; fragmenting them into themes loses what the methodology is for.');
+      if (has('me', 'Constructivist grounded theory') && has('ep', 'Objectivism')) bad('Constructivist GT rests on constructionism, not objectivism.');
+      if (has('me', 'Classic grounded theory') && has('ep', 'Constructionism')) warn('Classic GT speaks of theory "emerging"; with constructionism, Charmaz\'s constructivist GT is the more coherent choice.');
+      if (has('me', 'Interpretative phenomenological analysis (IPA)') && v.tp && !has('tp', 'Phenomenology (philosophy)') && !has('tp', 'Hermeneutics')) warn('IPA draws on phenomenology and hermeneutics; another perspective needs justifying.');
+      if (has('me', 'Youth participatory action research') && v.tp && !has('tp', 'Critical theory / CRT / LatCrit')) warn('YPAR usually rests on critical traditions aimed at change; say how your perspective supports action.');
+      if (has('me', 'Youth participatory action research') && v.ql && !has('ql', 'Authenticity and catalytic validity')) warn('Participatory work is often judged by authenticity and catalytic validity: did it help participants understand and change their situation?');
+      if (has('me', 'Case study (Yin)') && has('ep', 'Constructionism')) warn('Yin leans post-positivist; with constructionism, Stake or Merriam is the more coherent guide.');
+      if (has('an', 'Quantitative content counts') && (has('ep', 'Constructionism') || has('tp', 'Hermeneutics'))) warn('Counting can be used, but frequency is not meaning; explain what counts add in an interpretive study.');
+      if (has('tp', 'Post-positivism') && has('ql', 'Authenticity and catalytic validity')) warn('Authenticity criteria come from constructivist and critical traditions; post-positivist studies usually use validity and reliability tests.');
+      return out;
+    };
+    const render = () => {
+      el.innerHTML = `${c.intro ? `<p style="margin:12px 0 8px">${c.intro}</p>` : ''}${Object.keys(F).map(k => `<div class="alrow"><label for="al-${k}">${lab[k]}</label><select id="al-${k}" data-k="${k}"><option value="">— choose —</option>${F[k].map(o => `<option ${S.v[k] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`).join('')}<div class="alout" aria-live="polite"></div>`;
+      el.querySelectorAll('select').forEach(s => s.onchange = () => { S.v[s.dataset.k] = s.value; save(); check(); });
+      check();
+    };
+    const check = () => {
+      const r = rules(S.v), all = Object.keys(F).every(k => S.v[k]), o = el.querySelector('.alout');
+      if (!Object.keys(S.v).some(k => S.v[k])) { o.innerHTML = '<p class="small mute">Choose a layer to start. Problems appear as soon as two choices conflict.</p>'; return; }
+      o.innerHTML = `<ul>${r.map(([t, m]) => `<li class="${t === 'bad' ? 'bad' : ''}">${t === 'bad' ? '✗ Misaligned: ' : '△ Check: '}${m}</li>`).join('')}${all && !r.some(x => x[0] === 'bad') ? `<li class="ok">✓ Every layer is coherent${r.length ? ' (see the checks above)' : ''}. Try building a second, completely different study.</li>` : ''}${!all && !r.length ? '<li class="small mute">No conflicts so far. Keep choosing.</li>' : ''}</ul>`;
+      if (all && !r.some(x => x[0] === 'bad')) done();
+    };
+    render();
+  };
+
   LABS.coding = (el, c, S, done, save) => {
     const C = get('qk-coding', { seg: {}, cats: [], assign: {}, memos: {} });
     const persist = () => put('qk-coding', C);

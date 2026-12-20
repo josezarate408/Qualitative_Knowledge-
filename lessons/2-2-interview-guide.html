@@ -34,16 +34,58 @@ doit:{title:`Build your interview guide`, intro:`<p>Write 6–10 questions in or
  {key:'position', label:'Positionality: how are you an insider or outsider to your participants, and how might that shape what they tell you?', rows:3}],
  template:`<b>Opening:</b> {{ig_opening}}<br><b>Core:</b><br>{{ig_core}}<br><b>Hypothetical / ideal:</b> {{ig_hypo}}<br><b>Closing:</b> {{ig_close}}<br><br><b>Positionality:</b> {{position}}`,
  task:`Pilot your guide with one person, even a friend. Note which question confused them and revise it.`},
+goals:[`Use probes to turn short answers into rich accounts`,`Practice a full interview exchange in a branching simulator`,`Build and pilot an interview guide`,`Reflect on positionality and the interviewer–participant relationship`],
+book:[
+ {h:`The art of the follow-up`, level:'basic', html:`<p>The planned questions get the conversation started. The <b>probes</b>, the unplanned follow-ups, are where most of the good data come from. A probe takes something the participant just said and asks for more: an example, a clarification, a sequence, the people involved, the feeling. "What do you mean by 'handle it'?" "Who else was there?" "What happened next?" Silence and a simple "mm-hmm" are probes too: they signal you're listening and leave room.</p>
+<p>The best probes use the participant's own words. Echoing "kind of?" back to someone who said "my tía helped, kind of" invites them to explain the hedge, without you supplying an interpretation.</p>`},
+ {h:`Choosing probes`, level:'basic', html:`<p>Pick the best probe in each moment.</p>`, sim:'main', simTitle:`Choose the best probe`},
+ {idea:true},
+ {h:`A whole interview, simulated`, level:'core', html:`<p>Now put it together. In this branching simulation you interview Daniela, a 10th grader. Every choice you make changes what she says next. Leading and judgmental questions make her guarded; open questions and good probes deepen the data. Watch the depth meter, and read the coach's notes after each choice.</p>`, sim:{type:'interview', title:`Interviewing Daniela`, who:'Daniela', need:60, intro:`Goal: understand how Daniela's family thinks about getting help for stress. Reach the end with the depth meter past the midpoint.`, done:`You reached rich data: open questions, probes in her own words and no judgment let Daniela explain what "handling it" means in her family.`, start:'a', nodes:{
+  a:{p:`Hi. Um, I don't really know what to say. Is this for a grade?`, opts:[
+   {q:`No, it's not for a grade. Nothing you say goes to your teachers. I'm just interested in your experiences. Can you tell me a bit about your family?`, to:'b', d:15, note:`Good: you answered her worry and opened with an easy, descriptive question.`},
+   {q:`Let's start: do you have mental health problems?`, to:'x1', d:-15, note:`A yes/no question on the most sensitive topic, asked first. She'll likely shut down.`}]},
+  b:{p:`It's me, my mom, my dad and my two little brothers. My dad works a lot. My mom cleans houses. I help with my brothers.`, opts:[
+   {q:`That sounds like a lot of responsibility. What's a normal weekday like for you?`, to:'c', d:15, note:`Good: a warm reflection and a concrete experience question.`},
+   {q:`So your parents aren't around much. Does that make you depressed?`, to:'x1', d:-20, note:`Leading and assumes a problem she hasn't described.`}]},
+  c:{p:`Wake up early, take my brothers to school, go to school, come home, homework, help with dinner. Sometimes I'm really tired. But in my house we just don't complain. You handle it.`, opts:[
+   {q:`What does "handle it" look like in your house?`, to:'d', d:20, note:`Excellent probe: it uses her words and asks for meaning.`},
+   {q:`Don't you think it's unhealthy not to talk about feelings?`, to:'x2', d:-15, note:`Judgmental. She hears criticism of her family.`},
+   {q:`OK. Next question: what did you think of the health class unit?`, to:'e', d:0, note:`You missed the richest thing she's said. You can still recover.`}]},
+  d:{p:`Like, you pray, you keep busy. My mom says if you think about problems too much they get bigger. She's been through way worse, so... my stuff isn't really a big deal.`, opts:[
+   {q:`You said your stuff "isn't really a big deal." Can you tell me about a time when it felt like a big deal?`, to:'f', d:20, note:`Strong: you followed her phrase to a concrete episode.`},
+   {q:`So you're saying your mom doesn't believe in mental health?`, to:'x2', d:-10, note:`Puts your interpretation in her mouth.`}]},
+  e:{p:`It was fine. We learned about stress and stuff.`, opts:[
+   {q:`What, if anything, from it has stayed with you?`, to:'g', d:10, note:`An open recovery question.`},
+   {q:`Did it help?`, to:'x2', d:-5, note:`Yes/no; you'll get "yeah".`}]},
+  f:{p:`Last spring, when my dad got hurt at work. I couldn't sleep, I was crying in the bathroom at school. But I didn't tell anyone. My mom had enough.`, opts:[
+   {q:`(Pause quietly for a moment.) ...What was that like for you, keeping it to yourself?`, to:'h', d:20, note:`Silence gave her room; then a feeling question at the right moment.`},
+   {q:`You should have told the counselor.`, to:'x2', d:-20, note:`Advice and judgment. You're not her counselor in this role.`}]},
+  g:{p:`When the teacher said "estrés" in Spanish I was like, oh, that's what my mom has. I told my mom about the class. Not about me, just the class.`, opts:[
+   {q:`What happened when you told her about the class?`, to:'h', d:20, note:`Good: you followed the story forward.`}]},
+  h:{p:`It was lonely, I guess. But then when I told my mom about the class, she actually said her mom used to get "nervios." That was the first time she talked about that. I didn't know.`, opts:[
+   {q:`So talking about the class opened a door to talk about your family's experiences. Is that right?`, to:'end', d:15, note:`An interpretive question offered after she raised the idea, for her to confirm or correct.`},
+   {q:`Great, so the class fixed things.`, to:'end2', d:-10, note:`Overstates and closes the topic.`}]},
+  x1:{p:`...No. I'm fine.`, opts:[
+   {q:`That's OK. Let's start somewhere easier. Can you tell me about your family?`, to:'b', d:5, note:`Good recovery: you backed off and opened with an easy question.`},
+   {q:`Are you sure?`, to:'endbad', d:-10, note:`Pressing on a closed door.`}]},
+  x2:{p:`I don't know. I guess. (She looks at her phone.)`, opts:[
+   {q:`I'm sorry, that came out wrong. I'm not judging your family. Can you tell me more about how things work at home?`, to:'d', d:5, note:`Owning the misstep can rebuild trust.`},
+   {q:`OK, next question.`, to:'endbad', d:-5, note:`The interview stays thin.`}]},
+  end:{p:`Yeah. Exactly. It was like... we could talk about it if it was about the class, not about me.`, end:true, note:`That last answer is a finding in itself: indirect disclosure as a safe path. You earned it with open questions, probes in her words, silence and a well-timed interpretive question.`},
+  end2:{p:`I mean... not fixed. It's still hard.`, end:true, note:`Your closing statement overstated, but you still collected useful material. Try again and use an interpretive question instead.`},
+  endbad:{p:`(Short answers until the end.)`, end:true, note:`The interview stayed thin. Try again: answer her worries, start easy, and follow her words.`}}}},
+ {h:`Recording, transcribing and reflecting`, level:'core', html:`<p>Ask permission to audio-record and explain who will hear the recording. Transcribe verbatim when you can, including pauses, laughter and language switches: in a bilingual interview, switching from English to Spanish is itself meaningful. Transcribing your own interviews is slow but is a first round of analysis.</p>
+<p>Right after each interview, write a short reflection: the setting, the participant's mood, nonverbal cues, what surprised you, what you'd ask differently, and how you think your presence shaped the talk. These notes become part of your data and your audit trail.</p>`},
+ {h:`Building your interview guide`, level:'core', doit:true}
+],
+summary:[`Probes are unplanned follow-ups built from the participant's own words; silence is a probe too.`,`An interview guide lists questions in order; in semistructured interviews it guides rather than scripts.`,`Start easy and concrete; end open; pilot the guide and revise.`,`Respect, nonjudgment and attention to your own positionality shape what participants share.`,`Record with permission, transcribe verbatim, and write a reflection after every interview.`],
 seminar:{
- intro:`Positionality and power in interviews are central to doctoral-level qualitative work, especially with youth and minoritized communities.`,
  debates:[
  {title:`Insider, outsider, or "the space between"`, positions:[[`Insider advantage`,`Shared language and experience can increase trust and depth.`],[`Insider risk`,`Assumed shared understanding means less is explained; participants may withhold to avoid judgment from "one of us."`],[`Space between`,`Dwyer & Buckle (2009): researchers occupy a fluid position; what matters is openness, authenticity and commitment to representing participants accurately.`]],
   take:`Write a positionality statement that names specific identities and how each may have shaped access, disclosure and interpretation, not a list of demographics.`},
  {title:`Interviewing youth`, text:`Adult–youth power differences are amplified in schools. Strategies include assent processes separate from parental consent, child-friendly elicitation (photo-elicitation, drawings, scenarios), interviewing in non-authority spaces, and paired or friendship-group interviews to reduce intimidation.`},
  {title:`Elicitation techniques`, positions:[[`Photo-elicitation`,`Participants' photos anchor the interview and shift control to them.`],[`Vignettes`,`Hypothetical stories invite discussion of sensitive topics at a distance.`],[`Timelines / life grids`,`Help participants order events and turning points.`]]}],
- readings:[`Dwyer, S. C., & Buckle, J. L. (2009). The space between: On being an insider-outsider in qualitative research. <i>International Journal of Qualitative Methods, 8</i>(1), 54–63.`,`Berger, R. (2015). Now I see it, now I don't: Researcher's position and reflexivity in qualitative research. <i>Qualitative Research, 15</i>(2), 219–234.`,`Harper, D. (2002). Talking about pictures: A case for photo elicitation. <i>Visual Studies, 17</i>(1), 13–26.`,`Wang, C., & Burris, M. A. (1997). Photovoice: Concept, methodology, and use for participatory needs assessment. <i>Health Education & Behavior, 24</i>(3), 369–387.`],
- comps:{q:`Write a methodologically grounded plan for interviewing first-generation Latinx adolescents about mental health that addresses positionality, power and the elicitation of sensitive accounts.`,
-  outline:`<ol><li>Positionality statement (specific identities, partial insider status; Dwyer & Buckle; Berger).</li><li>Power: assent separate from consent, recruitment by non-teachers, location outside authority spaces, right to skip questions.</li><li>Elicitation: vignettes for stigma topics, optional photo-elicitation; language choice.</li><li>Distress protocol and referral plan.</li><li>Reflexive journaling after each interview; how positionality is analyzed rather than merely disclosed.</li></ol>`}
+ readings:[`Dwyer, S. C., & Buckle, J. L. (2009). The space between: On being an insider-outsider in qualitative research. <i>International Journal of Qualitative Methods, 8</i>(1), 54–63.`,`Berger, R. (2015). Now I see it, now I don't: Researcher's position and reflexivity in qualitative research. <i>Qualitative Research, 15</i>(2), 219–234.`,`Harper, D. (2002). Talking about pictures: A case for photo elicitation. <i>Visual Studies, 17</i>(1), 13–26.`,`Wang, C., & Burris, M. A. (1997). Photovoice: Concept, methodology, and use for participatory needs assessment. <i>Health Education & Behavior, 24</i>(3), 369–387.`]
 },
 practice:[
  {q:`Which is a probe?`, o:[`"Can you say more about what 'stressed' meant then?"`,`"What is your age?"`,`"Let's move on."`], a:0, w:`Asks for detail about something just said.`},
