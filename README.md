@@ -1,6 +1,6 @@
 # Learn Qualitative Research by Doing
 
-A personal, hands-on qualitative research course: 15 modules in four parts (design, data collection, analysis, writing). Each module follows the same loop as the companion statistics site: a real question, your prediction, an interactive activity, the theory, then **Do it** on a running case study, practice scenarios, a quiz, *Defend your choices* committee practice, and *Explain it back*.
+A personal, hands-on qualitative research course at doctoral depth: 28 modules. Parts 1–4 (15 modules) follow Merriam's book (design, data collection, analysis, writing); Part 5 (13 modules) is a doctoral seminar on the full qualitative research process: epistemology, theoretical perspectives, methodologies (grounded theory, phenomenology, narrative/critical/participatory), methods, analysis, reflexivity, representation, mixed methods, current trends in education, and comps/defense prep. Each module follows the same loop as the companion statistics site: a real question, your prediction, an interactive activity, the theory, then **Do it** on a running case study, practice scenarios, a quiz, *Defend your choices* committee practice, *Explain it back*, and a **Doctoral seminar** section (debates and positions, core readings with full references, and a comprehensive-exam question with an answer outline).
 
 - Home page: `index.html`
 - Modules: `lessons/` (each loads the shared engine in `assets/lesson.js`, styles in `assets/lesson.css`, navigation in `assets/shell.js`)

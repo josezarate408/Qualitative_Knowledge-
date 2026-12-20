@@ -53,13 +53,17 @@ table.cmp th{font-size:13px;color:var(--mute);font-weight:600}
 .pill select{min-height:28px;max-width:96px;font-size:12px;border:0;padding:0 2px;background:transparent}
 .cb input[type=text],.codeIn{width:100%;font:15px Inter,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);min-height:42px}
 .cat textarea{width:100%;min-height:56px;font:14px Inter,sans-serif;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink);margin-top:6px}
+.pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 12px}
+.posc{background:var(--soft);border-radius:14px;padding:12px 14px;border-left:4px solid var(--lv)}
+.posc p{margin:4px 0 0;font-size:15px}
+ul.refs{padding-left:0;list-style:none}ul.refs li{padding-left:2em;text-indent:-2em;margin:0 0 8px;font-size:15px}
 .tag{display:inline-block;font-size:12.5px;background:var(--bg);border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;border:1px solid var(--line)}
 .stance{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:8px}
 .ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);gap:6px}
 `;
 
-  const LV = ['#0f8f7e', '#e8643c', '#7a5af0', '#2f6fe0'];
-  const LN = ['Designing a qualitative study', 'Collecting qualitative data', 'Analyzing qualitative data', 'Writing it up'];
+  const LV = ['#0f8f7e', '#e8643c', '#7a5af0', '#2f6fe0', '#c2185b'];
+  const LN = ['Designing a qualitative study', 'Collecting qualitative data', 'Analyzing qualitative data', 'Writing it up', 'Doctoral seminar: the qualitative research process in depth'];
 
   window.Lesson = function (L) {
     const key = 'qk-lesson-' + L.id;
@@ -89,6 +93,7 @@ ${L.intro}
 <section id="idea-sec"><p class="mute small">The idea, now that you've tried it</p><h2>${L.ideaTitle}</h2><div id="idea">${L.idea}</div>
 ${L.terms ? `<details class="decode" open style="border-top:1px solid var(--line);border-radius:14px"><summary>Key terms</summary><dl>${L.terms.map(([t, d]) => `<div style="grid-template-columns:9.5em minmax(0,1fr)"><dt style="text-align:left;padding:2px 8px">${t}</dt><dd>${d}</dd></div>`).join('')}</dl></details>` : ''}
 </section>
+${L.seminar ? seminarHtml(L) : ''}
 ${D ? `<section id="case"><p class="mute small">Do it · the Puentes study (or your own)</p><h2>${D.title}</h2>${D.intro || ''}<div id="doit"></div></section>` : ''}
 ${L.practice ? `<section id="practice"><p class="mute small">Learn by doing · fresh scenarios</p><h2>Practice</h2><p>Each round draws a new scenario. Decide, then read why. Aim for a streak of five.</p>
 <div class="card"><div id="pq"></div><div class="btns"><button id="pnext">Next scenario</button></div>
@@ -108,7 +113,7 @@ ${L.next ? `<p>Next: <a href="${L.next[1]}">${L.next[0]}</a></p>` : ''}
 <button id="restart">Reset this module</button></section>
 </main>`);
 
-    const secs = [['top', 'Predict and try it'], ['idea-sec', 'The idea']].concat(D ? [['case', 'Do it']] : [], L.practice ? [['practice', 'Practice']] : [], [['quiz-sec', 'Check yourself']], L.defend ? [['defend', 'Defend your choices']] : [], [['explain-sec', 'Explain it back']]);
+    const secs = [['top', 'Predict and try it'], ['idea-sec', 'The idea']].concat(L.seminar ? [['seminar', 'Doctoral seminar']] : [], D ? [['case', 'Do it']] : [], L.practice ? [['practice', 'Practice']] : [], [['quiz-sec', 'Check yourself']], L.defend ? [['defend', 'Defend your choices']] : [], [['explain-sec', 'Explain it back']]);
     const sh = document.createElement('script'); sh.src = '../assets/shell.js'; sh.onload = () => window.Shell({ prefix: '../', current: L.id, title: `${L.id} ${L.title}`, sections: secs }); document.head.appendChild(sh);
     const $ = id => document.getElementById(id), lab = $('lab'), fb = $('fb');
     const prog = () => { const tot = 2 + L.quiz.length, done = (st.pick !== null) + st.lab + st.ans.filter(a => a !== null).length, p = Math.round(done / tot * 100); $('pct').textContent = p + '% complete'; $('progbar').style.width = p + '%'; if (p === 100) celebrate(); };
@@ -180,9 +185,20 @@ ${L.next ? `<p>Next: <a href="${L.next[1]}">${L.next[0]}</a></p>` : ''}
       const txt = `I'm learning qualitative research (Merriam, 2009). Here is my explanation of "${L.title}". Please critique it like a methods instructor: what is accurate, what is missing or confused, and one question that would test whether I really understand it. Don't rewrite it for me.\n\n${ex.value}`;
       navigator.clipboard.writeText(txt).then(() => $('exmsg').textContent = 'Copied. Paste it into a Claude chat.', () => $('exmsg').textContent = 'Copy failed. Select the text and copy it manually.');
     };
+    if (L.seminar && L.seminar.comps) { const ck = 'comps-' + L.id, ct = $('comps'); ct.value = NB.val(ck); ct.oninput = () => NB.set(ck, ct.value, `Comprehensive exam answer: ${L.title}`, L.id); }
     $('restart').onclick = () => { if (confirm('Reset your predictions, activity and quiz for this module? Your notebook entries stay.')) { localStorage.removeItem(key); location.reload(); } };
     prog();
   };
+
+  // ---------- Doctoral seminar ----------
+  function seminarHtml(L) {
+    const S = L.seminar;
+    return `<section id="seminar"><p class="mute small">Doctoral seminar</p><h2>${S.title || 'Going deeper: debates and positions'}</h2>${S.intro ? `<p>${S.intro}</p>` : ''}
+${(S.debates || []).map(d => `<h3>${d.title}</h3>${d.text ? `<p>${d.text}</p>` : ''}<div class="pos">${(d.positions || []).map(([who, what]) => `<div class="posc"><b>${who}</b><p>${what}</p></div>`).join('')}</div>${d.take ? `<p class="task"><b>Where you'd stand:</b> ${d.take}</p>` : ''}`).join('')}
+${S.readings ? `<h3>Core readings</h3><ul class="refs">${S.readings.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
+${S.comps ? `<div class="card" style="margin-top:18px"><p style="font-weight:600;margin-bottom:6px">Comprehensive exam question</p><p>${S.comps.q}</p><label for="comps" class="small mute">Your answer (saved to your notebook). Outline it before opening the model.</label><textarea id="comps" style="width:100%;min-height:160px;font:16px/1.5 Inter,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)"></textarea><details class="exp"><summary>Show an answer outline</summary><div class="why">${S.comps.outline}</div></details></div>` : ''}
+</section>`;
+  }
 
   // ---------- Do it: auto-saved fields + live preview ----------
   function fill(tpl) {

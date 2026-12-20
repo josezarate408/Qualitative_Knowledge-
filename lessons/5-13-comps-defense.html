@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Comprehensive exams and the defense</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'5.13', level:4, title:'Comprehensive exams and the defense',
+question:`Does every piece of your study fit together?`,
+intro:`<p>Committee members rarely ask "What is triangulation?" They ask questions that expose <b>misalignment</b>: "You say you're a constructionist, so why do you report kappa?" "You call it grounded theory; where's the theory?" "How did your sample let you answer question 3?"</p>
+<p>This capstone trains you to spot and fix misalignment, and to answer the questions committees actually ask.</p>`,
+predict:{q:`what do committee questions most often target?`, options:[`Definitions of terms`,`Coherence between philosophy, methodology, methods and claims`], answer:1,
+ go:`For each excerpt from a proposal, identify the misalignment a committee member would catch.`,
+ reveal:`Strong qualitative work is coherent from top to bottom: epistemology, theoretical perspective, methodology, methods, analysis, quality criteria and claims all fit. Most defense questions probe the joints between those levels.`},
+lab:{type:'scenarios', items:[
+ {q:`"Grounded in social constructionism, this reflexive thematic analysis achieved inter-rater reliability of κ = .88."`, o:[`No problem`,`Kappa assumes an objectively correct coding, inconsistent with constructionism and reflexive TA`,`Kappa should be above .90`], a:1, w:[`A committee member would catch this immediately.`,`Yes: replace with dialogic team reflexivity, or change to a codebook approach consistently.`,`The value isn't the issue; the logic is.`]},
+ {q:`"This phenomenological study interviewed 40 participants once for 20 minutes each."`, o:[`Fine, large sample`,`Too brief and too many for rich experiential description; looks like generic description`,`Should use a survey`], a:1, w:[`Size doesn't fix depth.`,`Yes: phenomenology needs depth (longer interviews, fewer participants, possibly repeated).`,`Changes the question.`]},
+ {q:`"We used grounded theory. All 18 participants were recruited at once using fixed criteria; findings are presented as four themes."`, o:[`Correct grounded theory`,`No theoretical sampling and no theory: likely a basic qualitative study using constant comparison`,`Needs more themes`], a:1, w:[`Missing two core features.`,`Yes: relabel, or add theoretical sampling and theory integration.`,`Number of themes is irrelevant.`]},
+ {q:`"This critical study of language barriers will generalize findings to all Latinx students in the U.S."`, o:[`Appropriate`,`Overclaims statistical generalization; critical qualitative work makes transferable, situated claims`,`Needs a larger sample`], a:1, w:[`Inconsistent with the design.`,`Yes: claim transferability and theoretical contribution instead.`,`A bigger sample wouldn't change the logic.`]},
+ {q:`"Member checks verified that our findings are true."`, o:[`Fine`,`Overstates member checking; in constructionist work, returns to participants offer reflection, not verification`,`Member checks are unethical`], a:1, w:[`Committees will push on "true."`,`Yes: describe member reflections and how disagreements were handled (Birt et al., 2016).`,`They aren't.`]},
+ {q:`"RQ: How do parents understand school counseling? Sample: 15 students."`, o:[`Fine`,`The sample can't answer the research question`,`Add a survey`], a:1, w:[`A mismatch between question and data.`,`Yes: interview parents, or revise the question to students' perceptions of parents.`,`Doesn't fix the mismatch.`]}]},
+ideaTitle:`The alignment check`,
+idea:`<p>Use this checklist before a proposal or defense. Every arrow should be defensible.</p>
+<ol class="steps"><li><b>Problem → purpose → questions</b>: the questions address the gap.</li>
+<li><b>Epistemology → theoretical perspective → methodology</b> (Crotty).</li>
+<li><b>Methodology → sampling</b>: theoretical sampling for GT; homogeneous small sample for IPA; bounded case for case study.</li>
+<li><b>Questions → data</b>: each research question has data that can answer it.</li>
+<li><b>Methodology → analysis</b>: named procedures from that methodology.</li>
+<li><b>Epistemology → quality criteria</b>: no kappa in constructionist reflexive work; no "truth" from member checks.</li>
+<li><b>Design → claims</b>: transferability, theoretical contribution, not statistical generalization.</li>
+<li><b>Ethics throughout</b>: procedural and in practice.</li></ol>
+<h3>How to answer committee questions</h3>
+<ul><li>Name the principle, then apply it to your study, then cite a source.</li>
+<li>Acknowledge limits honestly; say what you did to mitigate them.</li>
+<li>Don't defend a misalignment: concede and propose the fix.</li></ul>`,
+terms:[[`Methodological congruence`,`Fit among philosophy, methodology, methods and claims (Morse; Carter & Little).`],[`Overclaiming`,`Making claims (e.g., generalization, truth) the design can't support.`]],
+seminar:{
+ intro:`Comprehensive exams typically ask you to synthesize across topics. Practice with the integrative question below, then revisit every module's comps question in your notebook.`,
+ readings:[`Carter, S. M., & Little, M. (2007). Justifying knowledge, justifying method, taking action: Epistemologies, methodologies, and methods in qualitative research. <i>Qualitative Health Research, 17</i>(10), 1316–1328.`,`Levitt, H. M., Motulsky, S. L., Wertz, F. J., Morrow, S. L., & Ponterotto, J. G. (2017). Recommendations for designing and reviewing qualitative research in psychology: Promoting methodological integrity. <i>Qualitative Psychology, 4</i>(1), 2–22.`,`Morse, J. M. (2015). Critical analysis of strategies for determining rigor in qualitative inquiry. <i>Qualitative Health Research, 25</i>(9), 1212–1222.`,`Tracy, S. J. (2010). Qualitative quality: Eight "big-tent" criteria for excellent qualitative research. <i>Qualitative Inquiry, 16</i>(10), 837–851.`],
+ comps:{q:`Integrative question: Choose a qualitative methodology for a dissertation on culturally relevant mental health literacy among first-generation Latinx adolescents. Defend your choice against two alternatives, and show alignment from epistemology to claims, including sampling, data, analysis, quality criteria, reflexivity, and ethics.`,
+  outline:`<ol><li>Problem and RQs.</li><li>Crotty levels with justification.</li><li>Methodology choice vs. two alternatives (e.g., constructivist GT vs. IPA vs. reflexive TA), with tradeoffs.</li><li>Sampling logic matched to methodology; sample-size rationale (information power or theoretical saturation).</li><li>Data: interviews, observation, documents; language and translation.</li><li>Analysis: named procedures.</li><li>Quality: one framework (e.g., Levitt et al., 2017), operationalized.</li><li>Reflexivity: analytic positionality.</li><li>Ethics: procedural and in practice; asset framing.</li><li>Claims: transferable, theoretical, practical contributions; limitations.</li></ol>`}},
+doit:{title:`Your alignment table`, intro:`<p>Fill each row in one sentence. If a row is hard to write, that's where your committee will press.</p>`,
+ fields:[
+ {key:'al_epist', label:'Epistemology and theoretical perspective', short:true},
+ {key:'al_method', label:'Methodology and why it fits the question', short:true},
+ {key:'al_sample', label:'Sampling logic consistent with the methodology', short:true},
+ {key:'al_rqdata', label:'Each RQ → the data that answer it', rows:3},
+ {key:'al_analysis', label:'Analysis procedures from that methodology', short:true},
+ {key:'al_quality', label:'Quality framework consistent with epistemology', short:true},
+ {key:'al_claims', label:'Claims the design supports (and does not)', short:true}],
+ template:`<b>Epistemology/perspective:</b> {{al_epist}}<br><b>Methodology:</b> {{al_method}}<br><b>Sampling:</b> {{al_sample}}<br><b>RQs → data:</b><br>{{al_rqdata}}<br><b>Analysis:</b> {{al_analysis}}<br><b>Quality:</b> {{al_quality}}<br><b>Claims:</b> {{al_claims}}`,
+ task:`Ask a peer to play the skeptical committee member using the "Defend your choices" questions from every module.`},
+practice:[
+ {q:`"Constructivist GT … themes emerged from the data." What's the problem?`, o:[`"Emerged" contradicts co-construction; and GT produces theory, not just themes`,`Nothing`], a:0, w:`Two misalignments.`},
+ {q:`An IPA study with 30 heterogeneous participants is…`, o:['Misaligned with idiography and homogeneity','Ideal'], a:0, w:`IPA favors small, homogeneous samples.`},
+ {q:`A case study with no clear boundary is…`, o:['Misaligned: no bounded case','Fine'], a:0, w:`Bound the case.`},
+ {q:`"Findings prove the curriculum works" from 12 interviews is…`, o:['Overclaiming','Appropriate'], a:0, w:`Qualitative designs don't establish efficacy.`},
+ {q:`A study reports both information power and theoretical saturation without explanation. Best response:`, o:['Choose the rationale consistent with the methodology and explain it','Add more participants'], a:0, w:`Coherence over accumulation.`},
+ {q:`When a committee member identifies a real misalignment, you should…`, o:['Concede and propose a fix','Defend it at all costs'], a:0, w:`Credibility comes from honesty.`}],
+quiz:[
+ {q:`Most defense questions probe…`, o:['Definitions','The joints between levels of the design'], a:1, w:`Alignment.`},
+ {q:`A good answer structure is…`, o:[`Principle → application to your study → source`,`Long literature summary`], a:0, w:`Concise and specific.`},
+ {q:`Methodological congruence means…`, o:[`Using many methods`,`Fit among philosophy, methodology, methods and claims`], a:1, w:`Carter & Little (2007).`}],
+defend:[
+ {q:`Why should we believe your findings?`, a:`Because the design is coherent and its integrity is documented: philosophy and methodology align; sampling and data could answer the questions; analysis followed named procedures with an audit trail; quality strategies fit my epistemology; reflexivity shows how my position shaped and was managed in the study; and claims stay within what the design supports.`},
+ {q:`What is your study's contribution?`, a:`A situated, theoretically informed account of how first-generation Latinx adolescents negotiate help-seeking (theoretical contribution to mental health literacy and help-seeking models), with practice implications for school services and curriculum design (practical contribution).`},
+ {q:`If you did it again, what would you change?`, a:`Name one real limitation and its fix: e.g., include parents to triangulate family dynamics, or use theoretical sampling more fully.`}],
+read:`Revisit Merriam (2009) Chapter 4 (design) and the Appendix, then Carter & Little (2007) and Levitt et al. (2017).`,
+next:['Your research notebook','../notebook.html']
+});
+</script>
+</body></html>

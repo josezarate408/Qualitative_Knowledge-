@@ -34,7 +34,7 @@ a{color:inherit}
 <div class="hero-in">
 <div>
 <h1>Learn qualitative research <em>by doing.</em></h1>
-<p>15 hands-on modules, from worldview and design to interviews, coding, trustworthiness and your methods section. Predict, try it, meet the theory, then do it on one running school mental health study, building a real proposal as you go.</p>
+<p>28 hands-on modules: a foundation course built on Merriam, then a doctoral seminar that walks the whole qualitative research process in depth, from epistemology and theoretical perspectives to methodologies, methods, analysis, representation and current trends in education. Predict, try it, meet the theory, then do it on one running school mental health study, building a real proposal as you go.</p>
 <div class="cta"><a class="go" id="continue" href="lessons/1-1-what-is-qualitative.html">Start with module 1.1 →</a><a class="alt" href="case-study.html">Meet the case study</a><a class="alt" href="notebook.html">My notebook</a></div>
 </div>
 <svg id="galton" role="img" aria-label="Animated codes drifting together into a few labeled categories, illustrating qualitative analysis"></svg>
@@ -74,27 +74,50 @@ footer{margin-top:40px;font-size:14px;color:var(--mute)}
 <main>
 <section class="study">
 <div><h2>One study, start to finish</h2><p>Every module's "Do it" section works on the same invented study, <b>Puentes</b>: how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help after a culturally responsive literacy unit. Or use your own topic. Everything you write is saved and assembled into a draft proposal and methods section in your notebook.</p><p><a href="case-study.html"><b>About the Puentes study →</b></a></p></div>
-<div class="facts"><div><b>15</b><span>modules</span></div><div><b>4</b><span>parts</span></div><div><b>1</b><span>coding lab</span></div><div><b>1</b><span>proposal you build</span></div></div>
+<div class="facts"><div><b>28</b><span>modules</span></div><div><b>5</b><span>parts</span></div><div><b>28</b><span>comps-style questions</span></div><div><b>1</b><span>proposal you build</span></div></div>
 </section>
+<style>
+.proc{margin-top:30px;border:1px solid var(--line);border-radius:20px;padding:22px}
+.proc h2{font-size:30px;margin-bottom:6px}
+.proc>p{margin:0 0 14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:st}
+.step{background:var(--soft);border-radius:14px;padding:12px 14px;position:relative;border-top:4px solid var(--sc)}
+.step b{display:block;font:600 18px/1.2 Newsreader,serif;margin-bottom:4px}
+.step b::before{counter-increment:st;content:counter(st) ". ";color:var(--sc)}
+.step p{margin:0 0 6px;font-size:13.5px;color:var(--mute)}
+.step a{display:inline-block;font-size:12.5px;margin:2px 6px 0 0;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
+</style>
+<section class="proc"><h2>The qualitative research process</h2><p>Every study moves through these stages, and each must be justified by the one before it (Crotty, 1998). Tap a module to study that stage.</p>
+<div class="steps">
+<div class="step" style="--sc:#0f8f7e"><b>Epistemology</b><p>What is knowledge? Ontology, epistemology, axiology, paradigms.</p><a href="lessons/1-1-what-is-qualitative.html">1.1</a><a href="lessons/5-1-epistemology.html">5.1</a></div>
+<div class="step" style="--sc:#0f8f7e"><b>Theoretical perspective</b><p>Interpretivism, critical, feminist, CRT/LatCrit, poststructural, posthuman.</p><a href="lessons/5-2-theoretical-perspectives.html">5.2</a><a href="lessons/1-4-problem-framework.html">1.4</a></div>
+<div class="step" style="--sc:#7a5af0"><b>Methodology</b><p>Phenomenology, grounded theory, ethnography, narrative, case study, PAR.</p><a href="lessons/1-2-types.html">1.2</a><a href="lessons/1-3-case-study.html">1.3</a><a href="lessons/5-3-methodologies.html">5.3</a><a href="lessons/5-4-grounded-theory.html">5.4</a><a href="lessons/5-5-phenomenology.html">5.5</a><a href="lessons/5-6-narrative-critical.html">5.6</a></div>
+<div class="step" style="--sc:#e8643c"><b>Methods</b><p>Sampling, interviews, observation, documents, focus groups, visual and digital.</p><a href="lessons/1-5-sampling.html">1.5</a><a href="lessons/2-1-interview-questions.html">2.1</a><a href="lessons/2-2-interview-guide.html">2.2</a><a href="lessons/2-3-observation.html">2.3</a><a href="lessons/2-4-documents.html">2.4</a><a href="lessons/5-7-methods.html">5.7</a></div>
+<div class="step" style="--sc:#7a5af0"><b>Analysis</b><p>Coding, categories, theory, thematic analysis and the analysis landscape.</p><a href="lessons/3-1-coding.html">3.1</a><a href="lessons/3-2-theoretical.html">3.2</a><a href="lessons/5-8-thematic-analysis.html">5.8</a></div>
+<div class="step" style="--sc:#c2185b"><b>Quality, reflexivity & ethics</b><p>Trustworthiness frameworks, reflexivity, ethics in practice.</p><a href="lessons/3-3-trustworthiness.html">3.3</a><a href="lessons/3-4-ethics.html">3.4</a><a href="lessons/5-9-reflexivity.html">5.9</a></div>
+<div class="step" style="--sc:#2f6fe0"><b>Representation</b><p>Writing as inquiry, reporting standards, arts-based forms, the methods chapter.</p><a href="lessons/4-1-writing.html">4.1</a><a href="lessons/4-2-methods-section.html">4.2</a><a href="lessons/5-10-representation.html">5.10</a></div>
+<div class="step" style="--sc:#c27400"><b>Current trends in education</b><p>Humanizing and decolonizing research, post-qualitative inquiry, GenAI, YPAR.</p><a href="lessons/5-12-trends-education.html">5.12</a><a href="lessons/5-11-mixed-methods.html">5.11</a><a href="lessons/5-13-comps-defense.html">5.13</a></div>
+</div></section>
 <div id="levels"></div>
 <footer>Modules follow Merriam, S. B. (2009). <i>Qualitative research: A guide to design and implementation</i> (3rd ed.). Jossey-Bass. Module text, cases and data are original to this site; read the book for the full treatment. Your progress is saved in this browser only.</footer>
 </main>
 
 <script>
 {
-const LV=['#0f8f7e','#e8643c','#7a5af0','#2f6fe0'];/* module list mirrors assets/shell.js */
+const LV=['#0f8f7e','#e8643c','#7a5af0','#2f6fe0','#c2185b'];/* module list mirrors assets/shell.js */
 const L=[
 ['Part 1','Designing a qualitative study','Merriam chapters 1–4',[['1.1','What is qualitative research?','1-1-what-is-qualitative'],['1.2','Types of qualitative research','1-2-types'],['1.3','Qualitative case study','1-3-case-study'],['1.4','Problem, purpose and theoretical framework','1-4-problem-framework'],['1.5','Purposeful sampling','1-5-sampling']]],
 ['Part 2','Collecting qualitative data','Merriam chapters 5–7',[['2.1','Interviews: structure and questions','2-1-interview-questions'],['2.2','Probes, the guide and the interview itself','2-2-interview-guide'],['2.3','Being a careful observer','2-3-observation'],['2.4','Mining documents and online data','2-4-documents']]],
 ['Part 3','Analyzing qualitative data','Merriam chapters 8–9',[['3.1','Coding and category construction','3-1-coding'],['3.2','Becoming more theoretical; analysis by type','3-2-theoretical'],['3.3','Validity and reliability','3-3-trustworthiness'],['3.4','Ethics','3-4-ethics']]],
-['Part 4','Writing it up','Merriam chapter 10 and appendix',[['4.1','Writing the qualitative report','4-1-writing'],['4.2','Your methodology section','4-2-methods-section']]]];
+['Part 4','Writing it up','Merriam chapter 10 and appendix',[['4.1','Writing the qualitative report','4-1-writing'],['4.2','Your methodology section','4-2-methods-section']]],
+['Part 5','Doctoral seminar: the process in depth','From epistemology to representation and current trends',[['5.1','Epistemology and ontology','5-1-epistemology'],['5.2','Theoretical perspectives','5-2-theoretical-perspectives'],['5.3','Choosing a methodology: the landscape','5-3-methodologies'],['5.4','Grounded theory: three schools','5-4-grounded-theory'],['5.5','Phenomenology: descriptive, hermeneutic, IPA','5-5-phenomenology'],['5.6','Narrative, critical and participatory approaches','5-6-narrative-critical'],['5.7','Methods beyond the interview','5-7-methods'],['5.8','Analysis in depth: reflexive TA and beyond','5-8-thematic-analysis'],['5.9','Reflexivity in depth','5-9-reflexivity'],['5.10','Representation: writing and arts-based inquiry','5-10-representation'],['5.11','Qualitative work in mixed methods','5-11-mixed-methods'],['5.12','Current trends in qualitative research in education','5-12-trends-education'],['5.13','Comprehensive exams and the defense','5-13-comps-defense']]]];
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const prog=id=>{const s=get('qk-lesson-'+id);if(!s||!s.ans)return 0;return((s.pick!==null&&s.pick!==undefined)+(!!s.lab)+s.ans.filter(a=>a!==null).length)/(2+s.ans.length)};
 let done=0;
 const ring=p=>{const r=24,C=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="${r}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="6"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="Inter,sans-serif">${Math.round(p*100)}%</text></svg>`};
 document.getElementById('levels').innerHTML=L.map(([lv,name,sub,ms],i)=>{const ps=ms.map(m=>prog(m[0]));ps.forEach(p=>{if(p>=1)done++});const avg=ps.reduce((a,b)=>a+b,0)/ps.length;
  return`<section class="level" style="--c:${LV[i]}"><div class="lv-head"><div><p>${lv} · ${sub}</p><h2>${name}</h2></div>${ring(avg)}</div><div class="lv-body">${ms.map(([id,t,f],j)=>{const p=ps[j];return`<a class="les" href="lessons/${f}.html"><span class="dot ${p>=1?'full':''}">${p>=1?'✓':id}</span><span><b>${t}</b><small>${p>=1?'Complete':p>0?Math.round(p*100)+'% done':'Not started'}</small></span></a>`}).join('')}</div></section>`}).join('');
-document.getElementById('s-done').textContent=done+' / 15';
+document.getElementById('s-done').textContent=done+' / '+L.reduce((a,l)=>a+l[3].length,0);
 const days=get('qk-days')||[];document.getElementById('s-days').textContent=days.length;
 const key=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;let streak=0,d=new Date();if(!days.includes(key(d)))d.setDate(d.getDate()-1);while(days.includes(key(d))){streak++;d.setDate(d.getDate()-1)}
 document.getElementById('s-streak').textContent=streak;

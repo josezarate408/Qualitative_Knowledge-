@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Methods beyond the interview</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'5.7', level:4, title:'Methods beyond the interview',
+question:`What can a photo, a group or a screen show that an interview can't?`,
+intro:`<p>Interviews dominate qualitative research in education. But some students in the Puentes study talk most freely with friends; others show more in photos than words; others live much of their emotional life online. Doctoral programs expect fluency with a wider methods repertoire, and with how each method changes the data.</p>`,
+predict:{q:`does switching from individual interviews to focus groups just give you more participants faster?`, options:[`Yes, it's more efficient`,`No, it produces a different kind of data`], answer:1,
+ go:`Choose the best method for each situation.`,
+ reveal:`Methods aren't interchangeable containers. Focus groups produce interactional data; visual methods shift authority and elicit what's hard to verbalize; arts-based methods access embodied and affective knowledge; digital and remote methods change presence, privacy and access. Choose by what kind of knowledge you need.`},
+lab:{type:'scenarios', items:[
+ {q:`You want to see how students collectively talk about stigma and challenge each other's views.`, o:['Individual interviews','Focus groups','Survey'], a:1, w:[`Loses the interaction that is the point.`,`Yes: the group interaction itself is data (Kitzinger).`,`Not interactional.`]},
+ {q:`Students struggle to put "where I feel safe at school" into words.`, o:['Photovoice / photo-elicitation','Longer interviews','Document analysis'], a:0, w:[`Yes: images anchor talk and give participants control.`,`More time won't help if words are the barrier.`,`Doesn't elicit their experience.`]},
+ {q:`Participants are spread across a rural county with limited transport.`, o:['Video or phone interviews','Only in-person interviews'], a:0, w:[`Yes, with attention to privacy at home, connectivity and rapport.`,`Excludes participants.`]},
+ {q:`You want to know how students make sense of distress across a semester, not at one moment.`, o:['Longitudinal or diary methods','One interview'], a:0, w:[`Yes: change over time requires repeated data.`,`A single snapshot.`]},
+ {q:`You want to understand how mental health is discussed in a students' public online community.`, o:['Digital ethnography with careful ethics','Scrape and quote everything'], a:0, w:[`Yes: immersion online plus attention to privacy expectations (AoIR).`,`Ethically problematic.`]}]},
+ideaTitle:`A wider methods repertoire`,
+idea:`<h3>Focus groups</h3><p>Group discussions (typically 5–10 people) where interaction is data. Analyze not only what is said but how agreement, disagreement and norms emerge (Kitzinger, 1994). Watch for dominant voices and sensitive disclosures in front of peers.</p>
+<h3>Visual and participatory visual methods</h3><p><b>Photovoice</b> (Wang & Burris, 1997): participants photograph their realities, discuss them, and use them for advocacy. <b>Photo-elicitation</b>: images (participants' or researcher's) prompt interviews. <b>Drawing and mapping</b>: body maps, relational maps, timelines.</p>
+<h3>Arts-based methods</h3><p>Collage, drama, poetry and music as ways of generating data, not just representing findings (Leavy). They access embodied and affective knowledge and can be more accessible for youth.</p>
+<h3>Longitudinal and diary methods</h3><p>Repeated interviews, audio diaries and ecological momentary approaches capture change and process over time.</p>
+<h3>Digital and remote methods</h3><p>Video interviews became mainstream after 2020; research comparing them with in-person interviews generally finds comparable depth, with tradeoffs in rapport, nonverbal cues and privacy. <b>Digital ethnography</b> studies online communities and practices (Hine; Pink et al.). Text and chat interviews can suit sensitive topics.</p>
+<h3>Walking and go-along interviews</h3><p>Interviewing while moving through a place (Kusenbach, 2003) surfaces how environments shape experience: walking the route to the wellness center with a student.</p>`,
+terms:[[`Photovoice`,`Participatory photography for documentation, dialogue and advocacy.`],[`Go-along interview`,`An interview conducted while accompanying participants in their environments.`],[`Digital ethnography`,`Ethnographic study of and through digital environments.`]],
+seminar:{
+ debates:[
+ {title:`Do remote interviews compromise depth?`, positions:[[`Concern`,`Fewer nonverbal cues, distractions, privacy at home, weaker rapport.`],[`Evidence and advantage`,`Comparable richness in many studies; greater access and comfort for some participants; participants control their space.`]],
+  take:`Justify the mode for your population: for teens at home with family nearby, privacy may favor school-based or chat options.`},
+ {title:`Methods as epistemic choices`, text:`Arts-based and participatory visual methods presume that knowledge is embodied, affective and co-created. Using them within a post-positivist frame (e.g., counting photo content only) can waste their epistemic potential.`}],
+ readings:[`Kitzinger, J. (1994). The methodology of focus groups: The importance of interaction between research participants. <i>Sociology of Health & Illness, 16</i>(1), 103–121.`,`Wang, C., & Burris, M. A. (1997). Photovoice: Concept, methodology, and use for participatory needs assessment. <i>Health Education & Behavior, 24</i>(3), 369–387.`,`Leavy, P. (2020). <i>Method meets art: Arts-based research practice</i> (3rd ed.). Guilford.`,`Kusenbach, M. (2003). Street phenomenology: The go-along as ethnographic research tool. <i>Ethnography, 4</i>(3), 455–485.`,`Pink, S., Horst, H., Postill, J., Hjorth, L., Lewis, T., & Tacchi, J. (2016). <i>Digital ethnography: Principles and practice</i>. Sage.`,`Archibald, M. M., Ambagtsheer, R. C., Casey, M. G., & Lawless, M. (2019). Using Zoom videoconferencing for qualitative data collection: Perceptions and experiences of researchers and participants. <i>International Journal of Qualitative Methods, 18</i>, 1–8.`],
+ comps:{q:`Design a multi-method data collection plan for a study of how first-generation Latinx adolescents experience school mental health services. Justify each method epistemologically and address what kind of data each produces and how they will be integrated.`,
+  outline:`<ol><li>Individual interviews (meaning, private disclosure).</li><li>Focus groups (peer norms; interaction as data; Kitzinger).</li><li>Photovoice (embodied/visual knowledge; youth authority; advocacy; Wang & Burris).</li><li>Go-along interviews to the wellness center (place and visibility; Kusenbach).</li><li>Documents (institutional framing).</li><li>Integration: within-case triangulation and crystallization; analysis treating each data type on its own terms before comparing.</li><li>Ethics: peer confidentiality in groups; consent for images and faces.</li></ol>`}},
+doit:{title:`Add a second method to your design`,
+ fields:[
+ {key:'mx_method', label:'Method you would add', options:['Focus groups','Photovoice / photo-elicitation','Arts-based (collage, drama, poetry)','Diaries / longitudinal interviews','Go-along / walking interviews','Digital ethnography','Video / chat interviews']},
+ {key:'mx_why', label:'What kind of knowledge it produces that your interviews don\'t', rows:3},
+ {key:'mx_ethics', label:'Ethical and practical issues specific to this method', rows:3}],
+ template:`<b>Added method:</b> {{mx_method}}<br>{{mx_why}}<br><b>Issues:</b> {{mx_ethics}}`},
+practice:[
+ {q:`In focus group analysis, a key unit is…`, o:['Interaction among participants','Each person\'s answer in isolation'], a:0, w:`Kitzinger (1994).`},
+ {q:`Photovoice has three goals: record community strengths and concerns, promote dialogue, and…`, o:['Reach policymakers','Increase sample size'], a:0, w:`Advocacy (Wang & Burris).`},
+ {q:`Walking with a participant to a site while interviewing is…`, o:['A go-along interview','Content analysis'], a:0, w:`Kusenbach (2003).`},
+ {q:`Studying how students discuss mental health on a public Discord server is…`, o:['Digital ethnography','Phenomenology'], a:0, w:`With AoIR-informed ethics.`},
+ {q:`Diaries are most useful for…`, o:['Change and process over time','Demographics'], a:0, w:`Temporal data.`}],
+quiz:[
+ {q:`Focus groups are especially good for…`, o:[`Group norms and shared meanings`,`Highly private disclosures`], a:0, w:`Use individual interviews for the latter.`},
+ {q:`Arts-based methods presume knowledge can be…`, o:['Embodied and affective','Only verbal'], a:0, w:`Leavy.`},
+ {q:`A key concern with home video interviews of teens is…`, o:['Privacy from family members nearby','Lack of recording'], a:0, w:`Plan for it.`}],
+defend:[
+ {q:`Why photovoice?`, a:`It shifts authority to youth, elicits experiences hard to verbalize, and includes an advocacy phase consistent with my critical aims; I treat the photos and the discussions as data, not decoration.`},
+ {q:`How do you integrate data from different methods?`, a:`I analyze each data type on its own terms first, then compare within cases and across methods, treating differences as informative (crystallization) rather than forcing convergence.`},
+ {q:`Didn't the focus group pressure students to conform?`, a:`Possibly; I analyze conformity as data, used individual interviews for private topics, and noted in field notes moments when dominant voices shaped the discussion.`}],
+read:`Merriam (2009), Chapters 5–7 for the core methods; then Kitzinger (1994), Wang & Burris (1997) and Leavy (2020).`,
+next:['5.8 Analysis in depth: reflexive TA and beyond','5-8-thematic-analysis.html']
+});
+</script>
+</body></html>

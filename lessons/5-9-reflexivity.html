@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reflexivity in depth</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'5.9', level:4, title:'Reflexivity in depth',
+question:`Is a positionality paragraph enough?`,
+intro:`<p>Most qualitative articles include a paragraph like: "The first author is a bilingual Latina clinician, which may have influenced the findings." Reviewers increasingly call this a <b>confessional checkbox</b>: it names identities but never shows how they shaped the research, or what was done about it.</p>
+<p>Doctoral-level reflexivity is an analytic practice, not a disclosure.</p>`,
+predict:{q:`does listing your identities in a methods section count as reflexivity?`, options:[`Yes, that's what reflexivity is`,`No, reflexivity shows how position shaped the research process and findings`], answer:1,
+ go:`Match each reflexive move to Finlay's (2002) variant of reflexivity.`,
+ reveal:`Finlay describes reflexivity as introspection, intersubjective reflection, mutual collaboration, social critique and discursive deconstruction. Each does different work; strong studies combine several and show their effects on data and interpretation.`},
+lab:{type:'sort', intro:`Finlay's (2002) five variants. Which is each researcher doing?`, buckets:['Introspection','Intersubjective reflection','Mutual collaboration','Social critique','Discursive deconstruction'], items:[
+ {t:`She journals about how her own family's silence around mental health drew her to this topic and shapes what she hears.`, b:'Introspection', why:`Examining one's own experience as data and insight.`},
+ {t:`He reflects on why students became guarded when he mentioned he was a clinician, and how the relationship shaped what was said.`, b:'Intersubjective reflection', why:`Focus on the dynamics between researcher and participant.`},
+ {t:`Youth co-researchers critique the adult researcher's interpretations and the team revises them together.`, b:'Mutual collaboration', why:`Participants as co-researchers in reflection.`},
+ {t:`She analyzes how power differences of age, institutional role and citizenship status shaped access and disclosure.`, b:'Social critique', why:`Attention to power and social positions.`},
+ {t:`He examines how the word "mental health" itself, and the language of the interview, constructed particular meanings.`, b:'Discursive deconstruction', why:`Attention to language and ambiguity of meaning.`}]},
+ideaTitle:`What reflexivity is, and how to practice it`,
+idea:`<p><b>Reflexivity</b> is the ongoing, critical self-awareness of how the researcher (identities, experiences, assumptions, theoretical commitments, relationships and institutional position) shapes every stage of research, and the practice of making that visible and accountable.</p>
+<p>Distinctions often used:</p>
+<ul><li><b>Personal reflexivity</b>: how who you are shapes the research and how the research changes you.</li>
+<li><b>Epistemological reflexivity</b>: how your design, questions and methods constrained what could be found (Willig).</li>
+<li><b>Functional / methodological reflexivity</b>: how specific procedures influenced data.</li></ul>
+<h3>Practices</h3>
+<ul><li>A reflexive journal from the proposal onward, with dated entries tied to decisions.</li>
+<li>Pre-study positionality interview: a colleague interviews you about your assumptions.</li>
+<li>Post-interview reflections on relational dynamics.</li>
+<li>Analytic memos that flag where interpretation draws on your experience.</li>
+<li>Peer debriefing and critical friends who challenge interpretations.</li>
+<li>In writing: reflexive passages that show specific effects ("Because I…, students…; I responded by…").</li></ul>
+<p>Pitfalls: navel-gazing, self-indulgent confession that centers the researcher, or a checklist of identities with no analysis (Pillow's "reflexivity of discomfort" urges reflexivity that unsettles rather than reassures).</p>`,
+terms:[[`Positionality`,`Your social location relative to participants and topic.`],[`Epistemological reflexivity`,`Reflection on how the design itself shaped possible findings.`],[`Critical friend`,`A colleague who challenges your interpretations.`]],
+seminar:{
+ debates:[
+ {title:`Can reflexivity "fix" bias?`, positions:[[`Validation view`,`Reflexivity is a credibility strategy that reduces bias.`],[`Constructionist view`,`Subjectivity isn't bias to eliminate but a resource to understand and use (Braun & Clarke; Gadamer).`],[`Critical view`,`Pillow (2003): reflexivity can become a comfortable ritual that reasserts the researcher's authority; practice uncomfortable reflexivity that acknowledges what cannot be known.`]]}],
+ readings:[`Finlay, L. (2002). "Outing" the researcher: The provenance, process, and practice of reflexivity. <i>Qualitative Health Research, 12</i>(4), 531–545.`,`Pillow, W. (2003). Confession, catharsis, or cure? Rethinking the uses of reflexivity as methodological power in qualitative research. <i>International Journal of Qualitative Studies in Education, 16</i>(2), 175–196.`,`Berger, R. (2015). Now I see it, now I don't: Researcher's position and reflexivity in qualitative research. <i>Qualitative Research, 15</i>(2), 219–234.`,`Willig, C. (2013). <i>Introducing qualitative research in psychology</i> (3rd ed.). Open University Press.`,`Olmos-Vega, F. M., Stalmeijer, R. E., Varpio, L., & Kahlke, R. (2023). A practical guide to reflexivity in qualitative research: AMEE Guide No. 149. <i>Medical Teacher, 45</i>(3), 241–251.`],
+ comps:{q:`Critically evaluate the claim that reflexivity improves the trustworthiness of qualitative research. Draw on at least two contrasting perspectives and describe a reflexive practice plan that avoids "confessional" reflexivity.`,
+  outline:`<ol><li>Define reflexivity (personal, epistemological, methodological).</li><li>Validation view vs. constructionist view vs. Pillow's critique.</li><li>Argument: reflexivity contributes to trustworthiness when it is analytic and consequential, not when it's a disclosure ritual.</li><li>Plan: positionality interview, journal tied to decisions, Finlay's intersubjective and social-critique reflexivity in interviews, critical friends, reflexive passages in findings showing specific effects.</li><li>Limits: some influences remain unknowable; say so.</li></ol>`}},
+doit:{title:`Write an analytic (not confessional) positionality statement`,
+ fields:[
+ {key:'rx_identity', label:'Identities and experiences most relevant to this study (be specific)', rows:3},
+ {key:'rx_effect', label:'Two specific ways they likely shaped access, data or interpretation', rows:4, placeholder:'Because I ..., students ...'},
+ {key:'rx_practice', label:'What you did (or will do) about each', rows:3}],
+ template:`{{rx_identity}}<br><br>{{rx_effect}}<br><br>{{rx_practice}}`,
+ model:`I am a bilingual Latinx former school-based clinician raised in an immigrant family where distress was rarely named. <b>Effects:</b> (1) Shared language and background eased rapport, but students sometimes said "you know how it is," leaving things unexplained; (2) my clinical training inclined me to read "handling it" as avoidance. <b>Practices:</b> I probed explicitly whenever students assumed shared understanding ("Tell me how it is for you"); I memoed every time I coded something as avoidance, and a critical friend from a non-clinical background reviewed those codes, which led me to reframe several as protective agency.`},
+practice:[
+ {q:`"I am a Latina woman." Alone, this sentence is…`, o:['Analytic reflexivity','A positionality disclosure without analysis'], a:1, w:`Show how it shaped the research.`},
+ {q:`Reflecting on how your interview questions limited what students could say is…`, o:['Epistemological reflexivity','Personal reflexivity'], a:0, w:`About the design's constraints (Willig).`},
+ {q:`Pillow's critique warns against…`, o:['Reflexivity as comfortable confession','Reflexive journals'], a:0, w:`"Reflexivity of discomfort."`},
+ {q:`A colleague interviews you about your assumptions before fieldwork. This is…`, o:['A positionality (bracketing) interview','A member check'], a:0, w:`Surfaces assumptions early.`},
+ {q:`Finlay's "social critique" focuses on…`, o:['Power and social position','Language only'], a:0, w:`E.g., age, role, citizenship.`}],
+quiz:[
+ {q:`Reflexivity is best described as…`, o:[`A paragraph in the methods section`,`An ongoing practice across the whole study`], a:1, w:`From proposal to writing.`},
+ {q:`In constructionist research, researcher subjectivity is…`, o:['Bias to eliminate','A resource to understand and use'], a:1, w:`Braun & Clarke; Gadamer.`},
+ {q:`Finlay (2002) identifies how many variants of reflexivity?`, o:['Three','Five','Seven'], a:1, w:`Introspection, intersubjective, collaboration, social critique, discursive deconstruction.`}],
+defend:[
+ {q:`Didn't your closeness to the community bias the findings?`, a:`It shaped them, as any position would. I documented specific effects (e.g., unexplained shared assumptions; my clinical lens on avoidance), took concrete steps (explicit probing, memos, a critical friend), and report where interpretations changed as a result.`},
+ {q:`What would an outsider have seen that you didn't?`, a:`Possibly practices I took for granted as normal, such as the role of religious coping. I asked a colleague from outside the community to read transcripts for exactly this, which added the "staying busy" subcategory.`},
+ {q:`How did the research change you?`, a:`It complicated my clinical assumption that indirect disclosure is a barrier; I now see it as a culturally coherent strategy, which also changes how I'd design school services.`}],
+read:`Merriam (2009) Chapter 9 introduces "researcher's position"; for depth read Finlay (2002) and Pillow (2003).`,
+next:['5.10 Representation: writing and arts-based inquiry','5-10-representation.html']
+});
+</script>
+</body></html>
