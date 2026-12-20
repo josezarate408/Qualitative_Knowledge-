@@ -34,7 +34,7 @@ a{color:inherit}
 <div class="hero-in">
 <div>
 <h1>Learn qualitative research <em>by doing.</em></h1>
-<p>An interactive textbook in 28 chapters. It starts from first principles with Merriam's guide to design, data collection, analysis and writing, then takes you to advanced understanding of the whole research process: epistemology, theoretical perspectives, methodologies, methods, analysis, representation and current trends in education. Every chapter has simulations that let you learn by doing. Predict, try it, meet the theory, then do it on one running school mental health study, building a real proposal as you go.</p>
+<p>An interactive textbook in 28 chapters. It starts from first principles with Merriam's guide to design, data collection, analysis and writing, then takes you to advanced understanding of the whole research process: epistemology, theoretical perspectives, methodologies, methods, analysis, representation and current trends in education. Every chapter has simulations that let you learn by doing.</p>
 <div class="cta"><a class="go" id="continue" href="lessons/1-1-what-is-qualitative.html">Start reading: chapter 1.1 →</a><a class="alt" href="case-study.html">Meet the case study</a><a class="alt" href="notebook.html">My notebook</a></div>
 </div>
 <svg id="galton" role="img" aria-label="Animated codes drifting together into a few labeled categories, illustrating qualitative analysis"></svg>
@@ -99,7 +99,7 @@ footer{margin-top:40px;font-size:14px;color:var(--mute)}
 <div class="step" style="--sc:#c27400"><b>Current trends in education</b><p>Humanizing and decolonizing research, post-qualitative inquiry, GenAI, YPAR.</p><a href="lessons/5-12-trends-education.html">5.12</a><a href="lessons/5-11-mixed-methods.html">5.11</a><a href="lessons/5-13-comps-defense.html">5.13</a></div>
 </div></section>
 <div id="levels"></div>
-<footer>Modules follow Merriam, S. B. (2009). <i>Qualitative research: A guide to design and implementation</i> (3rd ed.). Jossey-Bass. Module text, cases and data are original to this site; read the book for the full treatment. Your progress is saved in this browser only.</footer>
+<footer>Parts 1–4 follow Merriam, S. B. (2009). <i>Qualitative research: A guide to design and implementation</i> (3rd ed.). Jossey-Bass. Chapter text, cases and data are original to this site; read the book for the full treatment. Your progress is saved in this browser only.</footer>
 </main>
 
 <script>
@@ -131,10 +131,10 @@ const words=[['handle it',0],['not a burden',0],['family stuff',0],['betraying f
 let W=400,H=250,nodes=[];
 const setup=()=>{W=svg.clientWidth||400;svg.innerHTML='';nodes=[];
  const cx=i=>W*(0.16+0.225*i);
- cats.forEach(([n,c],i)=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',cx(i));t.setAttribute('y',H-8);t.setAttribute('text-anchor','middle');t.setAttribute('fill',c);t.setAttribute('font-size',W<480?9:11);t.setAttribute('font-weight','600');t.setAttribute('font-family','Inter,sans-serif');t.textContent=n;t.style.opacity=0;t.style.transition='opacity .8s';svg.appendChild(t);cats[i].el=t;cats[i].x=cx(i)});
- words.forEach(([w,k],j)=>{const g=document.createElementNS(NS,'g');const t=document.createElementNS(NS,'text');t.setAttribute('font-size',W<480?9.5:11.5);t.setAttribute('font-family','Inter,sans-serif');t.setAttribute('fill','#cfd3dc');t.setAttribute('text-anchor','middle');t.textContent=w;g.appendChild(t);svg.appendChild(g);
+ cats.forEach(([n,c],i)=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',cx(i));t.setAttribute('y',H-8);t.setAttribute('text-anchor','middle');t.setAttribute('fill',c);t.setAttribute('font-size',W<520?8:11);t.setAttribute('font-weight','600');t.setAttribute('font-family','Inter,sans-serif');t.textContent=n;t.style.opacity=0;t.style.transition='opacity .8s';svg.appendChild(t);cats[i].el=t;cats[i].x=cx(i)});
+ (W<520?words.filter(([w,k],j)=>words.slice(0,j).filter(x=>x[1]===k).length<3):words).forEach(([w,k],j)=>{const g=document.createElementNS(NS,'g');const t=document.createElementNS(NS,'text');t.setAttribute('font-size',W<520?8.5:11.5);t.setAttribute('font-family','Inter,sans-serif');t.setAttribute('fill','#cfd3dc');t.setAttribute('text-anchor','middle');t.textContent=w;g.appendChild(t);svg.appendChild(g);
   const n={g,t,k,x:20+Math.random()*(W-40),y:16+Math.random()*(H-80),tx:0,ty:0};nodes.push(n);g.setAttribute('transform',`translate(${n.x},${n.y})`)});
- const per=[0,0,0,0];nodes.forEach(n=>{n.tx=cats[n.k].x;n.ty=H-30-per[n.k]++*17});};
+ const per=[0,0,0,0];nodes.forEach(n=>{n.tx=cats[n.k].x;n.ty=H-30-per[n.k]++*(W<520?15:17)});};
 let phase=0,t0=0;
 const tick=t=>{if(!t0)t0=t;const u=(t-t0)/1000;
  if(u>2.2&&phase===0){phase=1;nodes.forEach(n=>n.t.setAttribute('fill',cats[n.k][1]))}
