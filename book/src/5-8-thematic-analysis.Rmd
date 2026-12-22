@@ -1,6 +1,5 @@
 ```{r setup, include=FALSE}
 source(Sys.getenv("QK_HELPERS"))
-seg <- read.csv("puentes_segments.csv")
 ```
 
 Do themes "emerge" from data, or does the researcher make them?
@@ -79,18 +78,14 @@ Braun and Clarke distinguish a **topic summary**, a domain the data talked about
 
 ## Prevalence is not importance
 
-How often a theme appears doesn't decide whether it matters. A theme mentioned by a few students can be central to the research question; a common one can be trivial. R can show prevalence, but interpretation decides what to report.
-
-```{r prev}
-seg %>% group_by(category) %>% summarise(students = n_distinct(id), segments = n()) %>% arrange(desc(students))
-```
+How often a theme appears doesn't decide whether it matters. A theme mentioned by a few students can be central to the research question; a common one can be trivial. Braun and Clarke stress that themes are judged by their **meaning and their contribution to answering the question**, not by counting. In reflexive TA, you might write "many students" or "a few students" to signal how widely a pattern is shared, but the analytic weight comes from interpretation.
 
 ::: {.box .worked}
-**Problem.** "Bridge adults" appears in fewer interviews than "Coping on my own." Does that make it less important?
+**Problem.** Nearly every student talked about coping on their own; fewer described a bridge adult in depth. Does that make "Bridge adults" less important?
 
 1. Prevalence describes how widely a theme appears, not its role in answering the question.
 2. Earlier analysis (Chapter 3.2) linked bridge adults to actually seeking help, which makes it central to the research question.
-3. Report prevalence honestly ("15 of 18 students") and explain the theme's significance.
+3. Signal how widely it's shared honestly ("most, but not all, students") and explain the theme's significance with evidence.
 
 **Answer:** no; its importance comes from what it explains, not how often it's mentioned.
 :::

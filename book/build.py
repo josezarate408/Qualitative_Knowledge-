@@ -43,7 +43,7 @@ def knit(c):
             os.remove(os.path.join(ROOT, 'figures', f))
     r = KNIT_SETUP + f'''
 Sys.setenv(QK_HELPERS = "{SRC}/_helpers.R")
-opts_knit$set(base.dir = "{ROOT}/", root.dir = "{ROOT}/data")
+opts_knit$set(base.dir = "{ROOT}/", root.dir = "{ROOT}")
 opts_chunk$set(fig.path = "{figdir}")
 set.seed(2024)
 knit("{c['src']}", output = "{md}", quiet = TRUE, envir = new.env())
@@ -82,7 +82,7 @@ def postprocess(h, c):
     n = c['n']
     # hidden code cells -> collapsible
     h = re.sub(r'<div class="sourceCode" id="(cb\d+)"><pre\s+class="sourceCode r hidecode">(.*?)</pre></div>',
-               r'<details class="cell-src"><summary>Show code cell source</summary><div class="sourceCode" id="\1"><pre class="sourceCode r">\2</pre></div></details>', h, flags=re.S)
+               '', h, flags=re.S)
     h = h.replace('<pre class="output">', '<pre class="output" aria-label="R output">')
     # figures: number them, fix paths
     fig = [0]
@@ -167,7 +167,7 @@ LOGO = '<svg viewBox="0 0 120 80" width="150" aria-hidden="true"><rect x="6" y="
 def page(title, body, rel, cur=None, pagetoc='', prevnext=''):
     src = f'https://github.com/josezarate408/Qualitative_Knowledge-/blob/main/book/src/{cur["file"]}.Rmd' if cur else 'https://github.com/josezarate408/Qualitative_Knowledge-'
     dl = (f'<div class="dropdown"><button class="hb" id="dlbtn" aria-label="Download this page" aria-haspopup="true" aria-expanded="false" title="Download this page">{ICON["dl"]}</button>'
-          f'<ul class="dd-menu" hidden><li><a href="https://raw.githubusercontent.com/josezarate408/Qualitative_Knowledge-/main/book/src/{cur["file"]}.Rmd" download><span class="ext">.Rmd</span> Download source file</a></li><li><button id="printbtn"><span class="ext">.pdf</span> Print to PDF</button></li></ul></div>') if cur else ''
+          f'<ul class="dd-menu" hidden><li><button id="printbtn"><span class="ext">.pdf</span> Print to PDF</button></li></ul></div>') if cur else ''
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} — {html.escape(TOC['title'])}</title>
@@ -280,13 +280,13 @@ def build_index():
                 rows.append(f'<li class="soon"><a href="lessons/{c["legacy"][0]}.html"><span class="cn">{c["n"]}.</span> {html.escape(c["title"])} <em>being rewritten, opens the older lesson</em></a></li>')
         cards.append(f'<h3>{html.escape(p["name"])}</h3><ul class="toclist">{"".join(rows)}</ul>')
     body = f'''<h1>{html.escape(TOC['title'])}</h1><p class="lead">{html.escape(TOC['subtitle'])}</p>
-<p>This book teaches you how to design, carry out, analyze and write up qualitative research, starting from first principles and going all the way to advanced questions of epistemology, methodology and representation. You don't need any prior research training. Every idea is explained in plain English first, then shown with a worked example from one running study, and then practiced. A few chapters also show how to organize coded qualitative data in R; the companion <a href="https://josezarate408.github.io/Learn_Statistics/">Learning Statistics</a> and <a href="https://josezarate408.github.io/Tool_Development-/">Learn Psychometrics by Doing</a> books work the same way.</p>
+<p>This book teaches you how to design, carry out, analyze and write up qualitative research, starting from first principles and going all the way to advanced questions of epistemology, methodology and representation. You don't need any prior research training. Every idea is explained in plain English first, then shown with a worked example from one running study, and then practiced. It is laid out the same way as the companion <a href="https://josezarate408.github.io/Learn_Statistics/">Learning Statistics</a> and <a href="https://josezarate408.github.io/Tool_Development-/">Learn Psychometrics by Doing</a> books.</p>
 <h2 id="how-to-use">How to use this book</h2>
 <ul class="howto"><li><b>Read a section, then work through its <span class="chip check">Worked example</span>.</b> Cover the steps and try the problem yourself first.</li>
 <li><b>Look for the boxes.</b> <span class="chip plain">In plain English</span> boxes translate ideas into everyday words, <span class="chip mistake">Watch out</span> boxes flag common mistakes, and <span class="chip remember">Remember</span> boxes hold the one idea to keep.</li>
 <li><b>Try the simulations.</b> Each chapter links to a simulation where you learn by doing: sorting, deciding, interviewing a simulated student, coding a transcript, building a coherent study.</li>
-<li><b>Finish each chapter with the Memory check and Test yourself</b>, and, where there is one, <b>Code it yourself</b>.</li></ul>
-<p>Throughout the book you'll design and carry out one study: <b>Puentes</b>, a (fictional) qualitative study of how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help after a culturally responsive mental health literacy unit. See the <a href="case-study.html">case study</a> for the setting, participants and data. The exercises build a proposal in your <a href="notebook.html">research notebook</a>. Parts 1–4 follow the organization of Sharan Merriam's <i>Qualitative Research: A Guide to Design and Implementation</i>; Part 5 goes further into the whole research process and current trends in education.</p>
+<li><b>Finish each chapter with the Memory check and Test yourself</b>.</li></ul>
+<p>Throughout the book you'll design and carry out one study: <b>Puentes</b>, a (fictional) qualitative study of how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help after a culturally responsive mental health literacy unit. See the <a href="case-study.html">case study</a> for the setting and participants. The exercises build a proposal in your <a href="notebook.html">research notebook</a>. Parts 1–4 follow the organization of Sharan Merriam's <i>Qualitative Research: A Guide to Design and Implementation</i>; Part 5 goes further into the whole research process and current trends in education.</p>
 <h2 id="contents">Contents</h2>{''.join(cards)}'''
     open(os.path.join(ROOT, 'index.html'), 'w').write(page('Welcome', body, '', None))
 

@@ -6,7 +6,7 @@ Whom should you study, and how many of them are enough?
 
 A colleague trained in survey research reviews the Puentes proposal: "Randomly sample 15 students from the district roster, or your sample will be biased." But a random 15 might include no one who has ever interpreted for a parent, seen a counselor, or been the first in their family in a U.S. school. Would those 15 help you understand your question?
 
-This chapter explains why qualitative studies choose participants on purpose, the main purposeful sampling strategies, how to write selection criteria, and how to decide when you have enough data. It also introduces R for organizing coded data: you'll use the Puentes interviews to see saturation happen.
+This chapter explains why qualitative studies choose participants on purpose, the main purposeful sampling strategies, how to write selection criteria, and how to decide when you have enough data. You'll use the Puentes interviews to see saturation happen.
 
 ## Why not random?
 
@@ -75,60 +75,43 @@ Identify the sampling strategy in six scenarios.
 
 There's no formula for qualitative sample size. The usual answer is to propose an approximate number for planning and ethics review, then keep collecting until you reach **saturation**: the point where new data stop adding new insight.
 
-You can watch saturation in the Puentes data. The file `puentes_segments.csv` holds every coded segment from 18 interviews: one row per segment, with the participant's ID, the code and the category it belongs to. Load it and count how many segments and codes there are.
+The practical tool for judging saturation is a **saturation log**: after each interview, you note in your memo which ideas appeared for the first time. Here is an excerpt from the Puentes researcher's log.
 
-```{r load}
-seg <- read.csv("puentes_segments.csv")
-head(seg)
-nrow(seg)                 # coded segments
-length(unique(seg$id))    # interviews
-length(unique(seg$code))  # distinct codes
-```
+| Interview | What was new in this conversation |
+|---|---|
+| Itzel (1) | Almost everything: a *tía* as confidant, "family business stays home," not wanting to be a burden, *estrés* named in Spanish, grandma's remedies, being called out of class, an English-only counselor |
+| Daniela (2) | An older sibling as a bridge; a teacher who "named the feeling for me"; parents already stressed; the public sign-in sheet; sleep problems |
+| Marco (3) | "I handle it myself"; watching anxiety videos online; wanting "someone who gets it"; telling mom about the class |
+| Jaylen (4) | Seeking help as betraying the family; "just push through"; *nervios*; parent consent forms |
+| 5–7 | One new idea each: friends seeing you go to the counselor; a coach as a trusted adult; fear for the family's safety |
+| 8–13 | Nothing new: the same ideas returned in new stories and situations |
+| 14 | Faith as a source of support, raised for the first time |
+| 15–18 | Nothing new |
 
-Now, in interview order, count how many codes in each interview had **never appeared before**.
+The first interviews introduce many ideas; by the sixth or seventh, almost nothing new appears. That's **code saturation**.
 
-```{r newcodes}
-seen <- character(0)
-new_codes <- c()
-for (p in sort(unique(seg$id))) {
-  codes_here <- unique(seg$code[seg$id == p])
-  new_codes[p] <- sum(!codes_here %in% seen)
-  seen <- union(seen, codes_here)
-}
-new_codes
-cumsum(new_codes)
-```
-
-The first interview introduces many codes; by the sixth or seventh, almost nothing new appears. That's **code saturation**.
-
-```{r satfig, fig.height=3.8, fig.cap="New codes per interview (bars) and total codes found so far (line) in the Puentes data. New codes stop appearing after about seven interviews."}
-sat <- data.frame(interview = seq_along(new_codes), new = new_codes, total = cumsum(new_codes))
-ggplot(sat, aes(interview)) + geom_col(aes(y = new), fill = blue) + geom_line(aes(y = total), colour = orange, linewidth = 1.2) +
-  geom_point(aes(y = total), colour = orange, size = 2) + labs(x = "Interview", y = "Codes") + scale_x_continuous(breaks = 1:18)
+```{r satfig, hide=TRUE, fig.height=2.8, fig.cap="Two kinds of saturation. Code saturation tells you the ideas exist; meaning saturation tells you what they mean."}
+flow(c("Many new ideas", "Few new ideas", "Code saturation", "Meaning saturation"), fills = c(blue, blue, orange, green),
+     sub = c("first interviews", "ideas start repeating", "nothing new appears", "each idea richly understood"))
 ```
 
 ::: {.box .worked}
-**Problem.** Using the output above, after which interview did new codes essentially stop? What should you report?
+**Problem.** Using the log above, when did new ideas essentially stop? What should you report?
 
-1. Read the `new_codes` vector: large numbers at first, then mostly zeros.
-2. Find the last interview with more than one new code (here, the fourth) and note that later interviews added at most one.
-3. Report the pattern, not just a claim: "No more than one new code appeared after interview 4, and none in interviews 8–13."
+1. Read down the right-hand column: rich at first, then thinning to one idea per interview, then nothing.
+2. Notice the exception: interview 14 raised faith, so new ideas can surface late.
+3. Report the pattern, not just a claim: "After the seventh interview, only one new idea appeared (faith as support, interview 14); interviews 15–18 confirmed and deepened existing categories."
 
-**Answer:** code saturation by about interview 7. Report a saturation table like this one rather than simply asserting "saturation was reached."
+**Answer:** code saturation by about interview 7. Describe how you judged it, using your log, rather than simply asserting "saturation was reached."
 :::
 
 ## Code saturation and meaning saturation
 
-Hennink and colleagues (2017) showed that **code saturation** (no new codes) comes earlier than **meaning saturation**, the point where you understand each code fully: its variations, its conditions and how it connects to others. Hearing a code once tells you it exists; hearing it from many participants, in different situations, tells you what it means. A simple indicator is how many participants mention each code.
+Hennink and colleagues (2017) showed that **code saturation** (no new codes) comes earlier than **meaning saturation**, the point where you understand each code fully: its variations, its conditions and how it connects to others. Hearing an idea once tells you it exists; hearing it from many participants, in different situations, tells you what it means.
 
-```{r breadth}
-breadth <- seg %>% distinct(id, code) %>% count(code, name = "participants") %>% arrange(participants)
-head(breadth, 5)   # codes heard from only a few students
-tail(breadth, 5)   # codes heard from most students
-sum(breadth$participants < 3)  # codes heard from fewer than 3 students
-```
+In Puentes, faith as support appeared only in interview 14, and fear for the family's safety came up with just a few students. The researcher knew these ideas existed but couldn't yet say *when* they mattered, *for whom*, or *how* they related to bridge adults. By contrast, "not wanting to be a burden" had been heard many times, in many forms: from oldest children, from students with a parent working two jobs, from a student whose brother was ill. That idea had reached meaning saturation; the thinly described ideas had not.
 
-Several codes were mentioned by fewer than three students. Even after code saturation, you'd want more data to understand those codes in depth. In the interactive simulation, you can watch both kinds of saturation and compare homogeneous and heterogeneous samples.
+Even after code saturation, then, you'd want more conversations, or follow-up questions, to understand those thinner ideas in depth. In the interactive simulation, you can watch both kinds of saturation and compare homogeneous and heterogeneous samples.
 
 ::: {.box .worked}
 **Problem.** Why does a heterogeneous (varied) sample need more interviews to reach saturation than a homogeneous one?

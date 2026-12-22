@@ -1,6 +1,5 @@
 ```{r setup, include=FALSE}
 source(Sys.getenv("QK_HELPERS"))
-seg <- read.csv("puentes_segments.csv"); stu <- read.csv("puentes_students.csv")
 ```
 
 You have four well-supported categories. Is that the end of the analysis?
@@ -36,33 +35,24 @@ Not every study must reach the top rung, but knowing the ladder helps you see wh
 
 ## Seeing patterns across cases
 
-A simple and powerful tool is a **case-by-category matrix**: one row per participant, one column per category, and in each cell whether (or how often) that participant's interview contains the category. Miles, Huberman and Saldaña call these **data displays**: they make patterns across cases visible and auditable.
+A simple and powerful tool is a **case-by-category matrix**: one row per participant, one column per category, and in each cell a short summary or quote showing how that category appears in that participant's account. Miles, Huberman and Saldaña call these **data displays**: they make patterns across cases visible and auditable. Here are a few rows from the Puentes matrix, with a column added for whether each student ended up talking to a counselor.
 
-```{r matrix}
-mat <- seg %>% count(id, category) %>% pivot_wider(names_from = category, values_from = n, values_fill = 0)
-head(mat)
-```
+| Student | Protecting the family | Help in public view | Bridge adults | Words from home | Talked to a counselor? |
+|---|---|---|---|---|---|
+| Itzel | "My mom has enough to worry about." | Being called out of class over the loudspeaker | Her *tía*, who said "it's okay to talk to somebody" | *Estrés*, grandma's remedies | Yes, after her *tía* encouraged her |
+| Daniela | Parents already stressed | Public sign-in sheet | Older sister; a teacher who "named the feeling" | Told mom about the class, not herself | Yes, with her sister's help |
+| Marco | "I handle it myself." | Worried friends would see | A coach he trusts | Anxiety videos online | Yes, the coach walked him over |
+| Jaylen | Help-seeking as betraying the family | Parent consent forms | No one mentioned | *Nervios* | No |
+| Ana | Not wanting to be a burden | English-only counselor | No one mentioned | "In our family too" | No |
 
-```{r matfig, fig.height=5, fig.cap="Case-by-category matrix for the 18 Puentes interviews. Darker cells mean more coded segments."}
-seg %>% count(id, category) %>% complete(id, category, fill = list(n = 0)) %>%
-  ggplot(aes(category, id, fill = n)) + geom_tile(colour = "white") + scale_fill_gradient(low = "#eef6f9", high = blue) +
-  labs(x = NULL, y = NULL, fill = "segments") + theme(axis.text.x = element_text(angle = 25, hjust = 1, size = 11))
-```
-
-Now add what you know about each student. Do students who used counseling talk differently?
-
-```{r compare}
-seg %>% left_join(stu, by = "id") %>% count(used_counseling, id, category) %>%
-  group_by(used_counseling, category) %>% summarise(mean_segments = round(mean(n), 1), .groups = "drop") %>%
-  pivot_wider(names_from = used_counseling, values_from = mean_segments, names_prefix = "used_counseling_")
-```
+Reading down the columns, every student describes protecting the family and some feature of school that makes help public. What differs is the **Bridge adults** column: the students who reached a counselor each had someone who opened the door.
 
 ::: {.box .worked}
-**Problem.** Using the comparison above, what pattern do you see for "Bridge adults" and "Help in public view," and how would you use it?
+**Problem.** Using the matrix above, what pattern do you see for "Bridge adults" and "Help in public view," and how would you use it?
 
-1. Read the two columns: students who used counseling average about 3.8 bridge-adult segments, against 2.4 for students who didn't.
-2. "Help in public view" is about the same in both groups (around 4), so both groups felt exposed; what differed was having someone to turn to.
-3. This suggests a **relationship** to check, not a conclusion: return to the transcripts of the students who used counseling and ask how a bridge adult figured in their path.
+1. Read across the rows: the students who talked to a counselor all named a trusted person (a *tía*, a sister, a coach); those who didn't named no one.
+2. "Help in public view" appears in every row, so all students felt exposed; what differed was having someone to turn to.
+3. This suggests a **relationship** to check, not a conclusion: return to the full transcripts and ask how the bridge adult figured in each student's path, and look for students who break the pattern.
 
 **Answer:** the matrix points to a possible link between bridge adults and help-seeking, even when school barriers are just as present. You then examine that link qualitatively.
 :::
@@ -88,11 +78,11 @@ flow(c("Protecting the family", "Help in public view", "Bridge adults & words fr
 ```
 
 ::: {.box .worked}
-**Problem.** A student, Marco, went straight to the counselor without telling anyone in his family. How does this negative case help the model?
+**Problem.** A student, Luis, went straight to the counselor without telling anyone, and named no bridge adult. How does this negative case help the model?
 
-1. Check his transcript: what was different? Perhaps the counselor spoke Spanish to him, or he met her through a coach (a bridge adult at school).
-2. Revise the model: bridge adults can be **at school** as well as in the family.
-3. Re-examine other cases for school-based bridge adults.
+1. Check his transcript: what was different? The counselor spoke Spanish, had visited his class during the unit, and used the word *nervios*.
+2. Revise the model: a counselor who becomes familiar, and speaks in words from home, can **herself act as a bridge adult**.
+3. Re-examine other cases for school staff who played the bridge role.
 
 **Answer:** the negative case refines the model rather than breaking it, and points to a new property of a category.
 :::

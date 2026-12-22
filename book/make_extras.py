@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write book/src/<chapter>.extra.yml from the interactive lessons: quiz and practice questions, a memory
-check (from the lesson's reflection questions) and key terms. Hand-written R challenges live in
-book/src/<chapter>.challenges.yml and are merged in. Usage: python3 book/make_extras.py"""
+check (from the lesson's reflection questions) and key terms. (Optional extra items live in
+book/src/<chapter>.challenges.yml.) Usage: python3 book/make_extras.py"""
 import json, os, re, subprocess, yaml
 BOOK = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(BOOK, 'src')
 js = "const fs=require('fs');const out={};for(const f of fs.readdirSync('%s/legacy')){let L;global.Lesson=x=>L=x;global.window={};global.document={};const s=fs.readFileSync('%s/legacy/'+f,'utf8');eval(s.match(/<script>\\s*(Lesson\\([\\s\\S]*?\\);?)\\s*<\\/script>/)[1]);out[f.replace('.html','')]=L;}process.stdout.write(JSON.stringify(out));" % (BOOK, BOOK)

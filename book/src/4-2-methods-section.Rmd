@@ -1,6 +1,5 @@
 ```{r setup, include=FALSE}
 source(Sys.getenv("QK_HELPERS"))
-seg <- read.csv("puentes_segments.csv"); stu <- read.csv("puentes_students.csv")
 ```
 
 What does a methodology section need to say, and how do you make it persuasive rather than just descriptive?
@@ -40,21 +39,23 @@ State the type of qualitative study and why it fits the purpose, and your philos
 
 ## Sample
 
-Describe the selection criteria, strategy and size, and how participants were recruited; then describe the participants. A short summary table is common, and R can produce one directly from the data.
+Describe the selection criteria, strategy and size, and how participants were recruited; then describe the participants. A short participant table helps readers judge transferability. Use pseudonyms and describe only what's relevant to the study, leaving out anything that could identify someone in a small community.
 
-```{r sampletab}
-stu %>% count(home_language)
-stu %>% count(used_counseling)
-table(stu$gender)
-```
+| Pseudonym | Gender | Language(s) at home | Oldest child? | Had talked to a school counselor? |
+|---|---|---|---|---|
+| Itzel | Girl | Spanish | Yes | Yes |
+| Daniela | Girl | Spanish and English | No | Yes |
+| Marco | Boy | Spanish | Yes | Yes |
+| Jaylen | Boy | Spanish and English | No | No |
+| … | … | … | … | … |
 
 ::: {.box .worked}
-**Problem.** Write the sample paragraph using the summary above.
+**Problem.** Write the sample paragraph using the participant table.
 
 1. **Criteria and strategy:** first-generation 10th graders at Lincoln High who completed the unit; maximum variation on gender, home language and counseling use.
 2. **Size and rationale:** 18 students, with new codes stopping after about seven interviews (Chapter 1.5).
 3. **Recruitment:** flyers in Spanish and English, presentations by someone other than students' teachers, parental permission and student assent.
-4. **Description:** report gender, home language and counseling use from the table.
+4. **Description:** summarize gender, home language and counseling experience, and point to the table.
 
 **Answer:** "Eighteen first-generation 10th graders (9 girls, 9 boys) were selected through maximum variation sampling… Code saturation was reached by the seventh interview; the remaining interviews deepened understanding of existing codes."
 :::

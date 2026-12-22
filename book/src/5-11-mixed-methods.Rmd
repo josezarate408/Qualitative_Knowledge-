@@ -1,13 +1,12 @@
 ```{r setup, include=FALSE}
 source(Sys.getenv("QK_HELPERS"))
-seg <- read.csv("puentes_segments.csv"); stu <- read.csv("puentes_students.csv")
 ```
 
 If a study reports survey results in one chapter and interview themes in another, is it mixed methods?
 
 In the Puentes district, a trial showed that the literacy unit lowered students' stigma scores, but actual help-seeking barely changed. The numbers can't say why. You propose interviewing students afterward. Collecting both kinds of data isn't enough, though. Mixed methods research requires **integration**: the qualitative and quantitative strands have to inform each other.
 
-This chapter introduces the core mixed methods designs, explains integration at the design, methods and interpretation levels, and shows how to build a joint display, using the Puentes data in R.
+This chapter introduces the core mixed methods designs, explains integration at the design, methods and interpretation levels, and shows how to build a joint display from the qualitative side, using the Puentes study.
 
 ## When numbers need words
 
@@ -63,45 +62,29 @@ Fetters, Curry and Creswell (2013) describe integration at three levels.
 
 Discordance isn't failure. A mismatch between stigma scores and interview accounts is often the most interesting finding.
 
-## A joint display in R
+## Building a joint display
 
-The Puentes students file includes each student's stigma score before and after the unit and whether they sought help; the segments file holds their coded interviews. First, the quantitative picture:
+A **joint display** places the two strands side by side so you can read them together (Guetterman, Fetters & Creswell, 2015). In the Puentes follow-up, the trial's finding sets up each row, and the interviews fill in what that finding meant to students.
 
-```{r quant}
-stu$change <- stu$stigma_post - stu$stigma_pre
-stu %>% group_by(sought_help) %>% summarise(students = n(), mean_change = round(mean(change), 2))
-```
-
-Stigma fell for nearly everyone, whether or not they sought help. Now merge in the qualitative strand: what share of each group's students mentioned each category?
-
-```{r joint}
-joint <- seg %>% distinct(id, category) %>% left_join(stu, by = "id") %>%
-  count(sought_help, category) %>% left_join(count(stu, sought_help, name = "group_n"), by = "sought_help") %>%
-  mutate(pct = round(100 * n / group_n)) %>% select(category, sought_help, pct) %>%
-  pivot_wider(names_from = sought_help, values_from = pct, names_prefix = "% sought help: ")
-joint
-```
-
-```{r jointfig, fig.height=3.8, fig.cap="Joint display: share of students mentioning each category, by whether they sought help."}
-seg %>% distinct(id, category) %>% left_join(stu, by = "id") %>% count(sought_help, category) %>%
-  left_join(count(stu, sought_help, name = "group_n"), by = "sought_help") %>% mutate(pct = 100 * n / group_n) %>%
-  ggplot(aes(pct, reorder(category, pct), fill = sought_help)) + geom_col(position = "dodge") +
-  scale_fill_manual(values = c(no = grey, yes = blue), name = "Sought help") + labs(x = "% of students mentioning", y = NULL)
-```
+| Trial finding | What students said in interviews | Fit |
+|---|---|---|
+| Stigma scores fell after the unit | "Now I know it's not *loco*, it's like *nervios*, my grandma has that too." Students described the unit as giving them words for what they felt. | **Confirmation**: attitudes did shift |
+| Help-seeking barely changed | "Knowing it's okay doesn't mean I'm going to walk in there with everybody watching." Being called out of class and the sign-in sheet still made help public. | **Expansion**: explains why attitudes didn't become action |
+| Some students did seek help | Each of them described someone who opened the door: a *tía*, an older sister, a coach who walked them to the counselor. | **Discordance with the trial's logic**: what mattered was a relationship the trial never measured |
 
 ::: {.box .worked}
-**Problem.** Read the quantitative summary and the joint display together. Write one meta-inference and assess the fit.
+**Problem.** Read the joint display. Write one meta-inference and assess the fit.
 
-1. **Quantitative:** stigma fell in both groups, so lower stigma alone doesn't explain who sought help.
-2. **Qualitative:** in the joint display, "Bridge adults" is the one category mentioned by more of the students who sought help (89%) than of those who didn't (78%); the barrier categories are, if anything, mentioned slightly less by help-seekers.
-3. **Meta-inference:** "Lower stigma was common to students who did and didn't seek help; what distinguished those who sought help was a trusted bridge adult."
-4. **Fit:** **expansion** and partial **discordance**: the curriculum changed attitudes, but behavior depended on relationships the trial didn't measure.
+1. **Quantitative strand:** stigma fell, but help-seeking didn't follow, so lower stigma alone doesn't explain who sought help.
+2. **Qualitative strand:** students who sought help consistently described a trusted bridge adult; others described school structures that kept help public.
+3. **Meta-inference:** "The unit changed how students thought about mental health; whether that led to help depended on a trusted bridge adult and on whether seeking help could stay private."
+4. **Fit:** **expansion** and partial **discordance**: the curriculum changed attitudes, but behavior depended on relationships and school structures the trial didn't measure.
 
 **Answer:** a conclusion neither strand could reach alone, with the fit stated explicitly.
 :::
 
 ::: {.box .mistake}
-With 18 students, percentages in a joint display describe this sample; they aren't population estimates. The point of the display is to guide interpretation, which then returns to the interview data.
+A joint display in which the qualitative column only decorates the numbers with quotes isn't integration. The qualitative strand should be able to explain, extend or challenge the quantitative findings, as it does here.
 :::
 
 ## Paradigms in mixed methods

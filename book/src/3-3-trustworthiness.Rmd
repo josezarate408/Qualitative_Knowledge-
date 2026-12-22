@@ -1,6 +1,5 @@
 ```{r setup, include=FALSE}
 source(Sys.getenv("QK_HELPERS"))
-seg <- read.csv("puentes_segments.csv")
 ```
 
 Why should anyone believe the findings of a qualitative study?
@@ -67,26 +66,15 @@ For six threats to trustworthiness, choose the strategy that best addresses each
 
 ## Checking the evidence behind each category
 
-A practical credibility check is to see **how widely** each category is supported, and **who** doesn't fit it. A category supported by every student is different from one built on three vivid interviews. R can show this quickly.
+A practical credibility check is to ask, for each category, **how widely** it is supported and **who doesn't fit it**. A category grounded in many students' accounts is different from one built on three vivid interviews. Go back through your case-by-category matrix (Chapter 3.2) and, for each category, list the students whose interviews don't contain it. These are your candidates for **negative-case analysis**.
 
-```{r support}
-support <- seg %>% group_by(category) %>% summarise(students = n_distinct(id), segments = n()) %>% arrange(desc(students))
-support
-```
-
-And for any category, you can list the students whose interviews **don't** contain it: candidates for negative-case analysis.
-
-```{r negcases}
-all_ids <- sort(unique(seg$id))
-has_bridge <- unique(seg$id[seg$category == "Bridge adults"])
-setdiff(all_ids, has_bridge)   # students with no bridge-adult segments
-```
+In Puentes, most students described a bridge adult, but three (Sofía, Kevin and Andrés) did not. Their transcripts read differently: Sofía said, "There's nobody. I just figure it out." Kevin talked about his friends but said none of them "would get it." Andrés described a teacher he liked but said he'd "never tell him anything like that."
 
 ::: {.box .worked}
-**Problem.** The output shows "Bridge adults" is supported by 15 of 18 students; P09, P10 and P13 have no bridge-adult segments. What do you do with those three?
+**Problem.** Most students described a bridge adult, but Sofía, Kevin and Andrés did not. What do you do with those three?
 
 1. Read their transcripts closely: do they have no one, or did the interview simply not reach it?
-2. If they truly have no bridge adult, what happened to them? Did they seek help at all?
+2. If they truly have no bridge adult, what happened to them? Did they seek help at all? Andrés is interesting: he has a liked adult who never becomes a confidant, which tells you something about what turns a trusted adult into a bridge.
 3. Report the variation: "Most, but not all, students described a bridge adult; the three who didn't…"
 
 **Answer:** treat the three as negative cases that refine the category, and report them rather than rounding to "all students."
