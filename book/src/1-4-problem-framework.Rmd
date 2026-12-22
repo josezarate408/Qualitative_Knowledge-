@@ -1,0 +1,142 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+How do you turn something you care about into a problem a study can answer, and what role does theory play in a study that is supposed to be inductive?
+
+A graduate student writes in her proposal: "Because this is an inductive qualitative study, there is no theoretical framework." Her advisor asks her to look at the words in her own problem statement: *mental health literacy, stigma, familismo, help-seeking*. Each of those words comes from a body of literature, and each is already shaping what she will notice.
+
+This chapter covers the first design decisions: moving from a topic to a research problem, writing a problem statement and purpose, choosing a theoretical framework, and reviewing the literature.
+
+## From topic to problem
+
+Most studies start as a **topic**, something you care about: Latinx youth mental health; school counseling. A topic is too big to study. A **research problem** is a specific puzzle inside the topic: something we don't know, don't understand, or that doesn't add up. "Students' stigma scores dropped after the unit, but almost none of them went to the counselor." That's a puzzle.
+
+Problems usually come from four places: your own **practice** ("I keep seeing this"), everyday **curiosity**, **social issues**, and the **literature** ("everyone says X, but no one has studied it with this group"). The test of a good problem is whether someone else would care about the answer and whether the answer isn't already known.
+
+::: {.box .worked}
+**Problem.** Turn the topic "school counseling for immigrant families" into a research problem.
+
+1. **Narrow** to a group and setting: first-generation Latinx high school students in one district.
+2. **Find the puzzle:** the district offers free bilingual counseling, but few families use it.
+3. **State what's unknown:** how families understand and decide about school counseling.
+
+**Answer:** "Although the district offers free bilingual counseling, few first-generation Latinx families use it, and little is known about how families understand and decide about school counseling."
+:::
+
+## Writing a problem statement
+
+Every problem statement makes the same three moves, from general to specific.
+
+1. **Context:** what's the topic, and why should anyone care?
+2. **Gap:** what's missing in our knowledge? Often signaled by "however," "yet," or "little is known about."
+3. **Purpose:** "The purpose of this study is to…", followed by research questions.
+
+```{r funnel, hide=TRUE, fig.height=2.6, fig.cap="A problem statement moves from context to gap to purpose, narrowing as it goes."}
+flow(c("Context", "Gap", "Purpose"), fills = c(blue, orange, green), sub = c("why it matters", "what we don't know", "what this study will do"))
+```
+
+A good problem statement is short (a paragraph in an article, one to two pages in a thesis) and makes the gap feel consequential.
+
+::: {.box .worked}
+**Problem.** Sort these sentences into context, gap and purpose: (a) "Anxiety and depression among U.S. adolescents have risen sharply." (b) "Little is known about how first-generation Latinx students interpret this content in light of family and language." (c) "The purpose of this study is to understand how first-generation Latinx 10th graders make sense of mental health and help-seeking." (d) "However, most mental health literacy curricula were developed with mostly white, English-speaking students."
+
+1. (a) sets up why the topic matters: **context**.
+2. (d) turns with "however": **gap**.
+3. (b) names exactly what's unknown: **gap**.
+4. (c) states what the study will do: **purpose**.
+
+**Answer:** context (a); gap (d, b); purpose (c). In order: a, d, b, c.
+:::
+
+::: {.box .sim}
+Sort the sentences of a full problem statement into its three moves.
+
+<a class="simlink" href="../lessons/1-4-problem-framework.html#mainsim">Open the simulation: Context, gap or purpose? →</a>
+:::
+
+## Research questions
+
+The purpose statement is usually followed by two or three **research questions** that break it into parts. Each should be answerable with the data you plan to collect, and together they should cover the purpose.
+
+::: {.box .worked}
+**Problem.** Write research questions for the purpose "to understand how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help after a culturally responsive literacy unit."
+
+1. Meaning: "How do students define mental health and distress?"
+2. Decision process: "What shapes their decisions about whom, if anyone, to turn to?"
+3. The unit's role: "How, if at all, do they draw on the unit when making those decisions?"
+
+**Answer:** three questions covering meaning, process and the unit's role, all answerable through interviews and observation.
+:::
+
+## The theoretical framework
+
+Every study has a **theoretical framework**, whether it is named or not: the underlying structure of concepts and theory, drawn from the literature of your discipline, that forms the lens of the study. Merriam calls it the scaffolding of the study. It shapes:
+
+- the **problem** you see and the words you use to state it;
+- the **purpose and questions**;
+- the **sample** you select;
+- what you **notice** during data collection;
+- how you **interpret** findings and which conversation they join.
+
+Think of it as a pair of glasses with a particular prescription. A researcher wearing a *mental health literacy* lens notices what students know about distress and services. One wearing an *ecological systems* lens notices family, school and policy contexts around the student. One wearing a *community cultural wealth* lens notices the resources students already use.
+
+Inductive studies don't **test** their framework. They use it to sensitize attention, and they stay alert for data that don't fit. To find yours, look at the key words in your problem statement and ask which literatures they come from.
+
+::: {.box .mistake}
+"My study is inductive, so it has no framework" is a common mistake. An unnamed framework still shapes the study; it's just harder for readers to see.
+:::
+
+::: {.box .worked}
+**Problem.** The Puentes problem statement uses the words *mental health literacy*, *familismo*, *help-seeking* and *culturally responsive*. Identify a framework and say how it shapes the sample.
+
+1. **Literatures:** mental health literacy; Latinx family processes; help-seeking; culturally responsive education.
+2. **A framework that integrates them:** culturally relevant mental health literacy.
+3. **Effect on sample:** the framework highlights family and language, so the sample should vary on home language and family role (for example, oldest children who interpret for parents).
+
+**Answer:** culturally relevant mental health literacy, leading to a sample that varies on language and family role.
+:::
+
+## Reviewing the literature
+
+A literature review isn't a list of summaries. It's an argument: here's what we know, here's how well we know it, here's what's missing, and here's why this study is the next step. It also gives you a foundation, helps frame the problem, and later lets you show what your findings add.
+
+1. Search two or three databases with your key concepts and their synonyms.
+2. Read the most-cited foundational work and the most recent work (last five years).
+3. Build a **matrix**: rows are studies; columns are purpose, sample, method, findings and limitations.
+4. Group studies into **themes** (for example, stigma research, family processes, school curricula).
+5. Write each theme as a **critique**: what studies show, how they show it, and who was left out.
+6. End with the **gap**, in one sentence, matching the gap in your problem statement.
+
+Stop searching when you keep meeting the same references and the same findings, a kind of saturation in the literature. Some grounded theorists delay the review to avoid forcing preconceptions onto data, but some review is almost always needed to establish the gap.
+
+::: {.box .worked}
+**Problem.** Rewrite this author-by-author review as a thematic critique: "Smith (2019) found stigma lowered help-seeking. Lee (2020) found stigma lowered help-seeking. García (2021) studied Latinx youth and found family privacy mattered."
+
+1. **Theme:** stigma and help-seeking.
+2. **Synthesis:** two studies agree that stigma lowers help-seeking.
+3. **Critique:** both used mostly white samples and surveys, so they can't show how stigma works in families.
+4. **Bridge to the gap:** García suggests family privacy matters for Latinx youth, but how students navigate it remains unclear.
+
+**Answer:** "Survey studies consistently link stigma to lower help-seeking (Smith, 2019; Lee, 2020), but their mostly white samples can't show how stigma operates within families. García (2021) points to family privacy among Latinx youth, yet how students navigate it remains unexplored."
+:::
+
+::: {.box .remember}
+Every study has a theoretical framework. Name it, show how it shapes your study, and watch for data that don't fit it.
+:::
+
+::: {.box .yourturn}
+Write the three moves of your problem statement, your research questions, and your theoretical framework.
+
+<a class="simlink" href="../lessons/1-4-problem-framework.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- A topic is an area of interest; a research problem is a specific puzzle within it.
+- A problem statement moves from context to gap to purpose, followed by research questions.
+- Every study has a theoretical framework that shapes its problem, questions, sample, attention and interpretation.
+- In inductive studies the framework sensitizes rather than gets tested.
+- A literature review is an organized critique by themes that ends in the gap your study fills.
+
+**Read more.** Merriam (2009), Chapter 4, "Designing your study and selecting a sample"; Maxwell, J. A. (2013), *Qualitative research design* (3rd ed.); Ravitch, S. M., & Riggan, M. (2017), *Reason & rigor* (2nd ed.).

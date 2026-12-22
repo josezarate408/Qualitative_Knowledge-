@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coding and category construction</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'3.1', level:2, title:'Coding and category construction',
+question:`From 60 codes to 4 findings: how?`,
+intro:`<p>You've finished your first Puentes interview. Reading it, you jot labels in the margin: <i>"handle it yourself," protecting mom, tía as safe adult, counselor only speaks English, the unit gave words for it…</i> Soon you have dozens.</p>
+<p>A findings chapter with 60 codes is a list, not an answer. Analysis is the work of turning many codes into a few <b>categories</b> that answer your research question.</p>`,
+predict:{q:`how many categories should a typical study's findings end with?`, options:[`As many as possible, to honor every detail`,`A small number that together answer the question`], answer:1,
+ go:`Code the transcript yourself: tap a segment, give it a code, then group your codes into 3–6 categories and write a memo for each.`,
+ reveal:`You just did what Merriam calls category construction: open coding of segments, then grouping codes into a few categories that are responsive to the purpose. Fewer, more abstract categories communicate findings; the codes and excerpts become the evidence under each one.`},
+lab:{type:'coding', intro:`<b>Interview with "Itzel," 16, 10th grade</b> (invented). Research question: How do first-generation Latinx 10th graders make sense of mental health and decide whether, when, and from whom to seek help?`, segments:[
+ {id:'s1', who:'Researcher', t:`Tell me about a time things felt really hard.`},
+ {id:'s2', who:'Itzel', t:`Last year, when my dad lost his job, I couldn't sleep, like for weeks. I'd just lie there thinking about rent.`},
+ {id:'s3', who:'Itzel', t:`But I didn't tell my mom. She already had so much. I didn't want to be one more thing she had to worry about.`},
+ {id:'s4', who:'Itzel', t:`In my house you just handle it. My grandma says "lo que pasa en la casa, se queda en la casa."`},
+ {id:'s5', who:'Researcher', t:`What does "handle it" look like for you?`},
+ {id:'s6', who:'Itzel', t:`Like, you pray, you clean, you stay busy. You don't sit around talking about feelings. That's for, like, rich people on TV.`},
+ {id:'s7', who:'Itzel', t:`My tía is different though. She's younger, she went to college. I can text her at night and she doesn't tell my mom.`},
+ {id:'s8', who:'Itzel', t:`She was the one who said maybe it was anxiety. I didn't even know that was a thing you could just have.`},
+ {id:'s9', who:'Researcher', t:`What about at school?`},
+ {id:'s10', who:'Itzel', t:`The counselor is nice but she only speaks English, and to go you have to sign in on the iPad by the door where everyone sees.`},
+ {id:'s11', who:'Itzel', t:`If my friends see me sign in they'll think I'm loca or that something's really wrong at home.`},
+ {id:'s12', who:'Itzel', t:`In the health class unit, Ms. Reyes talked about nervios and ataques de nervios, and I was like, wait, my mom has that.`},
+ {id:'s13', who:'Itzel', t:`It made it feel less like being crazy and more like something that happens to people, like in our family too.`},
+ {id:'s14', who:'Itzel', t:`I told my mom about the class. Not about me, just the class. She actually listened. She said her mom used to get like that.`},
+ {id:'s15', who:'Itzel', t:`I still haven't gone to the counselor. Maybe if I could go with a friend, or if it was someone who gets it, you know?`},
+ {id:'s16', who:'Itzel', t:`I think I'd go if it didn't feel like I was betraying my family by talking about our stuff.`}]},
+ideaTitle:`How qualitative analysis works`,
+idea:`<p><b>Analysis begins during data collection.</b> Analyzing as you go keeps the study focused and lets you test emerging hunches in the next interview. Waiting until all data are in is the classic mistake: you're left with a mountain of unprocessed data.</p>
+<p><b>Manage your data</b>: an inventory of every transcript, field note and document, with a consistent naming system, from the start.</p>
+<h3>The steps</h3>
+<ol class="steps">
+<li><b>Open coding.</b> Read a transcript and note anything potentially relevant beside segments: words, phrases, your own labels, participants' words (<i>in vivo</i> codes like "handle it").</li>
+<li><b>Grouping (analytical or axial coding).</b> Compare codes within and across transcripts and group those that go together. This is the <b>constant comparative method</b>: each new segment is compared with existing codes and categories.</li>
+<li><b>Category construction.</b> Name the groups. Categories are abstractions derived from the data, not the data themselves; the segments are the evidence.</li></ol>
+<h3>Good categories are…</h3>
+<ul><li><b>Responsive to the purpose</b>: they answer the research question.</li>
+<li><b>Exhaustive</b>: all relevant data fit somewhere.</li>
+<li><b>Mutually exclusive</b>: a segment fits in only one category.</li>
+<li><b>Sensitizing</b>: the name captures the meaning of the phenomenon for an outsider.</li>
+<li><b>Conceptually congruent</b>: all categories sit at the same level of abstraction.</li></ul>
+<p><b>How many?</b> Usually few (Merriam suggests something like five to six as a manageable number for most studies). The more categories, the lower the level of abstraction and the harder they are to communicate.</p>
+<p><b>Names</b> can come from you, from participants' words, or from the literature. And analysis shifts over time from mostly <b>inductive</b> (discovering categories) to more <b>deductive</b> (testing tentative categories against new data until saturation).</p>
+<p><b>Software</b> (CAQDAS such as NVivo, ATLAS.ti, MAXQDA, Dedoose) helps store, code, retrieve and organize data, but you still do the thinking.</p>`,
+terms:[[`Open coding`,`First-pass labeling of any segment that might be relevant.`],[`Axial / analytical coding`,`Grouping open codes by relating and comparing them.`],[`In vivo code`,`A code taken from the participant's own words.`],[`Constant comparison`,`Continually comparing new data with existing codes and categories.`],[`Memo`,`Writing about your codes and categories to think analytically.`]],
+doit:{title:`Check your categories against the criteria`, intro:`<p>Look at the categories you built in the coding lab above (or in your own data).</p>`,
+ fields:[
+ {key:'cat_list', label:'Your categories (one per line)', rows:4},
+ {key:'cat_check', label:'Which criterion is weakest for your set: responsive, exhaustive, mutually exclusive, sensitizing, or congruent? How would you fix it?', rows:3},
+ {key:'cat_answer', label:'In two sentences, how do your categories together answer the research question?', rows:3}],
+ template:`<b>Categories:</b><br>{{cat_list}}<br><br>{{cat_answer}}<br><br><i>Self-critique:</i> {{cat_check}}`,
+ model:`One researcher's categories for Itzel's interview: <b>(1) Protecting the family</b> ("handle it," not burdening mom, privacy norms, fear of betraying family); <b>(2) Finding a safe bridge adult</b> (tía as confidant and namer of anxiety); <b>(3) Visible and linguistic barriers at school</b> (English-only counselor, public sign-in, peer judgment); <b>(4) Culturally familiar words as an opening</b> (nervios in the unit, recognizing mom, talking to mom about the class). Together: students weigh help against protecting the family; culturally familiar language and trusted bridge adults open pathways that school structures close.`},
+goals:[`Explain why analysis begins during data collection`,`Code a transcript using open and in vivo codes`,`Group codes into categories and check them against five criteria`,`Write analytic memos`],
+book:[
+ {h:`What analysis is`, level:'basic', html:`<p>Qualitative data analysis is the process of making sense out of data. In practice, that means moving from a large pile of words (transcripts, field notes, documents) to a small number of well-supported answers to your research question. You do this by consolidating, reducing and interpreting what people said and what you saw.</p>
+<p>Two habits make analysis manageable. First, <b>analyze as you go</b>: read and code each interview before the next one, so emerging ideas shape what you ask later. Waiting until all the data are in leaves you facing a mountain. Second, <b>manage your data</b> from day one: an inventory of every file, consistent names, and a place for memos.</p>`},
+ {h:`Coding a real-feeling interview`, level:'basic', html:`<p>The best way to learn coding is to do it. Below is an interview with "Itzel." Read it, tap a segment, and give it a short label (a code). Use her words where they capture something (<i>in vivo</i> codes). When you have ten or more codes, group them into three to six categories and write a short memo for each.</p>`, sim:'main', simTitle:`The coding lab`},
+ {idea:true},
+ {h:`Memos: thinking on paper`, level:'core', html:`<p>A <b>memo</b> is a note you write to yourself about your data and your analysis. It's where interpretation happens. Write memos to define a code, to compare two segments, to wonder about a pattern, or to record a hunch you want to test in the next interview. A memo might say: <i>"'Handle it' appears in three interviews, always about protecting a parent. Is self-reliance here about strength, or about loyalty? Ask the next participant what 'handling it' protects."</i></p>
+<p>Memos accumulate into the raw material for your findings chapter. They also form part of your audit trail, showing how your thinking developed.</p>`},
+ {h:`Checking your categories`, level:'core', doit:true}
+],
+summary:[`Analysis turns many words into a few well-supported answers; it begins during data collection.`,`Open coding labels anything potentially relevant; in vivo codes use participants' words.`,`The constant comparative method groups codes into categories.`,`Good categories are responsive to the purpose, exhaustive, mutually exclusive, sensitizing and conceptually congruent.`,`Memos are where interpretation happens and they document your analytic path.`],
+seminar:{
+ debates:[
+ {title:`Saldaña's coding cycles`, text:`First-cycle methods include descriptive, in vivo, process (gerunds: "protecting," "hiding"), values, emotion, versus, and initial coding. Second-cycle methods reorganize first-cycle codes: pattern, focused, axial and theoretical coding. Choose methods that fit your question: process coding for help-seeking as action; values coding for familismo.`,
+  take:`In your methods chapter, name the coding methods you used in each cycle, not just "I coded thematically."`},
+ {title:`What is a theme?`, positions:[[`Topic summary`,`A domain the data talked about ("family"). Braun and Clarke call these "topic summaries" and argue they are underdeveloped themes.`],[`Shared-meaning theme`,`A pattern of shared meaning united by a central organizing concept ("Help-seeking as a test of loyalty").`]],
+  take:`Rename any category that is just a topic into a claim-like theme with a central organizing concept.`},
+ {title:`Intercoder reliability: yes or no?`, positions:[[`For`,`Agreement statistics (e.g., Cohen's kappa) increase transparency and are expected in some fields, especially with codebook or content approaches (O'Connor & Joffe, 2020).`],[`Against`,`In reflexive, interpretive analysis, coding is not supposed to be replicable by another person; agreement measures imply an objectivist epistemology (Braun & Clarke; Smith & McGannon, 2018).`],[`Middle path`,`Use multiple coders for dialogue and to expand interpretation (critical friends, consensus coding) rather than to prove accuracy.`]],
+  take:`Match your choice to your epistemology. If you claim constructionism, use peer debriefing or consensus coding, not kappa.`}],
+ readings:[`Saldaña, J. (2021). <i>The coding manual for qualitative researchers</i> (4th ed.). Sage.`,`Miles, M. B., Huberman, A. M., & Saldaña, J. (2020). <i>Qualitative data analysis: A methods sourcebook</i> (4th ed.). Sage.`,`O'Connor, C., & Joffe, H. (2020). Intercoder reliability in qualitative research: Debates and practical guidelines. <i>International Journal of Qualitative Methods, 19</i>, 1–13.`,`Smith, B., & McGannon, K. R. (2018). Developing rigor in qualitative research: Problems and opportunities within sport and exercise psychology. <i>International Review of Sport and Exercise Psychology, 11</i>(1), 101–121.`,`Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. <i>Qualitative Research in Psychology, 3</i>(2), 77–101.`]
+},
+practice:[
+ {q:`The code "handle it" taken from a participant's words is…`, o:['An in vivo code','A deductive code','A category'], a:0, w:`Participants' own language.`},
+ {q:`A segment fits in two of your categories. Which criterion is violated?`, o:['Exhaustive','Mutually exclusive','Sensitizing'], a:1, w:`Refine the category boundaries.`},
+ {q:`You have categories "Family" and "Grandma's sayings about privacy." The problem is…`, o:['They\'re not conceptually congruent','They\'re not exhaustive','None'], a:0, w:`Different levels of abstraction.`},
+ {q:`Some relevant data fit no category. Which criterion is violated?`, o:['Exhaustive','Mutually exclusive','Congruent'], a:0, w:`Add or broaden a category.`},
+ {q:`When should analysis begin?`, o:['After all data are collected','During data collection'], a:1, w:`It's simultaneous and recursive.`},
+ {q:`Late in the study you check whether new interviews fit your existing categories. This is…`, o:['Mostly inductive','More deductive','Random'], a:1, w:`Analysis moves from discovery to verification.`},
+ {q:`A category named "Theme 2" fails which criterion?`, o:['Sensitizing','Exhaustive','Mutually exclusive'], a:0, w:`The name should convey meaning to an outsider.`}],
+quiz:[
+ {q:`Categories are…`, o:[`The raw quotes`,`Abstractions derived from the data that answer the question`,`Demographic groups`], a:1, w:`The quotes are the evidence for them.`},
+ {q:`The constant comparative method means…`, o:[`Comparing your study to others`,`Continually comparing segments, codes and categories with one another`,`Comparing two coders' kappa`], a:1, w:`The engine of category construction.`},
+ {q:`What does software do in qualitative analysis?`, o:[`Generates the findings`,`Helps store, code and retrieve; you do the interpretation`,`Replaces memos`], a:1, w:`It's a tool, not an analyst.`}],
+defend:[
+ {q:`Walk me through how you analyzed your data.`, a:`I analyzed each transcript as I went. I open-coded line by line, using in vivo codes where possible, then compared codes within and across interviews (constant comparison) and grouped them into tentative categories, writing memos about each. Later interviews tested those categories until saturation. I checked the final categories for being responsive to the purpose, exhaustive, mutually exclusive, sensitizing and congruent.`},
+ {q:`How do I know your categories aren't just your opinions?`, a:`Each category is anchored in multiple segments from multiple participants, with an audit trail from raw data to codes to categories. I sought disconfirming cases, used member checks on the categories, and had a peer reviewer examine a sample of my coding.`},
+ {q:`Why so few categories?`, a:`Categories should be at a level of abstraction that answers the question and can be communicated. Dozens of narrow codes describe data; a handful of categories, with properties and evidence, explain them.`}],
+read:`Merriam (2009), Chapter 8: "Qualitative data analysis" — beginning analysis during collection, managing data, category construction, sorting and naming categories, and how many categories.`,
+next:['3.2 Becoming more theoretical; analysis by type','3-2-theoretical.html']
+});
+</script>
+</body></html>

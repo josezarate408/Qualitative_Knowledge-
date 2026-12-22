@@ -1,0 +1,131 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Once an ethics board approves your study and everyone signs consent, are the ethical questions settled?
+
+Your ethics board approved the Puentes study and every student and parent signed consent. Then, in an interview, a student mentions that her uncle "might get deported if anyone finds out" about a family conflict. Another asks you not to tell her counselor something, and you're a clinician as well as a researcher. The consent form didn't anticipate any of this. Most ethical work in qualitative research happens **during** the study.
+
+This chapter covers the formal protections every study needs, the ethical issues that arise in interviews, observation, documents and reporting, research with young people, and dual roles.
+
+## Ethics is more than a form
+
+Before a study begins, an Institutional Review Board (IRB) reviews it to ensure basic protections:
+
+- **Informed consent**: voluntary agreement based on understanding the study, its risks and the right to stop;
+- **Protection from harm**: minimizing risks and balancing them against benefits;
+- **Privacy and confidentiality**: protecting participants' identities and data.
+
+These protections are the floor, not the ceiling. Because qualitative researchers get close to people's lives, many ethical decisions arise in moments no form anticipated, and the researcher's own values and judgment shape what happens. Merriam emphasizes that the credibility of a study depends on the researcher's integrity, so ethics and trustworthiness go together.
+
+::: {.box .worked}
+**Problem.** Name the protection at stake: (a) a student isn't told she can skip questions; (b) transcripts are emailed unencrypted; (c) a question about family conflict brings up painful memories with no support offered.
+
+1. (a) voluntariness and understanding: **informed consent**.
+2. (b) data security: **confidentiality**.
+3. (c) risk without mitigation: **protection from harm**.
+
+**Answer:** consent, confidentiality, protection from harm.
+:::
+
+## Ethical issues in interviews
+
+Interviews can be intrusive, stir up painful memories, or lead participants to share more than they intended. Participants may also gain from being heard. Plan for:
+
+- **Distress:** how you'll pause, offer support and refer.
+- **Limits of confidentiality:** what you must do if someone is at risk of harm, stated before the interview begins.
+- **Over-disclosure:** information that isn't needed for the study and could harm the participant if recorded or reported.
+- **Role clarity:** an interview isn't therapy, even for a clinician-researcher.
+
+::: {.box .worked}
+**Problem.** A student mentions her family's immigration situation in passing. It's not central to your question. What do you do?
+
+1. Don't probe further; it's not needed.
+2. Remove or mask it in the transcript.
+3. Never report it, even in disguised form.
+4. Note in your reflection that you did this.
+
+**Answer:** minimize: collect, keep and report only what's necessary, especially when disclosure could cause serious harm.
+:::
+
+::: {.box .sim}
+Work through five ethical dilemmas from the Puentes study and choose the most defensible response.
+
+<a class="simlink" href="../lessons/3-4-ethics.html#mainsim">Open the simulation: Ethical dilemmas in the field →</a>
+:::
+
+## Ethical issues in observation, documents and reporting
+
+**Observation** raises consent questions: covert observation, people present who didn't consent, and what to do if you witness harm. **Documents and online data** raise questions about ownership and privacy: public doesn't mean consented (Chapter 2.4). **Analysis** raises the question of whose interpretation counts; leaving out data that contradict your preferred interpretation is both an ethical and a validity problem. **Reporting** raises the risk of identifying people in small settings, and of portraying them unfairly.
+
+**Deductive disclosure** happens when readers can identify a participant from contextual details even with a pseudonym, which is common in small schools and communities.
+
+::: {.box .worked}
+**Problem.** The district has only one Mixteco-speaking counselor, and you want to quote her. What are your options?
+
+1. Recognize that a pseudonym won't protect her: her role identifies her.
+2. Ask her explicitly whether she agrees to be identifiable, and show her the quotes.
+3. Alternatively, mask details (describe her as "a bilingual staff member") or report her views only in aggregate.
+
+**Answer:** treat her as identifiable; get explicit permission or mask enough detail that she can't be recognized.
+:::
+
+## Research with young people
+
+With minors, consent usually has two parts: **parental permission** and the young person's own **assent**. Assent should be real, in language the young person understands, with a clear statement that they can stop at any time or skip any question without consequences at school.
+
+Power is everywhere in schools. Avoid recruiting through anyone who grades or disciplines participants; hold interviews in neutral spaces; say plainly what is and isn't confidential; and know your referral path before your first interview.
+
+```{r consent, hide=TRUE, fig.height=2.6, fig.cap="Consent with minors in schools: permission, assent and a voluntary, low-pressure setting."}
+flow(c("Parent permission", "Student assent", "Neutral recruiter", "Right to stop"), fills = c(blue, green, orange, purple))
+```
+
+::: {.box .mistake}
+Offering extra credit or recruiting students from your own class can make participation feel required. Remove anything that could feel like pressure.
+:::
+
+::: {.box .worked}
+**Problem.** You teach 10th-grade health and want to interview students from your own classes. What changes would make this ethical?
+
+1. Have someone who doesn't grade them do recruitment and consent.
+2. Make clear, in writing, that participation has no effect on grades.
+3. Interview after the course ends or interview students from other teachers' classes.
+4. Don't offer course credit as an incentive.
+
+**Answer:** separate the research role from the teaching role, in recruitment, timing and incentives.
+:::
+
+## Dual roles
+
+Many qualitative researchers in applied fields are also teachers, counselors, clinicians or colleagues of their participants. **Dual roles** create specific obligations: reduce pressure in recruitment, clarify the limits of confidentiality, decide in advance how you'll respond if someone discloses risk, and stay in the research role during data collection.
+
+::: {.box .worked}
+**Problem.** During an interview, a student asks you, a clinician, what she should do about her panic attacks. How do you respond?
+
+1. Acknowledge her: "Thank you for telling me. That sounds really hard."
+2. Stay in the research role: don't provide therapy during the interview.
+3. Offer support: after the interview, give her information about the school counselor or community resources, following your approved protocol.
+4. Record the moment in your reflexive journal.
+
+**Answer:** acknowledge, refer after the interview, and document, rather than shifting into a clinical role.
+:::
+
+::: {.box .remember}
+Ethics review sets the minimum. Plan for distress and disclosure, protect identities in small settings, separate research from other roles, and let your values guide the many small decisions no form covers.
+:::
+
+::: {.box .yourturn}
+Write your ethics plan: consent and assent, risks and protocols, confidentiality, and dual roles.
+
+<a class="simlink" href="../lessons/3-4-ethics.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- IRB approval sets minimum protections: informed consent, protection from harm, privacy and confidentiality.
+- Most ethical decisions arise during the study; the researcher's integrity is part of its credibility.
+- Interviews, observation, documents, analysis and reporting each raise distinct issues, including deductive disclosure in small settings.
+- Research with minors needs parental permission, real assent and attention to power in schools.
+- Dual roles require separating recruitment, staying in the research role and referring rather than treating.
+
+**Read more.** Merriam (2009), Chapter 9, the section on ethics; Guillemin, M., & Gillam, L. (2004), *Qualitative Inquiry, 10*(2), 261–280.

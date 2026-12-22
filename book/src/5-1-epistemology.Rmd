@@ -1,0 +1,148 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+What do you believe knowledge is, and why does it matter for a study about high school students?
+
+Two people watch the same student walk past the wellness center without going in. One says, "She doesn't think she needs help; we just need to measure her attitude accurately." The other says, "What 'help' means to her was shaped by her family, her friends and the school; we need to understand how she makes sense of it." They don't disagree about the facts. They disagree about what kind of thing knowledge is.
+
+This part of the book walks through the qualitative research process in order: epistemology, theoretical perspective, methodology, methods, analysis and representation, ending with current trends in education. This chapter starts at the foundation.
+
+## The questions under every study
+
+Every study rests on answers to a few philosophical questions, whether or not the researcher writes them down.
+
+| Branch | Question | Range of answers |
+|---|---|---|
+| **Ontology** | What is the nature of reality? | Realism (a reality exists independently of us) ↔ relativism (realities are multiple and constructed) |
+| **Epistemology** | What is knowledge, and what is the relationship between the knower and the known? | Objectivism (a detached knower discovers meaning) ↔ constructionism (meaning is constructed) |
+| **Axiology** | What role do values play in research? | Value-free ↔ value-laden ↔ explicitly value-driven |
+| **Methodology** | How should inquiry proceed? | Follows from the answers above |
+
+Guba and Lincoln (1994) bundled these answers into **paradigms**: positivism, post-positivism, critical theory and constructivism, later adding a participatory paradigm. Other paradigms you'll meet are pragmatism (common in mixed methods) and the transformative paradigm (Mertens).
+
+::: {.box .plain}
+Ontology asks what is real. Epistemology asks how we can know it. Axiology asks what part our values play.
+:::
+
+::: {.box .worked}
+**Problem.** Classify each question: (a) Does "stress" exist independently of how people talk about it? (b) Can an interview reveal a student's real attitude, or does it produce a new account? (c) Should research on Latinx youth aim to change inequities?
+
+1. (a) is about what exists: **ontology**.
+2. (b) is about how knowledge is produced: **epistemology**.
+3. (c) is about the role of values: **axiology**.
+
+**Answer:** ontology, epistemology, axiology.
+:::
+
+## Three epistemologies
+
+Crotty (1998) describes three broad epistemological positions.
+
+- **Objectivism:** meaning exists in objects independently of anyone's consciousness; research discovers it. A careful researcher can uncover the true meaning.
+- **Constructionism:** meaning isn't discovered but **constructed** as people engage with the world and each other, always within a culture that hands us ways of seeing. Crotty argues that all meaningful reality is socially constructed.
+- **Subjectivism:** meaning is imposed on objects by the subject; the object contributes nothing. Crotty links structuralist, poststructuralist and postmodern thought to this position.
+
+Note that **constructionism** (an epistemological claim about meaning) can be combined with realism about the world itself: a wellness center exists; what it *means* to a student is constructed. Some writers distinguish **constructivism** (individual meaning-making in the mind) from **social constructionism** (meaning generated in social interaction and culture, as in Berger and Luckmann, 1966).
+
+```{r epfig, hide=TRUE, fig.height=2.9, fig.cap="Crotty's three epistemologies: where meaning comes from."}
+spectrum(c("Objectivism", "Constructionism", "Subjectivism"), "meaning is in the object", "meaning is imposed by the subject",
+         notes = c("discover true meaning", "meaning made in interaction and culture", "subject imposes meaning"), col = purple)
+```
+
+::: {.box .worked}
+**Problem.** Which epistemology does each claim assume? (a) "With enough rigor, two coders should arrive at the same correct codes." (b) "What 'mental health' means was produced between students, families, the curriculum and me." (c) "Each student imposes her own meaning on 'nervios'; the word has no meaning apart from what she brings."
+
+1. (a) assumes a single correct reading exists: **objectivism**.
+2. (b) meaning is co-constructed in interaction: **constructionism**.
+3. (c) meaning comes only from the subject: **subjectivism**.
+
+**Answer:** objectivism, constructionism, subjectivism.
+:::
+
+::: {.box .sim}
+Sort six researcher claims by the epistemology they assume.
+
+<a class="simlink" href="../lessons/5-1-epistemology.html#mainsim">Open the simulation: Which epistemology does this claim assume? →</a>
+:::
+
+## Critical realism and relational epistemologies
+
+**Critical realism** (Bhaskar; Maxwell, 2012) combines a realist ontology with a fallibilist epistemology: a real world with real causal processes exists, but our knowledge of it is partial and shaped by perspective. Many education and health studies are implicitly critical realist: they want to explain how real barriers (an English-only service, a public sign-in) operate, while recognizing that people's understandings of those barriers are constructed.
+
+**Relational epistemologies** locate knowledge in relationships and community. Indigenous research paradigms (Wilson, 2008) center relational ontology and **relational accountability**: research is accountable to all relations. Chicana/Latina feminist epistemology (Delgado Bernal, 1998) recognizes the lived knowledge of family and community, sometimes called cultural intuition, as a legitimate source of insight.
+
+::: {.box .worked}
+**Problem.** A Puentes researcher wants to show that the public sign-in tablet actually reduces wellness-center visits, and also to understand how students interpret it. Which epistemology fits best?
+
+1. "Actually reduces visits" treats the barrier as a real causal mechanism: realist ontology.
+2. "How students interpret it" treats meaning as constructed.
+3. A position combining a real world with constructed, fallible knowledge is **critical realism**.
+
+**Answer:** critical realism.
+:::
+
+## From epistemology to a whole design
+
+Epistemology isn't philosophy for its own sake. It sets limits on every later choice. If you say meaning is constructed, you can't then claim your themes are the objectively correct reading of the data, or report an intercoder agreement statistic as proof of accuracy. If you hold that a single knowable reality exists, an approach built on interpretation won't fit.
+
+Crotty's scaffold, which organizes this Part, runs: **epistemology → theoretical perspective → methodology → methods**. Most methods courses add **analysis** and **representation**. Each level must be justified by the one before.
+
+```{r crotty, hide=TRUE, fig.height=3.8, fig.cap="The qualitative research process as a chain of justified choices (after Crotty, 1998)."}
+ladder(c("Epistemology", "Theoretical perspective", "Methodology", "Methods", "Analysis", "Representation"),
+       notes = c("what knowledge is (5.1)", "the philosophical lens (5.2)", "the strategy (5.3–5.6)", "the techniques (5.7)", "making sense of data (5.8)", "sharing what was learned (5.10)"))
+```
+
+::: {.box .mistake}
+"Qualitative" is not an epistemology, and "interviews" is not a methodology. State your study at every level.
+:::
+
+::: {.box .worked}
+**Problem.** A proposal says: "Grounded in social constructionism, this study used reflexive thematic analysis; two coders achieved κ = .88, confirming the accuracy of the themes." Find the contradiction.
+
+1. Social constructionism: meaning is constructed, so there is no single correct coding.
+2. Kappa as proof of "accuracy" assumes a correct coding exists, an objectivist assumption.
+3. Fix: drop the accuracy claim; describe team discussion as a way to expand and check interpretations.
+
+**Answer:** the quality claim contradicts the epistemology. Change the claim, or change the epistemology.
+:::
+
+::: {.box .sim}
+Choose each layer of a study (epistemology, perspective, methodology, analysis and quality claim) and see which combinations hold together and which break.
+
+<a class="simlink" href="../lessons/5-1-epistemology.html#sec-4">Open the simulation: Build a coherent study →</a>
+:::
+
+## Values in research
+
+**Axiology** asks what role values play. Post-positivist research aims to minimize their influence; interpretive research acknowledges them; critical and transformative research is explicitly driven by values such as justice. Wherever you stand, say so. A study of help-seeking among first-generation Latinx youth might openly value equity and family strengths; that commitment then shapes questions, sampling and how findings are framed.
+
+::: {.box .worked}
+**Problem.** State the axiology of the Puentes study and one way it shapes the design.
+
+1. **Values:** equity in access to care; respect for family and cultural knowledge.
+2. **Effect on design:** research questions ask about resources students already use, not only barriers.
+3. **Effect on representation:** findings avoid portraying families as deficient.
+
+**Answer:** an equity- and strengths-oriented axiology that shapes both questions and how findings are written.
+:::
+
+::: {.box .remember}
+Epistemology sets the limits of what your study can claim. Name it, and make sure every later choice fits it.
+:::
+
+::: {.box .yourturn}
+State your ontology, epistemology and axiology, and the kinds of claims you will and won't make.
+
+<a class="simlink" href="../lessons/5-1-epistemology.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Ontology concerns reality, epistemology concerns knowledge, axiology concerns values; together they form paradigms.
+- Crotty's epistemologies are objectivism, constructionism and subjectivism; critical realism combines a real world with fallible knowledge.
+- Indigenous and Chicana/Latina feminist epistemologies center relationality and community knowledge.
+- Epistemology limits every later choice, including the claims you can make about findings.
+- Crotty's scaffold runs from epistemology to theoretical perspective, methodology and methods; analysis and representation follow.
+
+**Read more.** Crotty, M. (1998), *The foundations of social research*, Chapters 1–3; Guba, E. G., & Lincoln, Y. S. (1994), Competing paradigms in qualitative research; Maxwell, J. A. (2012), *A realist approach for qualitative research*; Wilson, S. (2008), *Research is ceremony*.

@@ -1,0 +1,82 @@
+quiz_from:
+- '1-5-sampling: all'
+practice_from:
+- '1-5-sampling: all'
+recall:
+- - Isn't your sample biased?
+  - 'It is deliberately selected, not biased in the sense of distorting an estimate: I''m not estimating a population parameter. I selected information-rich cases using explicit criteria tied to my purpose,
+    sought maximum variation, and I describe the sample fully so readers can judge transferability.'
+- - How did you decide on your sample size?
+  - 'I proposed 16–20 for planning, then collected until saturation: the last three interviews produced no new codes or categories, which I tracked in my codebook and analytic memos.'
+- - Why those criteria?
+  - 'Each follows from the purpose: first-generation status centers the experience the gap is about; completing the unit lets students speak to its content; variation in home language and counseling contact
+    lets me see how the process differs across students.'
+- - What does <b>Purposeful sampling</b> mean?
+  - Deliberately selecting information-rich cases.
+- - What does <b>Selection criteria</b> mean?
+  - The attributes a participant or case must have, with a rationale.
+- - What does <b>Saturation</b> mean?
+  - The point where additional data add no new understanding.
+terms:
+- - Purposeful sampling
+  - Deliberately selecting information-rich cases.
+- - Selection criteria
+  - The attributes a participant or case must have, with a rationale.
+- - Saturation
+  - The point where additional data add no new understanding.
+challenges:
+- title: How many interviews and codes?
+  task: <p>Load the Puentes coded segments and count the number of distinct participants and distinct codes.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    n_interviews <- length(unique(seg$___))
+
+    n_codes <- length(unique(seg$code))
+
+    n_interviews
+
+    n_codes
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    n_interviews <- length(unique(seg$id))
+
+    n_codes <- length(unique(seg$code))
+
+    n_interviews
+
+    n_codes
+
+    '
+  check: if (!exists("n_interviews") || n_interviews != 18) "Participants are in the id column." else if (n_codes != length(unique(read.csv('puentes_segments.csv')$code))) "Count unique codes." else TRUE
+  hint: The participant ID column is called <code>id</code>.
+  win: 18 interviews and their distinct codes.
+- title: Codes in one interview
+  task: <p>How many distinct codes appear in interview P01? Store the answer in <code>k</code>.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    k <- length(unique(seg$code[seg$id == "___"]))
+
+    k
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    k <- length(unique(seg$code[seg$id == "P01"]))
+
+    k
+
+    '
+  check: s <- read.csv('puentes_segments.csv'); if (!exists("k") || k != length(unique(s$code[s$id == 'P01']))) "Pick out rows where id is P01." else TRUE
+  hint: Use <code>"P01"</code>.
+  win: That's the number of different codes in Itzel's interview.
+- title: A saturation table
+  task: <p>Complete the loop that counts new codes per interview, then find the first interview after which no interview added more than one new code.</p>
+  starter: "seg <- read.csv(\"puentes_segments.csv\")\nseen <- character(0); new_codes <- c()\nfor (p in sort(unique(seg$id))) {\n  here <- unique(seg$code[seg$id == p])\n  new_codes[p] <- sum(!here %in%\
+    \ ___)\n  seen <- union(seen, here)\n}\nnew_codes\n"
+  solution: "seg <- read.csv(\"puentes_segments.csv\")\nseen <- character(0); new_codes <- c()\nfor (p in sort(unique(seg$id))) {\n  here <- unique(seg$code[seg$id == p])\n  new_codes[p] <- sum(!here %in%\
+    \ seen)\n  seen <- union(seen, here)\n}\nnew_codes\n"
+  check: if (!exists("new_codes") || sum(new_codes) != length(unique(read.csv('puentes_segments.csv')$code))) "Compare each interview's codes with the codes already seen." else TRUE
+  hint: Codes already found are stored in <code>seen</code>.
+  win: 'The new codes add up to the total number of codes, and they dry up early: code saturation.'

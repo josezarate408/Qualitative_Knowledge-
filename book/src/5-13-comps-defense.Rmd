@@ -1,0 +1,138 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Does every piece of your study fit together?
+
+A careful reader of a qualitative study rarely stops at "Did they use triangulation?" The harder questions expose **misalignment**: "They say they're constructionists, so why report kappa?" "They call it grounded theory; where's the theory?" "How could that sample answer question 3?" A study with excellent interviews can still fail if its parts contradict each other.
+
+This final chapter brings the whole book together. It shows how to check a study for coherence from epistemology to claims, how to spot and fix common misalignments, and how to explain your design choices clearly.
+
+## Coherence is quality
+
+Across this book you've made decisions at every stage of the research process: philosophy, methodology, sampling, data, analysis, quality and representation. **Methodological congruence** (Morse; Carter & Little, 2007) means these decisions fit together, each justified by the one before. Levitt and colleagues (2017) call the same idea **methodological integrity**: procedures that are faithful to the phenomenon (fidelity) and serve the study's goals (utility).
+
+```{r alignfig, hide=TRUE, fig.height=4.3, fig.cap="The alignment chain. Every link must hold."}
+ladder(c("Problem → purpose → questions", "Epistemology → perspective → methodology", "Methodology → sampling", "Questions → data", "Methodology → analysis", "Epistemology → quality criteria", "Design → claims"),
+       fills = colorRampPalette(c(blue, orange, green))(7))
+```
+
+::: {.box .plain}
+A coherent study is one where you could explain any choice by pointing to the choice just above it.
+:::
+
+## The alignment checklist
+
+1. **Problem → purpose → questions:** the questions address the gap.
+2. **Epistemology → theoretical perspective → methodology** (Crotty, 1998).
+3. **Methodology → sampling:** theoretical sampling for grounded theory; a small homogeneous sample for IPA; a bounded case for case study.
+4. **Questions → data:** each research question has data that can answer it.
+5. **Methodology → analysis:** named procedures from that methodology.
+6. **Epistemology → quality criteria:** no accuracy claims from kappa in constructionist reflexive work; no "truth" from member checks.
+7. **Design → claims:** transferability and theoretical contribution, not statistical generalization.
+8. **Ethics throughout:** procedural and in practice.
+
+::: {.box .worked}
+**Problem.** Check this design: "Research question: How do parents understand school counseling? Sample: 15 students."
+
+1. Link 4 (questions → data) fails: students can report their perceptions of parents, not parents' own understanding.
+2. Fix A: interview parents.
+3. Fix B: revise the question to "How do students perceive their parents' views of school counseling?"
+
+**Answer:** the sample can't answer the question; change the sample or the question.
+:::
+
+## Common misalignments
+
+| Misalignment | Why it fails | Fix |
+|---|---|---|
+| Constructionism + reflexive TA + "κ = .88 confirms accuracy" | agreement as proof of accuracy assumes a correct coding | describe team dialogue instead, or reframe as coding-reliability TA |
+| "Phenomenology" with 40 participants interviewed for 20 minutes | too brief and broad for rich experiential description | fewer participants, longer interviews, a phenomenological analysis |
+| "Grounded theory" with fixed advance sampling and four themes | no theoretical sampling and no theory | relabel as a basic study, or add theoretical sampling and theory integration |
+| A critical study claiming generalization to all Latinx students | overclaims statistical generalization | claim transferability and theoretical contribution |
+| "Member checks verified that our findings are true" | overstates member checking in constructionist work | describe member reflections and how disagreements were handled |
+
+::: {.box .worked}
+**Problem.** Find two misalignments: "This constructivist grounded theory study found that three themes emerged from the data."
+
+1. "Emerged" implies themes were found, not constructed: this contradicts **constructivist** epistemology.
+2. Grounded theory produces a **theory** (a core category and relationships), not just themes.
+3. Fix: "Through constant comparison and theoretical sampling, I constructed a theory of…, organized around the core category…"
+
+**Answer:** an epistemological contradiction and a methodology–product mismatch.
+:::
+
+::: {.box .sim}
+Find the misalignment in six excerpts from study designs.
+
+<a class="simlink" href="../lessons/5-13-comps-defense.html#mainsim">Open the simulation: What's wrong with this design? →</a>
+:::
+
+## Build it yourself
+
+The best way to understand coherence is to build studies and break them. In the alignment builder, you choose an epistemology, perspective, methodology, analysis and quality claim, and the builder flags combinations that contradict each other and explains why.
+
+::: {.box .sim}
+Assemble a coherent study from the ground up, then try deliberately breaking it to see which combinations fail.
+
+<a class="simlink" href="../lessons/5-13-comps-defense.html#sec-4">Open the simulation: Build a coherent study →</a>
+:::
+
+::: {.box .worked}
+**Problem.** Build a coherent Puentes design from top to bottom.
+
+1. **Epistemology:** social constructionism.
+2. **Perspective:** symbolic interactionism, with LatCrit as a structural lens.
+3. **Methodology:** constructivist grounded theory.
+4. **Sampling:** initial purposeful sampling, then theoretical sampling.
+5. **Data:** semistructured interviews, observation and documents.
+6. **Analysis:** initial, focused and theoretical coding with memos, toward a core category.
+7. **Quality:** Charmaz's criteria plus reflexivity, member reflections and an audit trail.
+8. **Claims:** a situated theory of help-seeking, transferable through thick description.
+
+**Answer:** each choice follows from the one above it.
+:::
+
+## Explaining a design choice
+
+When you explain a choice, in a methods section or in conversation, a simple structure works well.
+
+1. **Name the principle.**
+2. **Apply it to your study.**
+3. **Cite a source.**
+
+Acknowledge limits honestly and say what you did to mitigate them. When someone points out a real misalignment, don't defend it: acknowledge it and propose the fix.
+
+::: {.box .mistake}
+Accumulating every rigor strategy ever proposed doesn't make a study stronger. A few strategies consistent with your epistemology are more convincing than a long list that contradicts it.
+:::
+
+::: {.box .worked}
+**Problem.** Someone asks: "Why should I believe your findings?" Answer in three to four sentences.
+
+1. **Coherence:** "My design is coherent: constructionist philosophy, constructivist grounded theory, theoretical sampling and Charmaz's coding procedures all fit together."
+2. **Evidence:** "Every category is anchored in data from multiple students, with an audit trail from transcripts to theory."
+3. **Quality:** "I triangulated with observation and documents, examined negative cases, used member reflections and peer review, and documented my position."
+4. **Claims:** "I claim a situated theory, transferable through thick description, not statistical generalization."
+
+**Answer:** coherence, evidence, quality strategies and appropriately bounded claims.
+:::
+
+::: {.box .remember}
+Quality in qualitative research is coherence: every choice, from epistemology to claims, justified by the one before it.
+:::
+
+::: {.box .yourturn}
+Fill in your alignment table, one sentence per row. Any row that's hard to write is where your design needs more work.
+
+<a class="simlink" href="../lessons/5-13-comps-defense.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Methodological congruence, or integrity, means every choice fits the others, from epistemology to claims.
+- Use the alignment checklist: problem, philosophy, methodology, sampling, data, analysis, quality criteria, claims and ethics.
+- Common misalignments include accuracy claims from kappa in constructionist work, labels that don't match procedures, overclaiming, and member checks treated as proof.
+- Explain choices by naming the principle, applying it and citing a source; acknowledge and fix real misalignments.
+
+**Read more.** Carter, S. M., & Little, M. (2007), *Qualitative Health Research, 17*(10), 1316–1328; Levitt, H. M., et al. (2017), *Qualitative Psychology, 4*(1), 2–22; Morse, J. M. (2015), *Qualitative Health Research, 25*(9), 1212–1222.

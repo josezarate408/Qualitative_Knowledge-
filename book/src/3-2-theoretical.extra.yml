@@ -1,0 +1,107 @@
+quiz_from:
+- '3-2-theoretical: all'
+practice_from:
+- '3-2-theoretical: all'
+recall:
+- - Is your model a grounded theory?
+  - No. It's an explanatory framework from a basic qualitative study that links my categories. A grounded theory would require theoretical sampling and selective coding aimed at a substantive theory; my
+    model could be the starting point for one.
+- - How did you arrive at the relationships between categories?
+  - 'Through constant comparison and memoing: I looked at sequences within each student''s account (what came before disclosure), compared across students, drew diagrams, and checked the model against negative
+    cases, such as a student who disclosed directly to a parent.'
+- - Why phenomenological analysis rather than thematic coding?
+  - (If doing phenomenology) Because I want the essence of one shared experience. I bracketed my assumptions in a written epoche, horizontalized every statement, clustered meaning units into themes, and
+    wrote textural and structural descriptions leading to a composite description.
+- - What does <b>Axial coding</b> mean?
+  - Relating categories to their properties and to each other.
+- - What does <b>Selective coding</b> mean?
+  - Integrating categories around a core category.
+- - What does <b>Analytic induction</b> mean?
+  - Revising a hypothesis case by case until it accounts for every case, including negative ones.
+terms:
+- - Axial coding
+  - Relating categories to their properties and to each other.
+- - Selective coding
+  - Integrating categories around a core category.
+- - Analytic induction
+  - Revising a hypothesis case by case until it accounts for every case, including negative ones.
+- - Cross-case analysis
+  - Building general explanations that fit the individual cases.
+challenges:
+- title: A case-by-category matrix
+  task: <p>Make a table with participants as rows and categories as columns, counting coded segments in each cell.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    mat <- table(seg$id, seg$___)
+
+    mat
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    mat <- table(seg$id, seg$category)
+
+    mat
+
+    '
+  check: if (!exists("mat") || !all(dim(mat) == c(18, 5))) "Rows are ids, columns are categories." else TRUE
+  hint: Columns come from <code>category</code>.
+  win: 'An 18 × 5 matrix: one row per student.'
+- title: Who mentions every category?
+  task: <p>Using the matrix, count how many students have at least one segment in <b>every</b> category.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    mat <- table(seg$id, seg$category)
+
+    all_five <- sum(apply(mat > 0, 1, ___))
+
+    all_five
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    mat <- table(seg$id, seg$category)
+
+    all_five <- sum(apply(mat > 0, 1, all))
+
+    all_five
+
+    '
+  check: s <- read.csv('puentes_segments.csv'); m <- table(s$id, s$category); if (!exists("all_five") || all_five != sum(apply(m > 0, 1, all))) "Use a function that is TRUE only when every value is TRUE."
+    else TRUE
+  hint: The function is <code>all</code>.
+  win: Those students' interviews touch every category.
+- title: Compare two groups
+  task: <p>Join the students file and compute the average number of <i>Bridge adults</i> segments for students who did and didn't use counseling.</p>
+  data:
+  - puentes_segments.csv
+  - puentes_students.csv
+  starter: 'seg <- read.csv("puentes_segments.csv"); stu <- read.csv("puentes_students.csv")
+
+    mat <- as.data.frame.matrix(table(seg$id, seg$category))
+
+    mat$id <- rownames(mat)
+
+    d <- merge(mat, stu, by = "id")
+
+    res <- tapply(d$`Bridge adults`, d$___, mean)
+
+    res
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv"); stu <- read.csv("puentes_students.csv")
+
+    mat <- as.data.frame.matrix(table(seg$id, seg$category))
+
+    mat$id <- rownames(mat)
+
+    d <- merge(mat, stu, by = "id")
+
+    res <- tapply(d$`Bridge adults`, d$used_counseling, mean)
+
+    res
+
+    '
+  check: if (!exists("res") || !all(c('yes','no') %in% names(res))) "Group by the used_counseling column." else TRUE
+  hint: The grouping column is <code>used_counseling</code>.
+  win: A pattern to take back to the transcripts, not a conclusion.

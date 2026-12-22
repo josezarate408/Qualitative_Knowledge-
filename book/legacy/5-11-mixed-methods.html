@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualitative work in mixed methods</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'5.11', level:4, title:'Qualitative work in mixed methods',
+question:`Is "survey plus interviews" mixed methods?`,
+intro:`<p>In the statistics course, a trial found the CRMHL curriculum lowered stigma scores, but actual help-seeking barely changed. The numbers can't say why. You propose interviewing students afterward.</p>
+<p>Collecting both kinds of data isn't enough. Mixed methods requires <b>integration</b>: the qualitative and quantitative strands have to inform each other in design, methods and interpretation.</p>`,
+predict:{q:`if a study reports survey results in Chapter 4 and interview themes in Chapter 5, is it mixed methods?`, options:[`Yes, both kinds of data were collected`,`Not unless the strands are integrated`], answer:1,
+ go:`Identify the mixed methods design in each scenario.`,
+ reveal:`The core designs (convergent, explanatory sequential, exploratory sequential) differ in timing and purpose, but all require deliberate integration, often shown in joint displays, leading to meta-inferences that neither strand could produce alone.`},
+lab:{type:'sort', intro:`Which core mixed methods design is this?`, buckets:['Convergent','Explanatory sequential','Exploratory sequential'], items:[
+ {t:`The trial shows stigma dropped but help-seeking didn't; you then interview students selected by their scores to explain the gap.`, b:'Explanatory sequential', why:`QUAN → qual, to explain results.`},
+ {t:`You interview students first to understand how they talk about distress, then build and test a culturally grounded help-seeking scale.`, b:'Exploratory sequential', why:`qual → QUAN, to develop an instrument.`},
+ {t:`Surveys and interviews are collected in the same semester and compared to see where they agree and diverge.`, b:'Convergent', why:`Parallel strands merged.`},
+ {t:`Focus groups with parents generate items for a family-communication measure used in the next phase.`, b:'Exploratory sequential', why:`Qualitative phase builds the quantitative one.`},
+ {t:`Students with the largest stigma decreases but no help-seeking are purposefully sampled for interviews.`, b:'Explanatory sequential', why:`Quantitative results drive qualitative sampling: integration through connecting.`}]},
+ideaTitle:`Designs, integration and joint displays`,
+idea:`<p>Creswell and Plano Clark describe three core designs:</p>
+<table class="cmp"><tr><th>Design</th><th>Sequence</th><th>Purpose</th></tr>
+<tr><td>Convergent</td><td>QUAN + QUAL together</td><td>Compare or merge for a more complete understanding</td></tr>
+<tr><td>Explanatory sequential</td><td>QUAN → qual</td><td>Explain quantitative results</td></tr>
+<tr><td>Exploratory sequential</td><td>QUAL → quan</td><td>Explore first, then build an instrument, intervention or test</td></tr></table>
+<p>These can be embedded in complex designs: experiments with qualitative process evaluation, case studies, participatory, and evaluation designs.</p>
+<h3>Integration (Fetters, Curry & Creswell, 2013)</h3>
+<ul><li><b>Design level</b>: the design type itself.</li>
+<li><b>Methods level</b>: <i>connecting</i> (one strand's results determine the other's sampling), <i>building</i> (one informs the other's data collection), <i>merging</i> (bringing data together for analysis), <i>embedding</i>.</li>
+<li><b>Interpretation and reporting</b>: narrative weaving, data transformation, and <b>joint displays</b> (tables or figures that place both kinds of results side by side), leading to <b>meta-inferences</b>. Assess "fit": confirmation, expansion, or discordance.</li></ul>
+<p>Discordance isn't failure: a mismatch between stigma scores and interview accounts is often the most interesting finding.</p>`,
+terms:[[`Integration`,`Intentional linking of qualitative and quantitative strands.`],[`Joint display`,`A visual juxtaposition of both kinds of results to draw meta-inferences.`],[`Meta-inference`,`A conclusion that draws on both strands together.`],[`Fit`,`Confirmation, expansion or discordance between strands.`]],
+goals:[`Distinguish convergent, explanatory sequential and exploratory sequential designs`,`Explain integration at the design, methods and interpretation levels`,`Build a joint display`],
+book:[
+ {h:`When numbers need words`, level:'basic', html:`<p>Sometimes a question needs both kinds of evidence. A trial can show that a curriculum lowered stigma scores; only qualitative data can explain why that didn't turn into help-seeking. <b>Mixed methods research</b> deliberately combines qualitative and quantitative strands so that each informs the other.</p>`},
+ {h:`Recognizing designs`, level:'basic', html:`<p>Identify the design in each scenario.</p>`, sim:'main', simTitle:`Which mixed methods design?`},
+ {idea:true},
+ {h:`Building a joint display`, level:'core', doit:true}
+],
+summary:[`Mixed methods requires integration, not just two kinds of data.`,`Core designs: convergent, explanatory sequential, exploratory sequential.`,`Integration happens at design, methods (connecting, building, merging, embedding) and interpretation levels, often via joint displays and meta-inferences.`,`Discordance between strands can be the most informative finding.`],
+seminar:{
+ debates:[
+ {title:`Paradigms in mixed methods`, positions:[[`Pragmatism`,`What works for the question (Morgan; Johnson & Onwuegbuzie).`],[`Dialectical pluralism`,`Engage multiple paradigms respectfully in dialogue (Greene; Johnson).`],[`Transformative`,`Social justice as the organizing commitment (Mertens).`],[`Critical realism`,`A real world exists but our knowledge of it is fallible and socially shaped (Maxwell).`]],
+  take:`State your paradigm and how it lets you combine constructionist qualitative work with a trial.`},
+ {title:`Is qualitative the "junior partner"?`, text:`Critics note that in many mixed methods studies, qualitative data are thin add-ons to illustrate numbers. Strong designs give the qualitative strand its own rigorous methodology and allow it to challenge quantitative conclusions.`}],
+ readings:[`Creswell, J. W., & Plano Clark, V. L. (2018). <i>Designing and conducting mixed methods research</i> (3rd ed.). Sage.`,`Fetters, M. D., Curry, L. A., & Creswell, J. W. (2013). Achieving integration in mixed methods designs: Principles and practices. <i>Health Services Research, 48</i>(6 Pt 2), 2134–2156.`,`Guetterman, T. C., Fetters, M. D., & Creswell, J. W. (2015). Integrating quantitative and qualitative results in health science mixed methods research through joint displays. <i>Annals of Family Medicine, 13</i>(6), 554–561.`,`Greene, J. C. (2007). <i>Mixed methods in social inquiry</i>. Jossey-Bass.`,`Mertens, D. M. (2007). Transformative paradigm: Mixed methods and social justice. <i>Journal of Mixed Methods Research, 1</i>(3), 212–225.`,`Johnson, R. B., & Onwuegbuzie, A. J. (2004). Mixed methods research: A research paradigm whose time has come. <i>Educational Researcher, 33</i>(7), 14–26.`]},
+doit:{title:`Build a joint display`, intro:`<p>Link to the CRMHL trial in your statistics course (stigma fell in the CRMHL schools; help-seeking changed little). Fill the joint display rows.</p>`,
+ fields:[
+ {key:'mm_design', label:'Design and purpose', short:true, placeholder:'Explanatory sequential: explain why lower stigma did not translate into help-seeking'},
+ {key:'mm_sample', label:'How quantitative results determine the qualitative sample (connecting)', rows:3},
+ {key:'mm_joint', label:'Joint display: one row per profile → quantitative result | qualitative theme | meta-inference', rows:6, placeholder:'Low stigma, no help-seeking | ... | ...\nLow stigma, sought help | ... | ...'},
+ {key:'mm_fit', label:'Fit: confirmation, expansion or discordance? Explain', rows:2}],
+ template:`<b>Design:</b> {{mm_design}}<br><b>Sampling (connecting):</b> {{mm_sample}}<br><b>Joint display:</b><br>{{mm_joint}}<br><b>Fit:</b> {{mm_fit}}`,
+ model:`<b>Joint display:</b><br>Stigma ↓, no help-seeking | post-stigma 2.3, 0 counselor visits | "Help-seeking as a test of loyalty"; "Help in public view" | Attitude change was real, but family loyalty and visible school structures blocked behavior.<br>Stigma ↓, sought help | 2.2, 3+ visits | "Bridge adults"; "Words from home" | A trusted bilingual adult converted attitude change into action.<br>Stigma unchanged | 3.1, 0 visits | "It's not for people like us" | The unit didn't reach students whose families saw therapy as foreign. <b>Fit:</b> expansion and partial discordance: lower stigma is necessary but not sufficient.`},
+practice:[
+ {q:`Qualitative results are used to build survey items. Design?`, o:['Exploratory sequential','Explanatory sequential','Convergent'], a:0, w:`qual → QUAN.`},
+ {q:`Quantitative results determine who gets interviewed. Integration type?`, o:['Connecting','Merging','Embedding'], a:0, w:`Fetters et al. (2013).`},
+ {q:`A table placing survey results and themes side by side is a…`, o:['Joint display','Codebook','Matrix of correlations'], a:0, w:`Supports meta-inferences.`},
+ {q:`Quantitative and qualitative findings disagree. This is…`, o:['Discordance, a potential insight','A failed study'], a:0, w:`Explore and explain it.`},
+ {q:`Social justice as the organizing paradigm in mixed methods is…`, o:['The transformative paradigm (Mertens)','Positivism'], a:0, w:`Mertens (2007).`}],
+quiz:[
+ {q:`What makes research mixed methods rather than multimethod?`, o:['Integration of the strands','Collecting two kinds of data'], a:0, w:`Integration is the defining feature.`},
+ {q:`Explanatory sequential designs begin with…`, o:['Quantitative data','Qualitative data'], a:0, w:`QUAN → qual.`},
+ {q:`A meta-inference is…`, o:[`A conclusion drawn from both strands together`,`A statistical test`], a:0, w:`The payoff of integration.`}],
+defend:[
+ {q:`Why add a qualitative phase to a trial?`, a:`The trial showed that stigma fell but help-seeking didn't change. Only qualitative data can explain the mechanism: how students weigh help against family loyalty and school structures. The explanatory sequential design connects the strands by sampling on trial results.`},
+ {q:`How do you reconcile a constructionist qualitative stance with a randomized trial?`, a:`I adopt dialectical pluralism: each strand is conducted within its own paradigm with its own rigor, and integration happens through dialogue between them, with discordance treated as informative.`},
+ {q:`Where is the integration in your study?`, a:`At the design level (explanatory sequential), methods level (connecting via sampling by quantitative profiles; building the guide from trial results), and interpretation level (joint display and meta-inferences).`}],
+read:`Merriam (2009) touches on mixed methods only briefly; read Creswell & Plano Clark (2018) chapters 3–7 and Fetters et al. (2013). See also your statistics course's CRMHL trial for the quantitative strand.`,
+next:['5.12 Current trends in qualitative research in education','5-12-trends-education.html']
+});
+</script>
+</body></html>

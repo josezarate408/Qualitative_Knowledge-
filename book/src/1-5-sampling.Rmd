@@ -1,0 +1,187 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Whom should you study, and how many of them are enough?
+
+A colleague trained in survey research reviews the Puentes proposal: "Randomly sample 15 students from the district roster, or your sample will be biased." But a random 15 might include no one who has ever interpreted for a parent, seen a counselor, or been the first in their family in a U.S. school. Would those 15 help you understand your question?
+
+This chapter explains why qualitative studies choose participants on purpose, the main purposeful sampling strategies, how to write selection criteria, and how to decide when you have enough data. It also introduces R for organizing coded data: you'll use the Puentes interviews to see saturation happen.
+
+## Why not random?
+
+Random sampling is the gold standard when you want to **estimate** something about a population, such as the percentage of students who know the crisis line number. Every person needs an equal chance of selection so the estimate isn't biased.
+
+Qualitative research asks a different kind of question. It wants to **understand**, and understanding comes from cases that can teach you the most. So qualitative researchers use **purposeful (purposive) sampling**: selecting information-rich cases on purpose. That isn't bias in the statistical sense, because no population value is being estimated. It's a design choice that has to be explained and justified.
+
+::: {.box .plain}
+Random sampling gives everyone an equal chance. Purposeful sampling gives you the people who can actually answer your question.
+:::
+
+::: {.box .worked}
+**Problem.** For each aim, choose random or purposeful sampling: (a) estimate how many 10th graders used the wellness center this year; (b) understand how students who interpret for their parents experience mental health appointments.
+
+1. (a) estimates a population proportion: **random**.
+2. (b) needs people with a specific experience: **purposeful**. A random sample would contain few or none.
+
+**Answer:** (a) random; (b) purposeful.
+:::
+
+## Selection criteria
+
+The first step in purposeful sampling is to decide your **selection criteria**: the attributes a participant (or site) must have, with a reason for each. Criteria follow from your purpose and framework.
+
+::: {.box .worked}
+**Problem.** Write selection criteria for the Puentes study.
+
+1. **In the case:** enrolled in 10th grade at Lincoln High, because the study is bounded to that school.
+2. **Experience of interest:** first in the family to attend a U.S. high school, because the gap concerns first-generation students.
+3. **Exposure:** completed the literacy unit, so students can speak to its content.
+4. **Consent:** parental permission and student assent obtained.
+
+**Answer:** four criteria, each justified by the purpose.
+:::
+
+## Strategies of purposeful sampling
+
+| Strategy | Logic | Puentes example |
+|---|---|---|
+| **Typical** | reflects the average case | a school whose demographics resemble most district schools |
+| **Unique** | unusual or rare attributes | the only school where students designed a peer-support app |
+| **Maximum variation** | wide range on key dimensions; patterns across difference are especially meaningful | students who differ by gender, home language and counseling use |
+| **Convenience** | time, money, location, availability; use sparingly | students in the class you teach (also an ethics issue) |
+| **Snowball / chain** | participants refer others; good for hard-to-reach groups | each student refers a friend who has interpreted for a parent |
+| **Theoretical** | ongoing selection guided by the emerging theory | after "older siblings" emerges, seek oldest children |
+
+In a case study, sampling happens twice: first the **case**, then people, events, times and documents **within** it.
+
+::: {.box .worked}
+**Problem.** Name the strategy: (a) you seek students who differ on home language, gender and counseling use; (b) early interviews suggest older siblings matter, so you recruit oldest children next; (c) you need students who have used counseling, and each one refers another.
+
+1. (a) deliberate spread on key dimensions: **maximum variation**.
+2. (b) the emerging analysis drives selection: **theoretical**.
+3. (c) referrals through participants: **snowball**.
+
+**Answer:** maximum variation, theoretical, snowball.
+:::
+
+::: {.box .sim}
+Identify the sampling strategy in six scenarios.
+
+<a class="simlink" href="../lessons/1-5-sampling.html#mainsim">Open the simulation: Name that sampling strategy →</a>
+:::
+
+## How many is enough? Saturation
+
+There's no formula for qualitative sample size. The usual answer is to propose an approximate number for planning and ethics review, then keep collecting until you reach **saturation**: the point where new data stop adding new insight.
+
+You can watch saturation in the Puentes data. The file `puentes_segments.csv` holds every coded segment from 18 interviews: one row per segment, with the participant's ID, the code and the category it belongs to. Load it and count how many segments and codes there are.
+
+```{r load}
+seg <- read.csv("puentes_segments.csv")
+head(seg)
+nrow(seg)                 # coded segments
+length(unique(seg$id))    # interviews
+length(unique(seg$code))  # distinct codes
+```
+
+Now, in interview order, count how many codes in each interview had **never appeared before**.
+
+```{r newcodes}
+seen <- character(0)
+new_codes <- c()
+for (p in sort(unique(seg$id))) {
+  codes_here <- unique(seg$code[seg$id == p])
+  new_codes[p] <- sum(!codes_here %in% seen)
+  seen <- union(seen, codes_here)
+}
+new_codes
+cumsum(new_codes)
+```
+
+The first interview introduces many codes; by the sixth or seventh, almost nothing new appears. That's **code saturation**.
+
+```{r satfig, fig.height=3.8, fig.cap="New codes per interview (bars) and total codes found so far (line) in the Puentes data. New codes stop appearing after about seven interviews."}
+sat <- data.frame(interview = seq_along(new_codes), new = new_codes, total = cumsum(new_codes))
+ggplot(sat, aes(interview)) + geom_col(aes(y = new), fill = blue) + geom_line(aes(y = total), colour = orange, linewidth = 1.2) +
+  geom_point(aes(y = total), colour = orange, size = 2) + labs(x = "Interview", y = "Codes") + scale_x_continuous(breaks = 1:18)
+```
+
+::: {.box .worked}
+**Problem.** Using the output above, after which interview did new codes essentially stop? What should you report?
+
+1. Read the `new_codes` vector: large numbers at first, then mostly zeros.
+2. Find the last interview with more than one new code (here, the fourth) and note that later interviews added at most one.
+3. Report the pattern, not just a claim: "No more than one new code appeared after interview 4, and none in interviews 8–13."
+
+**Answer:** code saturation by about interview 7. Report a saturation table like this one rather than simply asserting "saturation was reached."
+:::
+
+## Code saturation and meaning saturation
+
+Hennink and colleagues (2017) showed that **code saturation** (no new codes) comes earlier than **meaning saturation**, the point where you understand each code fully: its variations, its conditions and how it connects to others. Hearing a code once tells you it exists; hearing it from many participants, in different situations, tells you what it means. A simple indicator is how many participants mention each code.
+
+```{r breadth}
+breadth <- seg %>% distinct(id, code) %>% count(code, name = "participants") %>% arrange(participants)
+head(breadth, 5)   # codes heard from only a few students
+tail(breadth, 5)   # codes heard from most students
+sum(breadth$participants < 3)  # codes heard from fewer than 3 students
+```
+
+Several codes were mentioned by fewer than three students. Even after code saturation, you'd want more data to understand those codes in depth. In the interactive simulation, you can watch both kinds of saturation and compare homogeneous and heterogeneous samples.
+
+::: {.box .worked}
+**Problem.** Why does a heterogeneous (varied) sample need more interviews to reach saturation than a homogeneous one?
+
+1. In a varied sample, students bring more different experiences, so the pool of possible codes is larger.
+2. Rare codes appear later, so new codes keep appearing longer.
+3. Each code is shared by fewer students, so meaning takes longer to develop.
+
+**Answer:** variety enlarges the pool of codes and spreads each code across fewer people, delaying both code and meaning saturation.
+:::
+
+::: {.box .sim}
+Run interviews one at a time and watch code saturation and meaning saturation develop, then switch between a homogeneous and a heterogeneous sample.
+
+<a class="simlink" href="../lessons/1-5-sampling.html#sec-4">Open the simulation: When do new codes stop appearing? →</a>
+:::
+
+## Information power and other rationales
+
+Saturation isn't the only rationale. Malterud, Siersma and Guassora (2016) propose **information power**: you need fewer participants when the study's aim is narrow, the sample is highly specific, the study draws on established theory, the interview dialogue is strong, and the analysis looks closely at individual cases. You need more when these are weak. Braun and Clarke (2021) argue that saturation doesn't fit reflexive thematic analysis at all (Chapter 5.8), so studies using it should justify sample size another way.
+
+::: {.box .mistake}
+"Data saturation was reached" with no evidence is one of the most common weaknesses reviewers flag. Show how you judged it, or use a different rationale.
+:::
+
+::: {.box .worked}
+**Problem.** Write an information-power rationale for 16–20 Puentes interviews.
+
+1. **Aim:** fairly narrow (one school, one curriculum, one decision process).
+2. **Sample specificity:** dense (first-generation Latinx 10th graders who completed the unit).
+3. **Theory:** guided by culturally relevant mental health literacy.
+4. **Dialogue:** bilingual interviewer, rapport, semistructured guide.
+5. **Analysis:** cross-case, which needs more participants than case-by-case analysis.
+
+**Answer:** "Given a narrow aim, a specific sample, an established framework and strong dialogue, but a cross-case analysis, a moderate sample of 16–20 is expected to hold sufficient information power."
+:::
+
+::: {.box .remember}
+Choose participants on purpose, write criteria with reasons, name your strategy, and justify sample size with evidence: a saturation table or an information-power argument.
+:::
+
+::: {.box .yourturn}
+Write your sampling plan: criteria, strategy, approximate number and stopping rule, and recruitment.
+
+<a class="simlink" href="../lessons/1-5-sampling.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Qualitative studies choose information-rich cases purposefully, because the aim is understanding, not estimation.
+- Start with selection criteria, each justified by the purpose.
+- Strategies include typical, unique, maximum variation, convenience, snowball and theoretical sampling; case studies sample the case, then within it.
+- Code saturation (no new codes) comes before meaning saturation (each code understood in depth); a saturation table shows the evidence.
+- Information power is an alternative rationale based on aim, specificity, theory, dialogue and analysis.
+
+**Read more.** Merriam (2009), Chapter 4; Patton, M. Q. (2015), *Qualitative research & evaluation methods* (4th ed.); Hennink, Kaiser, & Marconi (2017), *Qualitative Health Research, 27*(4), 591–608; Malterud, Siersma, & Guassora (2016), *Qualitative Health Research, 26*(13), 1753–1760.

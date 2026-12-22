@@ -1,0 +1,143 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+How do you choose among the many qualitative methodologies, and what's the difference between a methodology and a method?
+
+"I used interviews" answers a methods question. "I used constructivist grounded theory" answers a methodology question, and implies theoretical sampling, constant comparison, memoing and building a theory. Chapter 1.2 introduced six types of qualitative study. This chapter widens the view to the full landscape of methodologies and shows how to choose one that fits your question and your philosophy.
+
+## Methodology and method
+
+A **method** is a technique for collecting or analyzing data: interviewing, observing, analyzing documents, coding. A **methodology** is the overall strategy, plan of action or design that explains why and how you use those techniques (Crotty, 1998). The methodology links your theoretical perspective to your methods.
+
+::: {.box .plain}
+Methods are your tools. Methodology is the plan for the job, including which tools to use and why.
+:::
+
+::: {.box .worked}
+**Problem.** Classify each as a method or a methodology: (a) semistructured interviews; (b) ethnography; (c) photo-elicitation; (d) interpretative phenomenological analysis; (e) participant observation.
+
+1. (a), (c) and (e) are techniques: **methods**.
+2. (b) and (d) are strategies with their own logic and procedures: **methodologies**.
+
+**Answer:** methods: (a), (c), (e); methodologies: (b), (d).
+:::
+
+## The landscape
+
+Each methodology answers a characteristic kind of question.
+
+| Methodology | Question type | Key sources |
+|---|---|---|
+| Basic interpretive study; qualitative description | How do people interpret X? | Merriam; Sandelowski |
+| Phenomenology (descriptive, hermeneutic, IPA) | What is the experience of X? | Giorgi; van Manen; Smith et al. (Chapter 5.5) |
+| Grounded theory | What theory explains process X? | Glaser; Corbin & Strauss; Charmaz (Chapter 5.4) |
+| Ethnography (classic, critical, institutional, digital, auto-) | What is the culture of group X? | Spradley; Madison; D. Smith; Hine |
+| Narrative inquiry; life history; testimonio | How is X storied? | Clandinin & Connelly; Riessman (Chapter 5.6) |
+| Case study | How and why does X happen in this bounded case? | Merriam; Stake; Yin (Chapter 1.3) |
+| Discourse analysis; critical discourse analysis; conversation analysis | How does language construct X? | Gee; Fairclough; Sacks |
+| Action research; PAR; YPAR | How can we change X together? | Freire; Kemmis & McTaggart; Cammarota & Fine |
+| Autoethnography | How does my experience illuminate culture? | Ellis, Adams & Bochner |
+| Portraiture | What is good here, rendered with art and science? | Lawrence-Lightfoot & Davis |
+
+```{r landscape, hide=TRUE, fig.height=4.6, fig.cap="A rough map of methodologies by what they focus on (individual experience to social structure) and what they aim to do (describe to change)."}
+d <- data.frame(x = c(1.5, 2.8, 4.6, 6.4, 3.2, 8, 8.7, 1.6, 5.6, 4.3), y = c(3, 1.6, 4.5, 3.2, 6.2, 6.8, 9.2, 7.6, 8.6, 1),
+                lab = c("Phenomenology", "Basic interpretive", "Grounded theory", "Ethnography", "Narrative", "Discourse analysis", "PAR / YPAR", "Autoethnography", "Critical ethnography", "Case study"),
+                fill = c(blue, grey, orange, green, purple, red, red, purple, green, grey))
+bubbles(d, "individual experience  →  culture, language and structure", "describe and understand  →  critique and change")
+```
+
+::: {.box .worked}
+**Problem.** Match each question to a methodology: (a) What are the shared beliefs and practices about emotion in a school's Latinx student club? (b) How do district policy documents construct "students in need of services"? (c) How can students and counselors redesign the wellness center's sign-in together?
+
+1. (a) asks about a group's culture: **ethnography**.
+2. (b) asks how language constructs a category: **discourse analysis**.
+3. (c) asks how to change something together: **action research (PAR/YPAR)**.
+
+**Answer:** ethnography, discourse analysis, action research.
+:::
+
+::: {.box .sim}
+Match eight research questions to the methodologies they call for.
+
+<a class="simlink" href="../lessons/5-3-methodologies.html#mainsim">Open the simulation: Which methodology does this question need? →</a>
+:::
+
+## Ethnography and its variants
+
+Ethnography studies culture through sustained fieldwork. Its variants have spread widely in education:
+
+- **Critical ethnography** (Madison, 2012) adds an ethical responsibility to address injustice in the setting studied.
+- **Institutional ethnography** (Dorothy Smith, 2005) starts from people's everyday work and traces how texts, such as forms, policies and referral procedures, coordinate that work across sites. It's especially useful for understanding how schools and services operate.
+- **Digital ethnography** studies cultures in and through online spaces (Chapter 5.7).
+- **Autoethnography** uses the researcher's own experience to illuminate culture (Ellis, Adams & Bochner, 2011).
+
+::: {.box .worked}
+**Problem.** How would an institutional ethnography study the Puentes referral process?
+
+1. Start from the everyday work of a teacher who notices a struggling student.
+2. Trace the texts that coordinate what happens next: the referral form, the consent letter, the counselor's schedule, the sign-in tablet.
+3. Show how these texts shape what teachers, counselors, parents and students can do.
+
+**Answer:** by following the documents that organize the referral, revealing how institutional procedures shape access.
+:::
+
+## Discourse, action and portraiture
+
+**Discourse analysis** examines how language builds identities, relationships and power (Gee, 2014). **Critical discourse analysis** (Fairclough) links texts to social practices and power. **Conversation analysis** studies the fine-grained sequential organization of talk.
+
+**Action research** proceeds in cycles of planning, acting, observing and reflecting with participants. **Participatory action research** and **youth participatory action research** share control of the research with communities and young people (Chapter 5.6).
+
+**Portraiture** (Lawrence-Lightfoot & Davis, 1997) searches for goodness and strength, blending aesthetic and empirical description. It's a useful counterweight to research that documents only deficits.
+
+::: {.box .worked}
+**Problem.** A researcher wants to show how one bilingual counselor builds trust with first-generation families, focusing on what she does well. Which methodology fits, and why?
+
+1. The focus is on strength and goodness in a particular person's practice.
+2. The aim is a rich, artful portrait grounded in evidence.
+
+**Answer:** portraiture, which is designed to search for and render goodness in context.
+:::
+
+## Choosing a methodology
+
+The rule is simple to state and harder to follow: the **question** chooses the methodology, and the methodology must be coherent with your **epistemology and perspective**. Then ask what's feasible: time in the field, access, your skills.
+
+1. What form does your question take? Experience, process, culture, story, case, language or change?
+2. What product do you want? An essence, a theory, a cultural account, a portrait, a critique, an action?
+3. Which methodology produces that product, and is it consistent with your epistemology?
+4. What would the strongest alternative offer, and why is it a weaker fit?
+
+::: {.box .mistake}
+Don't choose the methodology first and then write a question to fit it. Readers will notice that the question bends toward the method.
+:::
+
+::: {.box .worked}
+**Problem.** For the Puentes problem, write three questions that would call for three different methodologies, then choose one.
+
+1. **Phenomenology:** "What is it like to interpret for a parent in a mental health appointment?"
+2. **Constructivist grounded theory:** "How do first-generation Latinx teens move toward or away from formal help?"
+3. **YPAR:** "How can students and counselors redesign help-seeking at Lincoln High?"
+4. **Choice:** grounded theory, because the gap is the lack of a model of the help-seeking process for this group, and the study has time for theoretical sampling.
+
+**Answer:** three methodologies from one problem; the choice depends on the gap and feasibility.
+:::
+
+::: {.box .remember}
+The question chooses the methodology; the methodology chooses the methods. Name both, and say why you rejected the strongest alternative.
+:::
+
+::: {.box .yourturn}
+Write your methodology decision: the chain from epistemology to methods, and the alternative you rejected.
+
+<a class="simlink" href="../lessons/5-3-methodologies.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- A method is a technique; a methodology is the strategy that links perspective to methods.
+- Each methodology answers a characteristic kind of question: experience, process, culture, story, case, language or change.
+- Ethnography has critical, institutional, digital and auto- variants; discourse analysis, action research and portraiture extend the landscape.
+- Choose by question, product, philosophical coherence and feasibility, and consider the strongest alternative.
+
+**Read more.** Crotty (1998), Chapter 1; Creswell & Poth (2018); Smith, D. E. (2005), *Institutional ethnography*; Lawrence-Lightfoot, S., & Davis, J. H. (1997), *The art and science of portraiture*; Gee, J. P. (2014), *An introduction to discourse analysis* (4th ed.).

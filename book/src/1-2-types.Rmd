@@ -1,0 +1,156 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+If two studies both interview students and both report themes, are they the same kind of study?
+
+A graduate student writes in her proposal: "My study is grounded theory because I'm coding interviews into themes." Her advisor circles the sentence. Nearly every qualitative study codes data. What distinguishes the *types* of qualitative research is not whether you code but what you are trying to produce.
+
+This chapter maps the main types of qualitative study. It starts with the most common one, the basic qualitative study, and then shows what each of the others adds: an essence, a theory, a culture, a story, or a critique of power.
+
+## One family, many members
+
+Qualitative research is a family of approaches. They share a core: an interest in meaning, the researcher as the primary instrument, an inductive process, and richly descriptive findings (Chapter 1.1). They differ in what else they emphasize.
+
+A simple way to remember the types is to start from the most common one, the **basic qualitative study**, and ask: *basic study, plus what?*
+
+```{r typesfig, hide=TRUE, fig.height=3.2, fig.cap="Every type shares the basic study's core and adds one emphasis."}
+d <- data.frame(x = c(5, 1.2, 3.1, 5, 6.9, 8.8), y = c(8.5, 2, 2, 2, 2, 2),
+                lab = c("Basic qualitative study", "+ essence\nPhenomenology", "+ theory\nGrounded theory", "+ culture\nEthnography", "+ stories\nNarrative", "+ power\nCritical"),
+                fill = c(grey, blue, orange, green, purple, red))
+ggplot(d) + geom_segment(data = d[-1, ], aes(x = 5, y = 7.6, xend = x, yend = 3.2), colour = "#888888", linewidth = .6) +
+  geom_label(aes(x, y, label = lab, fill = fill), colour = "white", fontface = "bold", size = 4.2, label.padding = unit(.5, "lines"), lineheight = .95) +
+  scale_fill_identity() + coord_cartesian(xlim = c(0, 10), ylim = c(0.8, 9.6)) + blank
+```
+
+::: {.box .plain}
+Think of the basic study as a plain recipe. Each other type adds one key ingredient that changes what the dish is.
+:::
+
+::: {.box .worked}
+**Problem.** A student plans to interview 15 counselors about how they adapt a curriculum and report the recurring patterns. Which type is it, and what would turn it into grounded theory?
+
+1. **What it produces:** recurring patterns in how people interpret their work. Nothing extra. That's a **basic qualitative study**.
+2. **To make it grounded theory** it would need the goal of a theory of a process (how counselors adapt curricula), theoretical sampling (choosing later counselors to develop emerging concepts) and constant comparison toward a core category.
+
+**Answer:** a basic qualitative study. Grounded theory is defined by building theory, not by coding.
+:::
+
+## The basic qualitative study
+
+The basic (or generic) qualitative study is the most common type in education, counseling, health and other applied fields. Its aim is to understand how people interpret their experiences and what meaning they attribute to them. Data come from interviews, observations or documents; analysis identifies recurring patterns that cut across the data; and the findings are those patterns, richly described and supported with evidence.
+
+A basic study isn't a lesser design. "Basic" describes its purpose, understanding meaning and process, not its quality. It uses the same rigor as any other type (Chapter 3.3).
+
+::: {.box .worked}
+**Problem.** Write a purpose statement for a basic qualitative study in the Puentes district.
+
+1. Name the people: first-generation Latinx 10th graders.
+2. Name the phenomenon and the interest in meaning: how they make sense of mental health and help-seeking.
+3. Keep it open and process-oriented.
+
+**Answer:** "The purpose of this study is to understand how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help."
+:::
+
+## Phenomenology and grounded theory
+
+**Phenomenology** focuses on the *essence* or underlying structure of a lived experience. Rooted in the philosophy of Husserl, it asks what an experience is like for people who share it. The researcher sets aside prior assumptions (**epoche**, or bracketing), treats every statement as equally important at first (**horizontalization**), and views the experience from different angles (**imaginative variation**) to arrive at a composite description of its essence. Data usually come from in-depth interviews with people who have all lived the experience.
+
+**Grounded theory**, developed by Glaser and Strauss (1967), builds a *substantive theory* of a process directly from data. It uses **theoretical sampling** (choosing the next participants to develop emerging concepts) and the **constant comparative method** (comparing each incident with others) to build categories, relate them, and integrate them around a **core category**. Chapter 5.4 and Chapter 5.5 go deeper into each.
+
+::: {.box .worked}
+**Problem.** Which type fits each question: (a) What is the lived experience of interpreting for your parent in a mental health appointment? (b) How do teens move from handling distress alone to seeking formal help?
+
+1. (a) asks what an experience *is like* for people who share it: **phenomenology**.
+2. (b) asks how a *process* works, and the goal is an explanation: **grounded theory**.
+
+**Answer:** (a) phenomenology; (b) grounded theory.
+:::
+
+## Ethnography and narrative analysis
+
+**Ethnography** comes from anthropology. Its lens is **culture**: the shared beliefs, values, practices and artifacts of a group. It requires extended time in the field, participant observation, informal interviews and the collection of artifacts, and its product is a cultural interpretation. A study that only observes a classroom for two weeks and reports themes isn't really ethnography.
+
+**Narrative analysis** treats first-person accounts as **stories**, with a beginning, middle and end, and uses the story itself as the unit of analysis. Approaches include biographical (life stages, turning points), psychological (inner thoughts and motives) and linguistic or discourse approaches (how the story is told).
+
+::: {.box .worked}
+**Problem.** A researcher spends a full school year with a youth soccer club, documenting rituals, slang and norms about "toughness" and emotion. Another collects three young women's life stories and analyzes their turning points. Name each type.
+
+1. Extended immersion and a focus on the group's shared norms: **ethnography**.
+2. Stories as data, analyzed as whole stories with turning points: **narrative analysis**.
+
+**Answer:** ethnography; narrative analysis.
+:::
+
+## Critical qualitative research
+
+**Critical** research examines how power, privilege and oppression shape experience, and aims not only to understand but to **challenge and change**. It's an umbrella for feminist, critical race, queer, postcolonial and participatory action research. Its questions ask who has power, how it is reproduced, and whose interests are served.
+
+| Type | …plus | Typical product |
+|---|---|---|
+| Basic qualitative | nothing extra | patterns (categories, themes) |
+| Phenomenology | the essence of a lived experience | composite description of the essence |
+| Grounded theory | a substantive theory | a model of a process around a core category |
+| Ethnography | culture, through immersion | cultural description of a group |
+| Narrative analysis | stories | analysis of the structure and meaning of stories |
+| Critical | power, with an aim to change it | critique and action |
+
+::: {.box .worked}
+**Problem.** Students co-analyze district discipline referrals with a researcher to show how "defiance" referrals hide unmet mental health needs, then present recommendations to the school board. Which type, and how can you tell?
+
+1. The focus is **power** (how labels and policies shape outcomes for students).
+2. Participants share the research and the aim is **change** (presenting to the board).
+
+**Answer:** critical qualitative research, specifically participatory action research.
+:::
+
+::: {.box .sim}
+Sort six study proposals into their types and get feedback on each.
+
+<a class="simlink" href="../lessons/1-2-types.html#mainsim">Open the simulation: Match the study to its type →</a>
+:::
+
+## Choosing a type
+
+Choosing a type isn't about which sounds most impressive. It's about fit among three things: your **question**, the **product** you want, and what's **feasible**.
+
+- If your question asks what an experience is like for people who share it, consider phenomenology.
+- If it asks how a process works and no good theory explains it, consider grounded theory.
+- If it asks about a group's shared beliefs and practices, and you can spend extended time in the setting, consider ethnography.
+- If the data you need are stories people tell about their lives, consider narrative analysis.
+- If the core of your problem is injustice and you aim to change it, consider critical research.
+- If you want to understand how people interpret a phenomenon and none of those extra dimensions is essential, a basic study is often the honest choice.
+
+::: {.box .mistake}
+Don't label a study by the techniques it uses. Interviews and coding appear in almost every type. Label it by its purpose and its product.
+:::
+
+::: {.box .worked}
+**Problem.** For the Puentes question "How do first-generation Latinx 10th graders make sense of mental health and decide whether to seek help?", choose a type and rule out the closest alternative.
+
+1. The question is about meaning and a decision process across varied students.
+2. Phenomenology would narrow it to one shared lived experience; the question is broader.
+3. Grounded theory would require a theory-building goal and theoretical sampling; the immediate need is to understand students' meanings.
+
+**Answer:** a basic qualitative study. A grounded theory could follow once key concepts are known.
+:::
+
+::: {.box .remember}
+Ask "basic study, plus what?" The answer (nothing, essence, theory, culture, stories or power) tells you the type.
+:::
+
+::: {.box .yourturn}
+Choose a type for your own study, justify it, and revise your research question to fit.
+
+<a class="simlink" href="../lessons/1-2-types.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Qualitative research is a family of types that share a core: meaning, the researcher as instrument, inductive analysis, rich description.
+- The basic qualitative study is the most common type in applied fields; it seeks to understand how people interpret experiences.
+- Phenomenology adds the essence of an experience; grounded theory adds theory; ethnography adds culture; narrative analysis adds stories; critical research adds power and change.
+- Label a study by its purpose and product, not by its techniques.
+- Choose a type by fit among question, product and feasibility.
+
+**Read more.** Merriam (2009), Chapter 2, "Types of qualitative research"; Creswell, J. W., & Poth, C. N. (2018), *Qualitative inquiry and research design* (4th ed.).

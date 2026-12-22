@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What is qualitative research?</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'1.1', level:0, title:'What is qualitative research?',
+question:`Can a researcher's worldview change the question?`,
+intro:`<p>The district just launched a culturally responsive mental health literacy unit in 10th-grade health classes. Four researchers are asked to study it. Each one hears the same assignment and walks away with a completely different question.</p>
+<p>The difference isn't skill or method. It's what each of them believes reality is and how it can be known.</p>`,
+predict:{q:`will these four researchers end up asking basically the same question?`, options:[`Yes, the topic decides the question`,`No, their worldview decides the question`], answer:1,
+ go:`Match each researcher's statement to the philosophical orientation behind it.`,
+ reveal:`Same topic, four different questions. Your assumptions about reality (ontology) and knowledge (epistemology) come before method: they decide what counts as a good question and a good answer.`},
+lab:{type:'sort', intro:`Match each (fictional) researcher's statement to its orientation.`, buckets:['Positivist','Interpretive','Critical','Postmodern'], items:[
+ {t:`"I want to know whether students who finish the unit are 20% more likely to visit the counselor."`, b:'Positivist', why:`Measurement, prediction, a hypothesized effect: one measurable reality.`},
+ {t:`"I want to understand what 'being stressed' means to these students in their own words."`, b:'Interpretive', why:`Meaning as participants construct it.`},
+ {t:`"I want to expose how English-only counseling keeps immigrant families from care, and work with them to change it."`, b:'Critical', why:`Names power and inequity; aims at change.`},
+ {t:`"I want to take apart the label 'resilient' and show how it turns structural problems into individual traits."`, b:'Postmodern', why:`Deconstructs a category and the narrative it supports.`},
+ {t:`"I'll run a randomized trial with a validated stigma scale."`, b:'Positivist', why:`Experimental control and standardized measurement.`},
+ {t:`"I'll ask parents how they talk about nervios at home and what that says about when help is needed."`, b:'Interpretive', why:`A culturally situated meaning, from the insider's view.`}]},
+ideaTitle:`Four orientations, four defining characteristics`,
+idea:`<p>Every researcher holds assumptions about what reality is (<b>ontology</b>) and how we can know it (<b>epistemology</b>). Merriam describes four broad orientations:</p>
+<table class="cmp"><tr><th>Orientation</th><th>Reality is…</th><th>Research aims to…</th></tr>
+<tr><td><b>Positivist / post-positivist</b></td><td>single, external, measurable</td><td>predict, control, generalize</td></tr>
+<tr><td><b>Interpretive / constructivist</b></td><td>multiple, socially constructed</td><td>describe, understand, interpret</td></tr>
+<tr><td><b>Critical</b></td><td>shaped by power (race, class, gender, language)</td><td>critique, challenge, emancipate</td></tr>
+<tr><td><b>Postmodern / poststructural</b></td><td>multiple, partial, shifting truths</td><td>deconstruct, problematize</td></tr></table>
+<p>Most qualitative research in applied fields is <b>interpretive</b>: the researcher wants to understand how people interpret their experiences, construct their worlds, and attribute meaning to them. Across types, qualitative research shares four characteristics:</p>
+<ol class="steps">
+<li><b>A focus on meaning and understanding</b> from the participant's (emic) perspective.</li>
+<li><b>The researcher is the primary instrument</b> of data collection and analysis. That's an asset (responsive, adaptive, can clarify and probe) and a risk (biases). Subjectivity is identified and monitored, not eliminated.</li>
+<li><b>An inductive process:</b> concepts, categories and theories are built from the data rather than tested against them.</li>
+<li><b>Richly descriptive findings:</b> words, quotes, field notes and documents carry the evidence.</li></ol>
+<table class="cmp"><tr><th></th><th>Qualitative</th><th>Quantitative</th></tr>
+<tr><td>Goal</td><td>understand, describe, discover</td><td>predict, confirm, test</td></tr>
+<tr><td>Design</td><td>flexible, emergent</td><td>predetermined</td></tr>
+<tr><td>Sample</td><td>small, purposeful</td><td>large, random</td></tr>
+<tr><td>Analysis</td><td>inductive, constant comparison</td><td>deductive, statistical</td></tr>
+<tr><td>Findings</td><td>holistic, richly descriptive</td><td>precise, numerical</td></tr></table>`,
+terms:[[`Ontology`,`Assumptions about the nature of reality.`],[`Epistemology`,`Assumptions about how knowledge is produced and what counts as knowing.`],[`Emic / etic`,`The insider's view / the outsider's (researcher's) view.`],[`Inductive`,`Building concepts from data, rather than testing hypotheses deduced from theory.`]],
+doit:{title:`Your worldview and first research question`, intro:`<p>Good qualitative questions usually start with <b>How</b> or <b>What</b>, name a process or experience, and name who experiences it. Avoid yes/no and avoid presupposing a cause.</p>`,
+ fields:[
+ {key:'orientation', label:'Which orientation fits your study best?', options:['Interpretive / constructivist','Critical','Postmodern / poststructural','Not sure yet']},
+ {key:'assumptions', label:'Your assumptions (2–4 sentences)', hint:'What do you already believe about this topic, and which experiences shape that belief?', placeholder:'As a former school-based clinician, I expect that...'},
+ {key:'rq', label:'Your central research question', short:true, placeholder:'How do first-generation Latinx 10th graders make sense of...'}],
+ template:`<b>Orientation:</b> {{orientation}}<br><b>Research question:</b> <i>{{rq}}</i><br><br>Researcher assumptions: {{assumptions}}`,
+ model:`<b>Interpretive.</b> <i>How do first-generation Latinx 10th graders make sense of mental health and decide whether, when, and from whom to seek help?</i> A process ("make sense," "decide"), a clear group, no yes/no, no assumed cause.`},
+goals:[`Explain in plain language what qualitative research is and what kinds of questions it answers`,`Describe the four philosophical orientations and recognize them in real research statements`,`Name the four defining characteristics of qualitative research`,`Write a first qualitative research question`],
+book:[
+ {h:`Research as a way of knowing`, level:'basic', html:`<p>All research is a systematic way of finding things out. What makes research <i>qualitative</i> is the kind of thing it tries to find out. Quantitative research asks how much, how many, how often, and whether one variable predicts another. Qualitative research asks what something means to the people living it, how a process unfolds, and how people make sense of their worlds.</p>
+<p>Imagine two researchers walk into the same high school. The first hands out a survey: on a scale from 1 to 5, how comfortable would you be talking to a counselor? The second sits with a student for an hour and asks, "Tell me about the last time something felt really hard. What did you do?" Both are legitimate. They produce different knowledge. The survey tells you how comfort is distributed across hundreds of students. The conversation tells you <i>why</i> one student didn't go, in her own words, with the family history, the school routines and the feelings that shaped her decision.</p>
+<p>Qualitative research, then, is an umbrella term for approaches that seek to understand and explain the meaning of social phenomena with as little disruption of the natural setting as possible. Its data are usually words and images: interview transcripts, field notes from observation, documents, photographs. Its findings are usually descriptions, categories, themes and interpretive models rather than numbers.</p>`},
+ {h:`Where research begins: worldviews`, level:'basic', html:`<p>Before you choose a method, you already hold assumptions about two big questions: What is reality like? (<b>ontology</b>) And how can we know it? (<b>epistemology</b>). Most people never write these down, but they shape everything: which questions seem worth asking, what counts as evidence, and what a good answer looks like.</p>
+<p>Researchers' assumptions cluster into recognizable orientations. In the simulation below, four researchers react to the same assignment. Try to hear the worldview behind each statement.</p>`, sim:'main', simTitle:`Which worldview is speaking?`},
+ {idea:true},
+ {h:`Why the researcher is part of the method`, level:'core', html:`<p>In a survey, the questionnaire is the instrument. In qualitative research, <b>you</b> are. You decide what to ask next, what to notice in a classroom, which part of a transcript matters. That makes qualitative research responsive: you can follow an unexpected comment, clarify a confusing answer, notice a long pause. It also means your background, beliefs and position travel with you into every stage.</p>
+<p>The qualitative answer to this is not to pretend you can remove yourself. Instead you <b>identify and monitor</b> how you shape the study: you write down your assumptions before you begin, keep a journal of your reactions, check your interpretations against the data and with others, and tell readers who you are in relation to the topic. Later chapters (3.3 and 5.9) turn this into a set of practical strategies.</p>`},
+ {h:`From topic to qualitative question`, level:'core', html:`<p>Good qualitative questions share a recognizable shape. They usually begin with <b>How</b> or <b>What</b>; they name a process or an experience; they name who experiences it; and they avoid yes/no wording and assumed causes.</p>
+<table class="cmp"><tr><th>Weaker</th><th>Stronger</th><th>Why</th></tr>
+<tr><td>Does the unit reduce stigma?</td><td>How do students describe changes, if any, in how they think about mental health after the unit?</td><td>Removes yes/no and the assumed cause</td></tr>
+<tr><td>Why don't Latinx teens use counseling?</td><td>How do first-generation Latinx 10th graders decide whether, when and from whom to seek help?</td><td>Removes the deficit assumption; names a process</td></tr>
+<tr><td>What is stigma?</td><td>What does "being stressed" mean to students in families where they are the main English speaker?</td><td>Grounds the question in people and context</td></tr></table>
+<p>Notice that a qualitative question is often broad at first and sharpens as you learn more. That flexibility is a feature: qualitative design is <b>emergent</b>.</p>`},
+ {h:`Your first research question`, level:'core', doit:true}
+],
+summary:[`Qualitative research seeks to understand meaning, experience and process, usually through words and images in natural settings.`,`Researchers' assumptions about reality (ontology) and knowledge (epistemology) shape every choice; four broad orientations are positivist, interpretive, critical and postmodern.`,`Most applied qualitative research is interpretive: it seeks participants' meanings.`,`Four defining characteristics: focus on meaning, the researcher as instrument, inductive analysis, and richly descriptive findings.`,`Good qualitative questions begin with How or What, name a process or experience and a group, and avoid yes/no and assumed causes.`],
+seminar:{
+ debates:[
+ {title:`Crotty's four elements: the scaffold of a study`, text:`Crotty (1998) separates four levels that students often blur. Each informs the next, and readers look for alignment ("methodological congruence") across them.`,
+  positions:[[`Epistemology`,`The theory of knowledge embedded in your perspective: objectivism, constructionism, subjectivism.`],[`Theoretical perspective`,`The philosophical stance behind the methodology: post-positivism, interpretivism (symbolic interactionism, phenomenology, hermeneutics), critical inquiry, feminism, postmodernism.`],[`Methodology`,`The strategy or plan of action: ethnography, grounded theory, phenomenological research, narrative inquiry, action research.`],[`Methods`,`The techniques: interviews, observation, document analysis, focus groups.`]],
+  take:`State your study at all four levels in one sentence each. Notice that "interviews" (a method) cannot be your methodology, and "qualitative" is not an epistemology.`},
+ {title:`Constructivism vs. constructionism`, text:`Often used interchangeably, but many methodologists distinguish them.`,
+  positions:[[`Constructivism`,`Emphasizes the individual mind's meaning-making (roots in Piaget, Kelly; in methodology, Lincoln and Guba's naturalistic inquiry).`],[`Social constructionism`,`Emphasizes meaning generated in social interaction, language and culture (Berger and Luckmann; Gergen). Crotty argues all meaningful reality is socially constructed.`]],
+  take:`For research on youth help-seeking shaped by family and community discourse, social constructionism often fits better; say which you mean and why.`},
+ {title:`Paradigm "wars" and commensurability`, text:`Guba and Lincoln's (1994) paradigm table compared positivism, post-positivism, critical theory and constructivism on ontology, epistemology and methodology, later adding axiology (the role of values) and participatory paradigms.`,
+  positions:[[`Incommensurability`,`Paradigms rest on incompatible assumptions, so they can't be mixed coherently.`],[`Pragmatism`,`Choose what works for the question; the paradigm debate is less important than fit (Morgan; common in mixed methods).`],[`Dialectical stance`,`Hold multiple paradigms in deliberate tension and learn from the friction (Greene).`]],
+  take:`If you plan mixed methods (Chapter 5.11), you will be asked which of these you hold.`}],
+ readings:[`Crotty, M. (1998). <i>The foundations of social research: Meaning and perspective in the research process</i>. Sage.`,`Guba, E. G., & Lincoln, Y. S. (1994). Competing paradigms in qualitative research. In N. K. Denzin & Y. S. Lincoln (Eds.), <i>Handbook of qualitative research</i> (pp. 105–117). Sage.`,`Carter, S. M., & Little, M. (2007). Justifying knowledge, justifying method, taking action: Epistemologies, methodologies, and methods in qualitative research. <i>Qualitative Health Research, 17</i>(10), 1316–1328.`,`Denzin, N. K., & Lincoln, Y. S. (Eds.). (2018). <i>The SAGE handbook of qualitative research</i> (5th ed.). Sage.`,`Ponterotto, J. G. (2005). Qualitative research in counseling psychology: A primer on research paradigms and philosophy of science. <i>Journal of Counseling Psychology, 52</i>(2), 126–136.`]
+},
+practice:[
+ {q:`"What proportion of 10th graders know the crisis text line number?" is best answered with…`, o:['Qualitative research','Quantitative research'], a:1, w:`"What proportion" asks how many: a count across a representative sample.`},
+ {q:`"How do students decide whom to tell first when they feel overwhelmed?" is best answered with…`, o:['Qualitative research','Quantitative research'], a:0, w:`A process question about meaning and decision-making from the student's view.`},
+ {q:`"Is stigma score correlated with GPA?" is best answered with…`, o:['Qualitative research','Quantitative research'], a:1, w:`Two measured variables and a statistical relationship.`},
+ {q:`"What does 'asking for help' mean in families where the teen is the main English speaker?" is best answered with…`, o:['Qualitative research','Quantitative research'], a:0, w:`Meaning, in context, from insiders.`},
+ {q:`Which is a characteristic of qualitative research?`, o:['Large random samples','The researcher as primary instrument','Hypothesis testing'], a:1, w:`The human instrument collects and analyzes the data.`},
+ {q:`A study aims to "empower families to change district interpretation policy." Its orientation is most likely…`, o:['Interpretive','Critical','Positivist'], a:1, w:`Change and emancipation are critical aims.`},
+ {q:`Which research question is weakest for a qualitative study?`, o:[`How do counselors describe work with immigrant families?`,`Does the literacy unit reduce stigma?`,`What is it like to interpret for a parent in therapy?`], a:1, w:`Yes/no and causal. Reframe: "How do students describe changes, if any, in how they think about mental health after the unit?"`}],
+quiz:[
+ {q:`A colleague says your study is biased because you are the instrument. The best qualitative response is to…`, o:[`Add a second coder so subjectivity is removed`,`Name your assumptions and show how you monitored their effect`,`Switch to a survey`], a:1, w:`Subjectivity is identified and monitored, not eliminated. This returns as reflexivity in Chapter 3.3.`},
+ {q:`"Inductive" in qualitative research means…`, o:[`Findings emerge from the data`,`Hypotheses are tested`,`The sample is random`], a:0, w:`You build categories and concepts from the data.`},
+ {q:`Which orientation is most common in applied-field qualitative research?`, o:['Positivist','Interpretive','Postmodern'], a:1, w:`Understanding meaning from the participant's view is the core of most applied qualitative work.`}],
+defend:[
+ {q:`Why is your study qualitative rather than a survey?`, a:`My question asks how students make sense of help-seeking and how they decide, which is about meaning and process. That can't be specified in advance as items on a scale; I need participants' own words, follow-up questions, and context. A survey could tell me how many students seek help, but not how they understand it.`},
+ {q:`How can findings from 15 students be meaningful?`, a:`The goal is depth of understanding, not statistical generalization. A purposeful sample of information-rich cases lets me describe the phenomenon richly; readers judge whether it transfers to their setting through thick description (Chapter 3.3).`},
+ {q:`What is your epistemological stance, and how does it show up in your design?`, a:`Constructivist: I assume meaning is constructed by participants in interaction with their world, so I use open-ended interviews, attend to their language (in vivo codes), check interpretations with them (member checks), and treat my own perspective as part of the analysis to be monitored.`}],
+read:`Merriam (2009), Chapter 1: "What is qualitative research?" — the philosophical perspectives table and the section on defining characteristics.`,
+next:['1.2 Types of qualitative research','1-2-types.html']
+});
+</script>
+</body></html>

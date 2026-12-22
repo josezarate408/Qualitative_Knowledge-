@@ -1,0 +1,129 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+seg <- read.csv("puentes_segments.csv"); stu <- read.csv("puentes_students.csv")
+```
+
+What does a methodology section need to say, and how do you make it persuasive rather than just descriptive?
+
+Across this book you've made a dozen design decisions: orientation, type, case, sample, interview guide, observation stance, documents, analysis, rigor and ethics. A methodology section isn't a list of those decisions. It's an argument that each one fits the purpose.
+
+This chapter walks through the parts of a qualitative methodology section, following the template in Merriam's appendix, with a worked example of each part from the Puentes study.
+
+## A methods section is an argument
+
+A methodology section tells readers what you did. A good one also tells them **why** each choice was right for your question. Readers use it to decide how much to trust your findings, and other researchers use it to learn from your design.
+
+Think of it as a chain: *because my question is X, I chose design Y; because of Y, I sampled Z…* Every link should hold. Write it in the future tense in a proposal and the past tense in a final report.
+
+```{r chain, hide=TRUE, fig.height=2.6, fig.cap="The parts of a methodology section, each justified by the one before."}
+flow(c("Design & rationale", "Sample", "Data collection", "Analysis", "Trustworthiness", "Researcher position"), fills = c(blue, orange, green, purple, red, grey), w = 12, size = 4)
+```
+
+::: {.box .mistake}
+The most common weakness is description without justification: "Eighteen students were interviewed." Why 18? Why these students? Why interviews? Each choice needs its reason.
+:::
+
+## Design and rationale
+
+State the type of qualitative study and why it fits the purpose, and your philosophical orientation.
+
+::: {.box .worked}
+**Problem.** Write the design paragraph for Puentes.
+
+1. Name the design: a basic qualitative study.
+2. Name the orientation: interpretive (constructivist).
+3. Justify: the purpose is to understand how students make meaning of help-seeking, a question about meaning and process.
+4. Rule out the closest alternative briefly.
+
+**Answer:** "This basic qualitative study, grounded in an interpretive orientation, sought to understand how first-generation Latinx 10th graders make sense of mental health and help-seeking. A basic design fits a purpose centered on participants' meanings and decision processes; phenomenology was considered but would have narrowed the focus to a single shared experience."
+:::
+
+## Sample
+
+Describe the selection criteria, strategy and size, and how participants were recruited; then describe the participants. A short summary table is common, and R can produce one directly from the data.
+
+```{r sampletab}
+stu %>% count(home_language)
+stu %>% count(used_counseling)
+table(stu$gender)
+```
+
+::: {.box .worked}
+**Problem.** Write the sample paragraph using the summary above.
+
+1. **Criteria and strategy:** first-generation 10th graders at Lincoln High who completed the unit; maximum variation on gender, home language and counseling use.
+2. **Size and rationale:** 18 students, with new codes stopping after about seven interviews (Chapter 1.5).
+3. **Recruitment:** flyers in Spanish and English, presentations by someone other than students' teachers, parental permission and student assent.
+4. **Description:** report gender, home language and counseling use from the table.
+
+**Answer:** "Eighteen first-generation 10th graders (9 girls, 9 boys) were selected through maximum variation sampling… Code saturation was reached by the seventh interview; the remaining interviews deepened understanding of existing codes."
+:::
+
+## Data collection
+
+Describe each data source: the interview guide (and where it appears in an appendix), interview length and language, recording and transcription, observations (where, when, how often, your stance), documents, and any pilot.
+
+::: {.box .worked}
+**Problem.** Write the data collection paragraph.
+
+1. **Interviews:** semistructured, 45–70 minutes, in the student's preferred language, audio-recorded, transcribed verbatim with language switches preserved; guide piloted with two students.
+2. **Observation:** 12 lunchtime observations of the wellness center as observer-as-participant, with same-day field notes.
+3. **Documents:** district flyer (both languages), curriculum, board minutes.
+
+**Answer:** three sources described concretely, each with its rationale (interviews for meaning, observation for behavior in context, documents for institutional framing).
+:::
+
+## Data analysis
+
+Name the approach and describe the specific steps. "Data were analyzed thematically" isn't enough.
+
+::: {.box .worked}
+**Problem.** Write the analysis paragraph.
+
+1. Analysis began after the first interview and continued throughout.
+2. Open coding with in vivo codes; constant comparison grouped codes into categories (here, 30 codes into 5 categories).
+3. Categories were checked against Merriam's criteria and linked into a model using a case-by-category matrix and analytic memos.
+4. Software and tools: name what you used.
+
+**Answer:** "Analysis was concurrent with data collection. Transcripts were open-coded, retaining students' language as in vivo codes; constant comparison grouped 30 codes into five categories, which were refined against Merriam's (2009) criteria and linked through a case-by-category matrix and analytic memos."
+:::
+
+## Trustworthiness and researcher position
+
+Name the strategies you used for credibility, consistency and transferability (Chapter 3.3), and describe your position and how you monitored it (Chapter 5.9). Include ethics and, where relevant, translation decisions and limitations.
+
+::: {.box .worked}
+**Problem.** Write the trustworthiness and position paragraph.
+
+1. **Credibility:** triangulation across interviews, observation and documents; member reflections with six students; negative-case analysis.
+2. **Consistency:** an audit trail of reflections, codebook versions and decisions.
+3. **Transferability:** thick description and maximum variation.
+4. **Position:** a bilingual former school counselor; reflexive journal; a peer reviewer without a clinical background.
+
+**Answer:** concrete strategies, each named and briefly described, followed by a short, specific positionality statement.
+:::
+
+::: {.box .sim}
+Sort sentences into the parts of a methodology section.
+
+<a class="simlink" href="../lessons/4-2-methods-section.html#mainsim">Open the simulation: Building the chapter →</a>
+:::
+
+::: {.box .remember}
+Every sentence that states a choice should also say why.
+:::
+
+::: {.box .yourturn}
+The exercise assembles a draft methodology section from everything you wrote in earlier chapters. Add your analysis steps, translation decisions and limitations.
+
+<a class="simlink" href="../lessons/4-2-methods-section.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- A methodology section describes and justifies the design, sample, data collection, analysis, trustworthiness, researcher position and ethics.
+- Every choice is linked to the purpose; description without justification is the most common weakness.
+- Describe participants concretely, and name specific analytic steps and trustworthiness strategies.
+- Use future tense in a proposal and past tense in a report.
+
+**Read more.** Merriam (2009), Appendix, "The methodology section of a qualitative research study"; Levitt, H. M., et al. (2018), *American Psychologist, 73*(1), 26–46 (JARS-Qual).

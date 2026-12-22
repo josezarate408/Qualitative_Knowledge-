@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grounded theory: three schools</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'5.4', level:4, title:'Grounded theory: three schools',
+question:`Which grounded theory are you doing?`,
+intro:`<p>Two studies both say "grounded theory." One uses a coding paradigm of conditions, actions/interactions and consequences, and reviews the literature early. The other insists on emergence, avoids the literature until late, and calls the first one "forcing." A third positions the researcher as co-constructing the theory with participants.</p>
+<p>All three are grounded theory. They're different schools with different epistemologies, and readers will want to know which one you follow.</p>`,
+predict:{q:`is "grounded theory" one unified method?`, options:[`Yes, from Glaser and Strauss (1967)`,`No, it split into distinct schools`], answer:1,
+ go:`Attribute each statement to the grounded theory school that would make it.`,
+ reveal:`After 1967, grounded theory divided into Glaser's classic (emergence), Strauss and Corbin's systematic (procedures and a coding paradigm), and Charmaz's constructivist (co-construction) versions. The school you choose changes your use of literature, coding procedures, and what you claim your theory is.`},
+lab:{type:'sort', intro:`Which school is speaking?`, buckets:['Classic (Glaser)','Straussian (Strauss & Corbin)','Constructivist (Charmaz)'], items:[
+ {t:`"Theory emerges from the data if you don't force it; all is data."`, b:'Classic (Glaser)', why:`Emergence and "all is data" are Glaser's signatures.`},
+ {t:`"Use the coding paradigm: conditions, actions/interactions and consequences, to relate categories in axial coding."`, b:'Straussian (Strauss & Corbin)', why:`The paradigm model and axial coding are associated with Strauss and Corbin.`},
+ {t:`"The theory is an interpretive portrayal co-constructed by researcher and participants, not a discovery of objective reality."`, b:'Constructivist (Charmaz)', why:`Constructivist epistemology.`},
+ {t:`"Avoid reading the substantive literature before analysis to prevent preconceptions."`, b:'Classic (Glaser)', why:`Glaser's strong position on delaying the literature.`},
+ {t:`"Code with gerunds to stay close to action and process: 'protecting family,' 'testing disclosure.'"`, b:'Constructivist (Charmaz)', why:`Charmaz recommends initial line-by-line coding with gerunds.`},
+ {t:`"Detailed procedures, such as the conditional/consequential matrix, help novices achieve rigor."`, b:'Straussian (Strauss & Corbin)', why:`Systematic procedures are the Straussian approach.`},
+ {t:`"Theoretical coding families, like the Six Cs, help integrate categories around a core variable."`, b:'Classic (Glaser)', why:`Glaser's theoretical codes (1978).`}]},
+ideaTitle:`Shared core, divergent schools`,
+idea:`<p>All grounded theory shares a core: simultaneous data collection and analysis; constant comparison; <b>theoretical sampling</b> (sampling for concepts, not people); <b>memo writing</b> throughout; theoretical sensitivity; and building toward an integrated theory around a <b>core category</b>, with saturation defined as theoretical saturation of categories.</p>
+<table class="cmp"><tr><th></th><th>Classic (Glaser)</th><th>Straussian (Strauss & Corbin)</th><th>Constructivist (Charmaz)</th></tr>
+<tr><td>Epistemology</td><td>Critical realist / post-positivist leaning; theory "emerges"</td><td>Pragmatist / interpretive (later editions more constructivist)</td><td>Constructivist: theory is co-constructed</td></tr>
+<tr><td>Coding</td><td>Substantive (open, selective) and theoretical coding</td><td>Open, axial, selective; paradigm model; conditional/consequential matrix</td><td>Initial (gerunds, line-by-line), focused, axial optional, theoretical</td></tr>
+<tr><td>Literature</td><td>Delay; read only once the theory is emerging</td><td>Can inform; technical and non-technical literature</td><td>Reflexive use; literature review often written later</td></tr>
+<tr><td>Researcher</td><td>Neutral, open</td><td>Systematic analyst</td><td>Reflexive co-constructor; positionality central</td></tr>
+<tr><td>Product</td><td>Theory explaining how participants resolve their main concern</td><td>Theory explaining a phenomenon with conditions and consequences</td><td>Interpretive theory; plausible, useful, situated</td></tr></table>
+<p>Glaser (1992) criticized Strauss and Corbin's procedures as "forcing" data into preconceived frames. Charmaz built on both but repositioned grounded theory within constructivism and emphasized reflexivity and attention to power. Later developments include Clarke's <b>situational analysis</b>, which maps human and nonhuman elements, discourses and power in the situation (postmodern turn), and Thornberg's <b>informed grounded theory</b>.</p>
+<h3>Memos</h3><p>Memos are where grounded theory happens: they define categories, record comparisons, explore relationships, raise questions for theoretical sampling, and are sorted to build the theory's structure.</p>`,
+terms:[[`Theoretical sampling`,`Choosing the next data to develop properties of emerging categories.`],[`Core category`,`The central concept that integrates the theory.`],[`Theoretical saturation`,`Categories are fully developed; new data add no new properties.`],[`Theoretical sensitivity`,`The ability to recognize what is significant in data and give it meaning.`],[`Situational analysis`,`Clarke's postmodern extension using situational, social worlds/arenas and positional maps.`]],
+goals:[`Explain the shared core of grounded theory`,`Distinguish classic, Straussian and constructivist grounded theory`,`Write a memo and a theoretical sampling plan`],
+book:[
+ {h:`Building theory from the ground up`, level:'basic', html:`<p>In 1967, Barney Glaser and Anselm Strauss argued that sociologists spent too much time testing grand theories and too little generating new ones from data. Their alternative, <b>grounded theory</b>, builds an explanation of a social process directly from what people say and do. You collect a little data, analyze it, let the analysis tell you what data to collect next, and keep comparing until you have a theory that fits.</p>`},
+ {h:`Three schools`, level:'basic', html:`<p>Grounded theory later divided into schools. Attribute each statement to the school that would make it.</p>`, sim:'main', simTitle:`Which school is speaking?`},
+ {idea:true},
+ {h:`Writing a grounded theory memo`, level:'core', doit:true}
+],
+summary:[`Grounded theory builds theory from data through constant comparison, theoretical sampling and memos, toward a core category.`,`Classic (Glaser), Straussian (Strauss & Corbin) and constructivist (Charmaz) schools differ in epistemology, coding and use of literature.`,`Theoretical saturation means categories are fully developed, not just that topics repeat.`],
+seminar:{
+ debates:[
+ {title:`"Emergence vs. forcing" (Glaser, 1992)`, positions:[[`Glaser`,`Preconceived procedures and paradigms force data; trust emergence.`],[`Strauss & Corbin`,`Procedures are tools to help analysts think systematically, not straitjackets.`],[`Charmaz`,`Neither emergence nor procedures escapes interpretation; acknowledge co-construction.`]],
+  take:`If you choose constructivist grounded theory, you can't claim your theory "emerged"; say it was constructed through your interactions with participants and data.`},
+ {title:`Can grounded theory be done on a short timeline?`, text:`True theoretical sampling requires iterative access to new participants or sites. Many studies claim GT but sample once, in advance. Readers may ask how your sampling was theoretical rather than purposive.`}],
+ readings:[`Glaser, B. G., & Strauss, A. L. (1967). <i>The discovery of grounded theory: Strategies for qualitative research</i>. Aldine.`,`Glaser, B. G. (1978). <i>Theoretical sensitivity</i>. Sociology Press.`,`Glaser, B. G. (1992). <i>Basics of grounded theory analysis: Emergence vs. forcing</i>. Sociology Press.`,`Corbin, J., & Strauss, A. (2015). <i>Basics of qualitative research: Techniques and procedures for developing grounded theory</i> (4th ed.). Sage.`,`Charmaz, K. (2014). <i>Constructing grounded theory</i> (2nd ed.). Sage.`,`Clarke, A. E., Friese, C., & Washburn, R. S. (2018). <i>Situational analysis: Grounded theory after the interpretive turn</i> (2nd ed.). Sage.`,`Bryant, A., & Charmaz, K. (Eds.). (2019). <i>The SAGE handbook of current developments in grounded theory</i>. Sage.`]},
+doit:{title:`Write a grounded theory memo and a theoretical sampling plan`, intro:`<p>Use the Itzel interview from Chapter 3.1 or your own data.</p>`,
+ fields:[
+ {key:'gt_codes', label:'Initial codes as gerunds (5–8)', rows:3, placeholder:'protecting mom from worry; handling it alone; testing disclosure through the class; ...'},
+ {key:'gt_memo', label:'Memo on one emerging category: definition, properties, conditions under which it varies, and questions it raises', rows:7},
+ {key:'gt_tsample', label:'Theoretical sampling: whom or what would you sample next, and which property would that develop?', rows:3}],
+ template:`<b>Initial codes:</b> {{gt_codes}}<br><br><b>Memo:</b><br>{{gt_memo}}<br><br><b>Next theoretical sample:</b> {{gt_tsample}}`,
+ model:`<b>Category: "Testing the waters."</b> Students disclose indirectly (talking about the class, a friend, a TV character) to gauge a parent's response before disclosing their own distress. Properties: directness (third-person to first-person), audience (mother, tía, sibling), stakes (perceived burden on parent). Varies with parents' own experiences (Itzel's grandmother "used to get like that") and with available culturally familiar language. Questions: Do students who never test the waters seek help through school instead? Does a parent's response predict the next step? <b>Theoretical sampling:</b> interview students whose indirect disclosure met a negative response, and a few parents, to develop the "response" property.`},
+practice:[
+ {q:`"All is data" is a principle of…`, o:['Glaser','Charmaz','Strauss & Corbin'], a:0, w:`Glaser's classic GT.`},
+ {q:`The conditional/consequential matrix belongs to…`, o:['Strauss & Corbin','Glaser','Clarke'], a:0, w:`A Straussian tool.`},
+ {q:`Situational maps, social worlds/arenas maps and positional maps belong to…`, o:['Situational analysis (Clarke)','IPA','Classic GT'], a:0, w:`Clarke's postmodern extension.`},
+ {q:`You sample your next participant to develop the property "parent's response." This is…`, o:['Theoretical sampling','Snowball sampling','Convenience'], a:0, w:`Sampling for concepts.`},
+ {q:`Glaser's critique of Strauss and Corbin is summarized as…`, o:['Emergence vs. forcing','Insider vs. outsider','Etic vs. emic'], a:0, w:`Glaser (1992).`},
+ {q:`Which school most explicitly foregrounds researcher reflexivity and co-construction?`, o:['Constructivist (Charmaz)','Classic','Straussian'], a:0, w:`Charmaz.`}],
+quiz:[
+ {q:`Theoretical saturation means…`, o:[`No new topics are mentioned`,`Categories are fully developed in properties and dimensions`,`Twelve interviews have been done`], a:1, w:`Saturation of categories, not of data.`},
+ {q:`Memos in grounded theory are…`, o:[`Optional notes`,`The main site of analytic and theoretical development`,`Field notes`], a:1, w:`Write them throughout and sort them to build the theory.`},
+ {q:`A study samples all 20 participants in advance by criteria and never adjusts. Claiming GT is…`, o:['Fully justified','Questionable: theoretical sampling is missing'], a:1, w:`Theoretical sampling is a core GT feature.`}],
+defend:[
+ {q:`Why constructivist grounded theory rather than Strauss and Corbin?`, a:`My epistemology is constructionist: the theory is my interpretation, built through interaction with students and shaped by my position. Charmaz's approach makes that explicit and attends to power and context, while still providing systematic procedures (initial, focused and theoretical coding; theoretical sampling; memos).`},
+ {q:`What was your core category, and how did you arrive at it?`, a:`Through focused coding and memo sorting, "negotiating loyalty" accounted for the most variation and linked the other categories (concealment, testing the waters, bridge adults, institutional visibility). I checked it against negative cases and theoretically sampled to develop its properties.`},
+ {q:`How is your theory "grounded" if you read the literature first?`, a:`I used the literature reflexively (informed grounded theory): it gave me sensitizing concepts, but I coded inductively first, memoed where data contradicted the literature, and brought the literature back in abductively to situate the theory.`}],
+read:`Merriam (2009), Chapters 2 and 8, introduce grounded theory; to go deeper, read Charmaz (2014) chapters 1–7 and Corbin & Strauss (2015).`,
+next:['5.5 Phenomenology: descriptive, hermeneutic, IPA','5-5-phenomenology.html']
+});
+</script>
+</body></html>

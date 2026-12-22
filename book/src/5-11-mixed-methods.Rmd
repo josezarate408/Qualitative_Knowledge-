@@ -1,0 +1,146 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+seg <- read.csv("puentes_segments.csv"); stu <- read.csv("puentes_students.csv")
+```
+
+If a study reports survey results in one chapter and interview themes in another, is it mixed methods?
+
+In the Puentes district, a trial showed that the literacy unit lowered students' stigma scores, but actual help-seeking barely changed. The numbers can't say why. You propose interviewing students afterward. Collecting both kinds of data isn't enough, though. Mixed methods research requires **integration**: the qualitative and quantitative strands have to inform each other.
+
+This chapter introduces the core mixed methods designs, explains integration at the design, methods and interpretation levels, and shows how to build a joint display, using the Puentes data in R.
+
+## When numbers need words
+
+**Mixed methods research** deliberately combines qualitative and quantitative strands in one study so that each informs the other. It's useful when one kind of evidence leaves a question the other can answer: numbers show *whether* stigma fell; interviews show *what that meant* and why it didn't lead to action.
+
+::: {.box .worked}
+**Problem.** Is each study mixed methods? (a) A survey and interviews, reported separately, never compared. (b) A survey whose results determine which students are interviewed, with findings combined in the discussion.
+
+1. (a) Two kinds of data, no integration: **multimethod**, not mixed methods.
+2. (b) Results of one strand shape the other, and findings are combined: **mixed methods**.
+
+**Answer:** (b). Integration is the defining feature.
+:::
+
+## Core designs
+
+Creswell and Plano Clark (2018) describe three core designs.
+
+| Design | Sequence | Purpose |
+|---|---|---|
+| **Convergent** | QUAN and QUAL at the same time | compare or merge for a more complete picture |
+| **Explanatory sequential** | QUAN, then qual | explain quantitative results |
+| **Exploratory sequential** | QUAL, then quan | explore first, then build an instrument, intervention or test |
+
+These can be embedded in complex designs: experiments with qualitative process evaluations, case studies, participatory and evaluation designs.
+
+```{r designs, hide=TRUE, fig.height=2.6, fig.cap="An explanatory sequential design: quantitative results decide whom the qualitative strand studies."}
+flow(c("QUAN: trial", "Connect: choose cases", "QUAL: interviews", "Integrate: joint display"), fills = c(blue, grey, orange, green))
+```
+
+::: {.box .worked}
+**Problem.** Name the design: (a) interviews with students first, then a culturally grounded help-seeking scale is built and tested; (b) surveys and interviews in the same semester, then compared.
+
+1. (a) qualitative first, to build a measure: **exploratory sequential**.
+2. (b) parallel strands, merged: **convergent**.
+
+**Answer:** exploratory sequential; convergent.
+:::
+
+::: {.box .sim}
+Identify the mixed methods design in five scenarios.
+
+<a class="simlink" href="../lessons/5-11-mixed-methods.html#mainsim">Open the simulation: Which mixed methods design? →</a>
+:::
+
+## Integration
+
+Fetters, Curry and Creswell (2013) describe integration at three levels.
+
+- **Design level:** the design type itself.
+- **Methods level:** **connecting** (one strand's results determine the other's sample), **building** (one strand informs the other's data collection), **merging** (bringing both together for analysis) and **embedding**.
+- **Interpretation and reporting level:** narrative weaving, data transformation, and **joint displays**, leading to **meta-inferences**: conclusions that draw on both strands. Assess the **fit** between strands: confirmation, expansion or discordance.
+
+Discordance isn't failure. A mismatch between stigma scores and interview accounts is often the most interesting finding.
+
+## A joint display in R
+
+The Puentes students file includes each student's stigma score before and after the unit and whether they sought help; the segments file holds their coded interviews. First, the quantitative picture:
+
+```{r quant}
+stu$change <- stu$stigma_post - stu$stigma_pre
+stu %>% group_by(sought_help) %>% summarise(students = n(), mean_change = round(mean(change), 2))
+```
+
+Stigma fell for nearly everyone, whether or not they sought help. Now merge in the qualitative strand: what share of each group's students mentioned each category?
+
+```{r joint}
+joint <- seg %>% distinct(id, category) %>% left_join(stu, by = "id") %>%
+  count(sought_help, category) %>% left_join(count(stu, sought_help, name = "group_n"), by = "sought_help") %>%
+  mutate(pct = round(100 * n / group_n)) %>% select(category, sought_help, pct) %>%
+  pivot_wider(names_from = sought_help, values_from = pct, names_prefix = "% sought help: ")
+joint
+```
+
+```{r jointfig, fig.height=3.8, fig.cap="Joint display: share of students mentioning each category, by whether they sought help."}
+seg %>% distinct(id, category) %>% left_join(stu, by = "id") %>% count(sought_help, category) %>%
+  left_join(count(stu, sought_help, name = "group_n"), by = "sought_help") %>% mutate(pct = 100 * n / group_n) %>%
+  ggplot(aes(pct, reorder(category, pct), fill = sought_help)) + geom_col(position = "dodge") +
+  scale_fill_manual(values = c(no = grey, yes = blue), name = "Sought help") + labs(x = "% of students mentioning", y = NULL)
+```
+
+::: {.box .worked}
+**Problem.** Read the quantitative summary and the joint display together. Write one meta-inference and assess the fit.
+
+1. **Quantitative:** stigma fell in both groups, so lower stigma alone doesn't explain who sought help.
+2. **Qualitative:** in the joint display, "Bridge adults" is the one category mentioned by more of the students who sought help (89%) than of those who didn't (78%); the barrier categories are, if anything, mentioned slightly less by help-seekers.
+3. **Meta-inference:** "Lower stigma was common to students who did and didn't seek help; what distinguished those who sought help was a trusted bridge adult."
+4. **Fit:** **expansion** and partial **discordance**: the curriculum changed attitudes, but behavior depended on relationships the trial didn't measure.
+
+**Answer:** a conclusion neither strand could reach alone, with the fit stated explicitly.
+:::
+
+::: {.box .mistake}
+With 18 students, percentages in a joint display describe this sample; they aren't population estimates. The point of the display is to guide interpretation, which then returns to the interview data.
+:::
+
+## Paradigms in mixed methods
+
+Combining a constructionist qualitative strand with a trial raises the question of paradigm.
+
+- **Pragmatism:** choose what works for the question (Johnson & Onwuegbuzie, 2004).
+- **Dialectical pluralism:** engage multiple paradigms in respectful dialogue (Greene, 2007).
+- **Transformative:** social justice as the organizing commitment (Mertens, 2007).
+- **Critical realism:** a real world exists, known fallibly (Maxwell).
+
+Critics note that in many mixed methods studies the qualitative strand is a thin add-on that illustrates numbers. Strong designs give it its own rigorous methodology and let it challenge quantitative conclusions.
+
+::: {.box .worked}
+**Problem.** A reviewer asks how you reconcile constructionist interviews with a randomized trial. Answer.
+
+1. Name the stance: dialectical pluralism.
+2. Each strand follows its own paradigm and rigor criteria.
+3. Integration happens through dialogue between strands, with discordance treated as informative.
+
+**Answer:** "I adopt dialectical pluralism: each strand is conducted within its own paradigm, and the joint display brings them into dialogue, treating discordance as a finding."
+:::
+
+::: {.box .remember}
+Mixed methods means integration: connecting, building or merging strands, and drawing meta-inferences in a joint display.
+:::
+
+::: {.box .yourturn}
+Design an explanatory sequential follow-up to the trial and build your own joint display.
+
+<a class="simlink" href="../lessons/5-11-mixed-methods.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Mixed methods requires integration, not just two kinds of data.
+- Core designs are convergent, explanatory sequential and exploratory sequential.
+- Integration occurs at the design, methods (connecting, building, merging, embedding) and interpretation levels.
+- Joint displays place both strands side by side to support meta-inferences; assess fit as confirmation, expansion or discordance.
+- Paradigm stances include pragmatism, dialectical pluralism, the transformative paradigm and critical realism.
+
+**Read more.** Creswell, J. W., & Plano Clark, V. L. (2018), *Designing and conducting mixed methods research* (3rd ed.); Fetters, M. D., Curry, L. A., & Creswell, J. W. (2013), *Health Services Research, 48*(6 Pt 2), 2134–2156; Guetterman, T. C., Fetters, M. D., & Creswell, J. W. (2015), *Annals of Family Medicine, 13*(6), 554–561.

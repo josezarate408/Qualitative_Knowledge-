@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your methodology section</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'4.2', level:3, title:'Your methodology section',
+question:`Can you justify every choice?`,
+intro:`<p>You've made a dozen design decisions in this course: orientation, type, case, sample, interview guide, observation stance, documents, analysis, rigor, ethics. A methodology section isn't a list of those decisions. It's an argument that each one fits the purpose.</p>
+<p>This module assembles a draft from everything you wrote in earlier modules.</p>`,
+predict:{q:`what does a strong methodology section do beyond describing procedures?`, options:[`Nothing more is needed`,`Justifies each choice by linking it to the purpose`], answer:1,
+ go:`Sort each sentence into the subsection of a qualitative methodology section where it belongs.`,
+ reveal:`A qualitative methods section typically moves from design and rationale, to sample, data collection, analysis, trustworthiness, and the researcher's position, with a justification at each step.`},
+lab:{type:'sort', intro:`Where does each sentence belong?`, buckets:['Design & rationale','Sample','Data collection','Data analysis','Trustworthiness','Researcher position'], items:[
+ {t:`A basic qualitative design was chosen because the purpose was to understand how students make meaning of help-seeking.`, b:'Design & rationale', why:`Design justified by purpose.`},
+ {t:`Eighteen students were selected through maximum variation sampling using three criteria.`, b:'Sample', why:`Who, how many, how selected.`},
+ {t:`Semistructured interviews of 45–70 minutes were conducted in the student's preferred language.`, b:'Data collection', why:`Methods of gathering data.`},
+ {t:`Transcripts were coded inductively using the constant comparative method.`, b:'Data analysis', why:`How data became findings.`},
+ {t:`Tentative categories were shared with six participants for member checks.`, b:'Trustworthiness', why:`A credibility strategy.`},
+ {t:`As a bilingual former school clinician, I brought assumptions about stigma that I monitored through a reflexive journal.`, b:'Researcher position', why:`Positionality and its management.`}]},
+ideaTitle:`Anatomy of a qualitative methodology section`,
+idea:`<p>Merriam's appendix offers a template graduate students can follow. In outline:</p>
+<ol class="steps">
+<li><b>Design and rationale:</b> the type of qualitative research and why it fits the purpose; the philosophical orientation.</li>
+<li><b>Sample selection:</b> criteria, strategy, and how participants (and any case or site) were chosen; a description of participants.</li>
+<li><b>Data collection:</b> interviews (guide, length, language, recording), observations, documents and online data, and any pilot study.</li>
+<li><b>Data analysis:</b> the specific approach, steps, and tools.</li>
+<li><b>Validity and reliability (trustworthiness):</b> the strategies used for credibility, consistency and transferability.</li>
+<li><b>Researcher bias and assumptions:</b> your position and how you monitored it.</li>
+<li>Where relevant: <b>translation issues</b>, ethics and limitations.</li></ol>
+<p>Write it in the past tense in a final report (future tense in a proposal), justify each decision, and cite methodological sources for each choice.</p>`,
+terms:[[`Rationale`,`The reason a methodological choice fits the purpose.`],[`Pilot study`,`A small trial of procedures before the main study.`],[`Translation issues`,`Decisions about language, translation and their effect on meaning.`]],
+doit:{title:`Your draft methodology section`, intro:`<p>The preview below is assembled automatically from what you wrote in earlier modules. Red tags show anything you still need to complete. Add the final pieces here, then copy the draft from your <a href="../notebook.html">notebook</a>.</p>`,
+ fields:[
+ {key:'meth_analysis', label:'Data analysis: describe your steps (link to Chapter 3.1–3.2)', rows:4, placeholder:'Each transcript was analyzed as it was collected. I open-coded line by line...'},
+ {key:'meth_translation', label:'Language and translation decisions (if relevant)', rows:2},
+ {key:'meth_limits', label:'Limitations', rows:3}],
+ previewLabel:'Assembled draft (from all your modules)',
+ template:`<h3 style="margin-top:0">Methodology</h3><p><b>Design.</b> Study type: {{type}}. Philosophical orientation: {{orientation}}. {{type_why}} The study asked: <i>{{rq_revised}}</i></p><p><b>Theoretical framework.</b> {{tf_name}}. {{tf_shapes}}</p><p><b>Sample.</b> Participants were selected through {{samp_type}} sampling. Criteria:<br>{{samp_criteria}}<br>Sample size: {{samp_n}}. Recruitment: {{samp_access}}</p><p><b>Data collection.</b> Semistructured interviews followed a guide beginning with "{{ig_opening}}" and including:<br>{{ig_core}}<br>Documents: {{doc_list}}</p><p><b>Data analysis.</b> {{meth_analysis}}</p><p><b>Trustworthiness.</b> {{rig_cred}} {{rig_cons}} {{rig_trans}}</p><p><b>Researcher position.</b> {{rig_reflex}}</p><p><b>Ethics.</b> {{eth_consent}} {{eth_conf}}</p><p><b>Language.</b> {{meth_translation}}</p><p><b>Limitations.</b> {{meth_limits}}</p>`,
+ task:`Read the assembled draft aloud. Every sentence that states a choice should also say why. Add the "why" where it's missing.`},
+goals:[`Know the parts of a qualitative methodology section`,`Justify each design choice by linking it to the purpose`,`Assemble a draft methodology section from your earlier work`],
+book:[
+ {h:`A methods section is an argument`, level:'basic', html:`<p>A methodology section tells readers what you did. A <i>good</i> one also tells them why each choice was the right one for your question. Readers use it to decide how much to trust your findings, and other researchers use it to learn from your design.</p>
+<p>Think of it as a chain: because my question is X, I chose design Y; because of Y, I sampled Z; because of Z… Every link should hold.</p>`},
+ {h:`Where does each sentence go?`, level:'basic', html:`<p>Sort these sentences into the subsections of a methodology section.</p>`, sim:'main', simTitle:`Building the chapter`},
+ {idea:true},
+ {h:`Your assembled methodology section`, level:'core', doit:true}
+],
+summary:[`A methodology section describes and justifies the design, sample, data collection, analysis, trustworthiness, researcher position and ethics.`,`Every choice should be linked to the purpose.`,`Your notebook assembles a draft from the exercises in earlier chapters.`],
+seminar:{
+ debates:[
+ {title:`Methodological integrity as the organizing argument`, text:`Levitt et al. (2017) suggest reviewers ask whether procedures are fitting for the goals, the approach and the researchers' characteristics. Build your methods chapter as an argument for integrity: fidelity to the phenomenon and utility for your goals.`},
+ {title:`A typical methodology section`, positions:[[`Philosophical foundations`,`Paradigm, epistemology, theoretical perspective (Crotty).`],[`Methodology and rationale`,`Why this methodology answers this question.`],[`Researcher positionality`,`Specific and analytic.`],[`Setting, sampling, recruitment`,`Criteria, strategy, sample-size rationale.`],[`Data collection`,`Instruments, procedures, language, pilot.`],[`Analysis`,`Specific procedures and coding cycles; software; memos.`],[`Quality`,`Named framework and concrete strategies.`],[`Ethics and limitations`,`Procedural and in practice.`]]}],
+ readings:[`Levitt, H. M., Motulsky, S. L., Wertz, F. J., Morrow, S. L., & Ponterotto, J. G. (2017). Recommendations for designing and reviewing qualitative research in psychology: Promoting methodological integrity. <i>Qualitative Psychology, 4</i>(1), 2–22.`,`Maxwell, J. A. (2013). <i>Qualitative research design: An interactive approach</i> (3rd ed.). Sage.`,`Bloomberg, L. D., & Volpe, M. (2019). <i>Completing your qualitative dissertation: A road map from beginning to end</i> (4th ed.). Sage.`]
+},
+practice:[
+ {q:`"Interviews were conducted in Spanish or English at the student's choice" belongs in…`, o:['Data collection','Sample','Researcher position'], a:0, w:`A data collection procedure (and possibly translation issues).`},
+ {q:`"I journaled after each interview" belongs in…`, o:['Researcher position / trustworthiness','Sample','Design'], a:0, w:`Monitoring subjectivity.`},
+ {q:`In a proposal, the methods section is written in…`, o:['Future tense','Past tense'], a:0, w:`Past tense in the final report.`},
+ {q:`"I chose phenomenology because…" belongs in…`, o:['Design and rationale','Data analysis'], a:0, w:`Type justified by purpose.`},
+ {q:`The most common weakness of methods sections is…`, o:['Too many citations','Describing procedures without justifying them'], a:1, w:`Always say why.`},
+ {q:`Describing participants (with pseudonyms) supports…`, o:['Transferability','Reliability coefficients'], a:0, w:`Readers judge fit.`}],
+quiz:[
+ {q:`Which section explains how data became findings?`, o:['Data collection','Data analysis','Sample'], a:1, w:`Steps, approach, tools.`},
+ {q:`A methods section should justify choices by linking them to…`, o:['The purpose of the study','Word count','The journal\'s impact factor'], a:0, w:`Purpose drives design.`},
+ {q:`"Researcher bias and assumptions" in a qualitative methods section is…`, o:[`An admission of weakness to avoid`,`A standard section that makes your position visible`], a:1, w:`Expected and valued.`}],
+defend:[
+ {q:`Summarize your methodology in two minutes.`, a:`A basic qualitative study from a constructivist orientation, framed by culturally relevant mental health literacy. Eighteen first-generation Latinx 10th graders were selected through maximum variation sampling; data came from semistructured interviews in their preferred language, wellness-center observations and district documents. I analyzed concurrently using constant comparison toward categories, then linked them into a model. Credibility came from triangulation, member checks, saturation with negative cases, peer review and reflexivity; an audit trail supports consistency; thick description supports transferability.`},
+ {q:`What would you do differently?`, a:`Add parent interviews to triangulate family processes; use photo-elicitation to reach students less comfortable talking; and plan more time for member checks in Spanish.`},
+ {q:`What are your study's main limitations?`, a:`One school in one district; students who volunteer may be more open about mental health; my dual identity may have shaped disclosures. I address these through thick description, deliberate recruitment of students who hadn't sought help, and reflexive monitoring.`}],
+read:`Merriam (2009), Appendix: "The methodology section of a qualitative research study," and Chapter 10 on placing component parts.`,
+next:['5.1 Epistemology and ontology','5-1-epistemology.html']
+});
+</script>
+</body></html>

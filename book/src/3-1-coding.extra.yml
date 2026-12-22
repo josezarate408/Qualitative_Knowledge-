@@ -1,0 +1,102 @@
+quiz_from:
+- '3-1-coding: all'
+practice_from:
+- '3-1-coding: all'
+recall:
+- - Walk me through how you analyzed your data.
+  - I analyzed each transcript as I went. I open-coded line by line, using in vivo codes where possible, then compared codes within and across interviews (constant comparison) and grouped them into tentative
+    categories, writing memos about each. Later interviews tested those categories until saturation. I checked the final categories for being responsive to the purpose, exhaustive, mutually exclusive, sensitizing
+    and congruent.
+- - How do I know your categories aren't just your opinions?
+  - Each category is anchored in multiple segments from multiple participants, with an audit trail from raw data to codes to categories. I sought disconfirming cases, used member checks on the categories,
+    and had a peer reviewer examine a sample of my coding.
+- - Why so few categories?
+  - Categories should be at a level of abstraction that answers the question and can be communicated. Dozens of narrow codes describe data; a handful of categories, with properties and evidence, explain
+    them.
+- - What does <b>Open coding</b> mean?
+  - First-pass labeling of any segment that might be relevant.
+- - What does <b>Axial / analytical coding</b> mean?
+  - Grouping open codes by relating and comparing them.
+- - What does <b>In vivo code</b> mean?
+  - A code taken from the participant's own words.
+terms:
+- - Open coding
+  - First-pass labeling of any segment that might be relevant.
+- - Axial / analytical coding
+  - Grouping open codes by relating and comparing them.
+- - In vivo code
+  - A code taken from the participant's own words.
+- - Constant comparison
+  - Continually comparing new data with existing codes and categories.
+- - Memo
+  - Writing about your codes and categories to think analytically.
+challenges:
+- title: Segments per category
+  task: <p>Count how many coded segments fall in each category, using <code>table()</code>.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    tab <- table(seg$___)
+
+    sort(tab, decreasing = TRUE)
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    tab <- table(seg$category)
+
+    sort(tab, decreasing = TRUE)
+
+    '
+  check: if (!exists("tab") || length(tab) != 5) "Tabulate the category column." else TRUE
+  hint: The column is <code>category</code>.
+  win: Five categories, with their number of segments.
+- title: Students per code
+  task: <p>For the code <code>"tia as confidant"</code>, count how many <b>different students</b> mention it (not how many segments).</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    rows <- seg[seg$code == "tia as confidant", ]
+
+    n_students <- length(unique(rows$___))
+
+    n_students
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    rows <- seg[seg$code == "tia as confidant", ]
+
+    n_students <- length(unique(rows$id))
+
+    n_students
+
+    '
+  check: s <- read.csv('puentes_segments.csv'); if (!exists("n_students") || n_students != length(unique(s$id[s$code == 'tia as confidant']))) "Count unique ids among those rows." else TRUE
+  hint: Each student has a unique <code>id</code>.
+  win: That's the number of students, which can be smaller than the number of segments.
+- title: Segments versus students
+  task: <p>Make a data frame with each code's number of segments and number of distinct students, using <code>aggregate()</code>.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    segs <- aggregate(segment ~ code, data = seg, FUN = length)
+
+    studs <- aggregate(id ~ code, data = seg, FUN = function(x) length(unique(x)))
+
+    by_code <- merge(segs, studs, by = "___")
+
+    head(by_code[order(-by_code$id), ])
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    segs <- aggregate(segment ~ code, data = seg, FUN = length)
+
+    studs <- aggregate(id ~ code, data = seg, FUN = function(x) length(unique(x)))
+
+    by_code <- merge(segs, studs, by = "code")
+
+    head(by_code[order(-by_code$id), ])
+
+    '
+  check: if (!exists("by_code") || nrow(by_code) != length(unique(read.csv('puentes_segments.csv')$code))) "Merge the two tables by their shared column." else TRUE
+  hint: Both tables share the column <code>code</code>.
+  win: Now you can see which codes are widely shared and which are intense for a few students.

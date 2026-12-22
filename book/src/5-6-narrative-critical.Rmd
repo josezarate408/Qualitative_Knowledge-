@@ -1,0 +1,121 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Who owns a story, and what should research do with it?
+
+Three students in the Puentes study share long, emotional stories about the first time they told someone they were struggling. One researcher codes the stories into themes. Another analyzes each as a whole story with a turning point. A third invites the students to analyze their stories together and present them to the school board. These are different answers to the same question: whose knowledge is this, and what should research do with it?
+
+This chapter introduces three families of approaches that share a concern with voice and power: narrative inquiry, critical methodologies, and participatory research.
+
+## Narrative inquiry
+
+Narrative approaches treat stories as a basic way people make sense of experience, and keep those stories **whole** rather than cutting them into coded fragments.
+
+**Clandinin and Connelly** (2000) describe narrative inquiry as studying experience through a **three-dimensional space**: **temporality** (past, present and future), **sociality** (personal and social conditions, including the relationship between researcher and participant) and **place**. Narrative inquiry often involves long-term relationships and stories composed together.
+
+**Riessman** (2008) distinguishes ways of analyzing stories:
+
+| Approach | Focus | Question |
+|---|---|---|
+| **Thematic** | what is told | What themes run through this story? |
+| **Structural** | how it is told | How is it organized? (e.g., Labov's abstract, orientation, complicating action, evaluation, resolution, coda) |
+| **Dialogic / performance** | to whom, when and why it's told | What identities are performed, and for whom? |
+| **Visual** | images, alone or with words | How do images tell or shape the story? |
+
+::: {.box .worked}
+**Problem.** Use Labov's structure to analyze Itzel's story: "Last spring, when my dad lost his job, I couldn't sleep for weeks. I didn't tell my mom. Then Ms. Reyes talked about *nervios* in class, and I was like, wait, my mom has that. I told my mom about the class. She said her mom used to get like that. Now we kind of talk about it."
+
+1. **Orientation:** last spring, dad lost his job.
+2. **Complicating action:** sleeplessness; not telling mom.
+3. **Turning point:** *nervios* in class; recognizing mom.
+4. **Resolution:** telling mom about the class; mother's disclosure.
+5. **Coda / evaluation:** "Now we kind of talk about it."
+
+**Answer:** a story structured around a turning point in which culturally familiar language opened family dialogue.
+:::
+
+## Critical race theory, LatCrit and counter-stories
+
+**Critical race theory (CRT)** in education (Ladson-Billings & Tate, 1995) centers race and racism, challenges dominant ideology, values experiential knowledge, and commits to social justice. **LatCrit** extends CRT to language, immigration, ethnicity and culture.
+
+**Critical race methodology** uses **counter-storytelling** (Solórzano & Yosso, 2002): stories, sometimes composites, that challenge **majoritarian** narratives such as "Latino families don't believe in mental health."
+
+**Community cultural wealth** (Yosso, 2005) is an asset framework naming six forms of capital that communities of color bring: **aspirational, linguistic, familial, social, navigational** and **resistant**. It challenges deficit thinking without denying structural harm.
+
+::: {.box .worked}
+**Problem.** Identify forms of community cultural wealth in the Puentes data: (a) students translate for their parents at appointments; (b) a tía helps a student understand anxiety; (c) a student finds the counselor through a coach she trusts; (d) students reframe distress using *nervios*.
+
+1. (a) bilingual skill and family responsibility: **linguistic** capital.
+2. (b) extended family support: **familial** capital.
+3. (c) people who help navigate institutions: **social** and **navigational** capital.
+4. (d) cultural language as a resource: **linguistic** and **familial** capital.
+
+**Answer:** linguistic, familial, social and navigational capital: strengths, not only barriers.
+:::
+
+## Testimonio
+
+Rooted in Latin American liberation movements and Chicana/Latina feminist thought, **testimonio** is a first-person account of oppression told with urgency, linking individual and collective experience and calling for change. The researcher acts as **ally and witness** rather than distant analyst (Delgado Bernal, Burciaga & Flores Carmona, 2012).
+
+::: {.box .worked}
+**Problem.** How does a testimonio differ from a standard interview account of the same experience?
+
+1. **Purpose:** to bear witness and call for change, not only to describe.
+2. **Scope:** links personal experience to a collective experience of injustice.
+3. **Relationship:** the researcher is an ally, not a neutral analyst.
+
+**Answer:** a testimonio is a political, collective act of witness; an interview account is data for the researcher's analysis.
+:::
+
+::: {.box .sim}
+Match six studies to narrative inquiry, CRT/LatCrit, testimonio or YPAR.
+
+<a class="simlink" href="../lessons/5-6-narrative-critical.html#mainsim">Open the simulation: Which approach is this? →</a>
+:::
+
+## Participatory approaches
+
+**Youth participatory action research (YPAR)** positions young people as researchers of their own conditions, moving through cycles of inquiry and action (Cammarota & Fine, 2008). **Community-based participatory research (CBPR)** shares power with communities across all phases. **Photovoice** uses participants' photographs to document and advocate (Wang & Burris, 1997).
+
+```{r ypar, hide=TRUE, fig.height=2.7, fig.cap="A YPAR cycle: youth define the problem, study it, and act on what they find."}
+flow(c("Youth name the problem", "Design & collect", "Analyze together", "Act & reflect"), fills = c(red, orange, green, purple))
+```
+
+Participatory research raises practical questions: training youth researchers, compensation, authorship, confidentiality among peers, and what happens when youth and adult interpretations differ.
+
+::: {.box .worked}
+**Problem.** Design a YPAR component for Puentes.
+
+1. **Team:** six 10th graders, trained in interviewing and analysis, paid as researchers.
+2. **Question:** youth choose it, for example "What would make it easy for us to get help at school?"
+3. **Data:** peer interviews and photovoice.
+4. **Analysis:** coded together in workshops.
+5. **Action:** recommendations presented to the school board; youth listed as co-authors on community products.
+
+**Answer:** a participatory cycle in which students share control of the question, data, analysis and action.
+:::
+
+::: {.box .mistake}
+Research that documents only barriers and stigma can reproduce deficit narratives about Latinx families. Pair structural critique with attention to the resources communities already hold.
+:::
+
+::: {.box .remember}
+Narrative inquiry keeps stories whole; critical methodologies center power and counter-stories; participatory approaches share the research with the people it's about.
+:::
+
+::: {.box .yourturn}
+Design a critical or participatory component for your study, including roles, forms of cultural wealth and intended action.
+
+<a class="simlink" href="../lessons/5-6-narrative-critical.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Narrative inquiry studies experience through stories kept whole; Riessman distinguishes thematic, structural, dialogic/performance and visual analysis.
+- CRT and LatCrit center race, racism, language and immigration; counter-stories challenge majoritarian narratives.
+- Community cultural wealth names aspirational, linguistic, familial, social, navigational and resistant capital.
+- Testimonio is a politically urgent first-person account linking self and collective, with the researcher as ally.
+- YPAR and CBPR share power with youth and communities across inquiry and action.
+
+**Read more.** Clandinin, D. J., & Connelly, F. M. (2000), *Narrative inquiry*; Riessman, C. K. (2008), *Narrative methods for the human sciences*; Yosso, T. J. (2005), *Race Ethnicity and Education, 8*(1), 69–91; Cammarota, J., & Fine, M. (Eds.) (2008), *Revolutionizing education*.

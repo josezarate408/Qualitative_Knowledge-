@@ -1,0 +1,28 @@
+quiz_from:
+- '5-12-trends-education: all'
+practice_from:
+- '5-12-trends-education: all'
+recall:
+- - Did you use AI in your analysis?
+  - State exactly what (e.g., secure institutional transcription only), why it's coherent with your methodology, how you protected participant data, and that all coding and interpretation were your own.
+    If you used none, explain why in methodological terms.
+- - How is your study humanizing rather than extractive?
+  - Youth advisory input on questions, compensation, asset framing, member reflections, and returning findings to students and families in accessible, bilingual forms.
+- - Why not post-qualitative inquiry?
+  - My aims include practice recommendations for schools, which require accountable empirical claims; I draw on post-qualitative critiques to stay reflexive about method, but use a conventional interpretive
+    design.
+- - What does <b>Humanizing research</b> mean?
+  - Research grounded in relationships of care, dignity and reciprocity (Paris & Winn).
+- - What does <b>Refusal</b> mean?
+  - A community's or researcher's principled decision not to produce certain knowledge (Tuck & Yang).
+- - What does <b>Post-qualitative inquiry</b> mean?
+  - St. Pierre's critique of methods-driven humanist qualitative research.
+terms:
+- - Humanizing research
+  - Research grounded in relationships of care, dignity and reciprocity (Paris & Winn).
+- - Refusal
+  - A community's or researcher's principled decision not to produce certain knowledge (Tuck & Yang).
+- - Post-qualitative inquiry
+  - St. Pierre's critique of methods-driven humanist qualitative research.
+- - Technological reflexivity
+  - Critical reflection on how software and AI tools shape analysis.

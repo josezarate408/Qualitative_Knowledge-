@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qualitative case study</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'1.3', level:0, title:'Qualitative case study',
+question:`Can you draw a fence around it?`,
+intro:`<p>"I'm doing a case study of Latinx teens' attitudes toward therapy," a student announces. Her methods professor asks one question: <i>How many people could you possibly interview?</i></p>
+<p>The answer, "as many as exist," is the problem. A case study is defined by its <b>unit of analysis</b>: a single, bounded system.</p>`,
+predict:{q:`is "Latinx teens' attitudes toward therapy" a case?`, options:[`Yes, it's a focused topic`,`No, it has no boundary yet`], answer:1,
+ go:`Apply the fence test to each candidate: is there a limit to who you could interview or how long you could observe?`,
+ reveal:`A topic or phenomenon isn't a case until it's bounded: a specific program, person, school, group or policy in a defined time and place.`},
+lab:{type:'sort', intro:`Bounded case, or not (yet)?`, buckets:['Bounded case','Not (yet) a case'], items:[
+ {t:`The literacy unit at Lincoln High during the 2026–27 school year.`, b:'Bounded case', why:`One program, one place, one period.`},
+ {t:`Latinx adolescents' attitudes toward therapy.`, b:'Not (yet) a case', why:`No natural limit. Bound it, e.g., one school's peer-support club.`},
+ {t:`One counselor's first year implementing the curriculum.`, b:'Bounded case', why:`A person over a defined time.`},
+ {t:`How students experience stigma.`, b:'Not (yet) a case', why:`A phenomenon, better suited to a basic study or phenomenology.`},
+ {t:`Three district wellness centers, compared.`, b:'Bounded case', why:`A multisite (collective) case study of three bounded units.`},
+ {t:`The parent advisory committee that redesigned the district's interpreter policy.`, b:'Bounded case', why:`A specific group with finite membership.`}]},
+ideaTitle:`The case as a bounded system`,
+idea:`<p>A qualitative case study is an in-depth description and analysis of a <b>bounded system</b>. What makes it a case study is the unit of analysis, not the topic or the data collection method. You could conduct an ethnographic case study, or analyze a case with grounded theory techniques.</p>
+<p><b>The fence test:</b> if there's no end, in principle, to the number of people you could interview or the time you could observe, it isn't bounded yet.</p>
+<h3>Special features</h3>
+<ul><li><b>Particularistic</b>: focuses on a particular situation, event, program or person.</li>
+<li><b>Descriptive</b>: the end product is a rich, thick description.</li>
+<li><b>Heuristic</b>: it illuminates the reader's understanding of the phenomenon.</li></ul>
+<h3>Kinds of case studies</h3>
+<table class="cmp"><tr><th>Kind</th><th>Why this case</th></tr>
+<tr><td><b>Intrinsic</b></td><td>The case itself is of interest.</td></tr>
+<tr><td><b>Instrumental</b></td><td>The case helps understand a broader issue.</td></tr>
+<tr><td><b>Multisite / collective</b></td><td>Several cases; cross-case analysis and variation strengthen interpretation and transferability.</td></tr></table>
+<p><b>Strengths:</b> holistic accounts of complex units anchored in real life; useful for practice, policy and evaluation. <b>Limitations:</b> time and cost; heavy reliance on the researcher's sensitivity and integrity; reports can be too long for policymakers; readers question generalizability.</p>`,
+terms:[[`Bounded system`,`A single entity with clear limits: a person, program, group, institution or policy.`],[`Unit of analysis`,`What the study is about at its core; in a case study, the case.`],[`Cross-case analysis`,`Comparing patterns across cases in a multisite study.`]],
+doit:{title:`Could your study be a case study?`,
+ fields:[
+ {key:'case_bound', label:'Draw the boundary: what would your case be (who, where, when)?', hint:`If your design isn't a case study, write "Not a case study" and say what would have to change to make it one.`},
+ {key:'case_kind', label:'Kind of case', options:['Intrinsic','Instrumental','Multisite / collective','Not a case study']},
+ {key:'case_test', label:'Apply the fence test: is there a finite set of people to interview or a finite time to observe?', rows:2}],
+ template:`<b>{{case_kind}}</b>. Case: {{case_bound}} Fence test: {{case_test}}`,
+ model:`<b>Instrumental case:</b> 10th-grade health classes at one Central Valley high school during the unit's first year (Aug–June), studied to understand how students take up culturally responsive mental health literacy. Finite: about 180 students, 3 teachers, 2 counselors, one year.`},
+goals:[`Define a case as a bounded system and apply the boundedness test`,`Describe the particularistic, descriptive and heuristic features of case studies`,`Distinguish intrinsic, instrumental and multisite case studies`,`Weigh the strengths and limitations of case study research`],
+book:[
+ {h:`What makes something a case`, level:'basic', html:`<p>In everyday talk, "a case" can mean almost anything. In qualitative research it has a precise meaning: a <b>single, bounded system</b>, a thing with edges. One student. One classroom. One program in one year. One school's response to a new policy. What makes a study a case study is not its topic or its methods but its <b>unit of analysis</b>: the bounded thing you are trying to understand as a whole.</p>
+<p>A quick way to check is the fence test. Picture drawing a fence around what you're studying. Is there a limit, at least in principle, to how many people you could interview or how much time you could spend observing? If the pool of possible participants is endless (all Latinx teens; everyone who has felt stigma), you have a topic, not yet a case.</p>`},
+ {h:`Practicing the fence test`, level:'basic', html:`<p>Apply the test to six candidates from the Puentes district.</p>`, sim:'main', simTitle:`Bounded or not?`},
+ {idea:true},
+ {h:`Designing a case study step by step`, level:'core', html:`<ol class="steps"><li><b>Bound the case.</b> Name who, where and when. Write down what is inside and outside the fence.</li><li><b>Decide the kind.</b> Is the case interesting for itself (intrinsic), as an example of something broader (instrumental), or one of several to compare (multisite)?</li><li><b>Select the case purposefully</b> using criteria (Chapter 1.5).</li><li><b>Sample within the case:</b> people, events, times, documents.</li><li><b>Collect multiple kinds of data.</b> Case studies typically combine interviews, observation and documents to build a holistic picture.</li><li><b>Analyze within the case</b> first, then across cases in a multisite design.</li><li><b>Write a thick description</b> so readers can judge how the case relates to their own settings.</li></ol>`},
+ {h:`Is your study a case study?`, level:'core', doit:true}
+],
+summary:[`A case is a single bounded system; the case study is defined by its unit of analysis, not by its methods.`,`Use the fence test: if there's no limit to who could be included, it isn't bounded yet.`,`Case studies are particularistic, descriptive and heuristic.`,`Intrinsic cases interest us for themselves; instrumental cases illuminate a broader issue; multisite designs compare cases.`,`Case studies give holistic, real-life accounts but are time-consuming and depend on the researcher's sensitivity; readers judge transferability.`],
+seminar:{
+ debates:[
+ {title:`Yin vs. Stake vs. Merriam`,
+  positions:[[`Yin`,`Post-positivist leaning: case study as empirical inquiry of a contemporary phenomenon in context; emphasizes design quality tests (construct validity, internal validity, external validity, reliability), case study protocols, a database, pattern matching, replication logic across cases. Can include quantitative data.`],[`Stake`,`Constructivist: the case is studied for understanding its particularity; intrinsic, instrumental and collective cases; naturalistic generalization by readers; flexible, interpretive.`],[`Merriam`,`Pragmatic constructivist: the case is a bounded system defined by its unit of analysis; emphasizes particularistic, descriptive and heuristic qualities and rigorous qualitative procedures.`]],
+  take:`Pick one as your primary guide and cite it consistently; mixing Yin's validity tests with Stake's naturalistic generalization needs explicit justification.`},
+ {title:`Generalizing from cases`, positions:[[`Analytic generalization`,`Generalize to theory, not populations (Yin).`],[`Naturalistic / reader generalization`,`Readers recognize similarities to their own contexts (Stake; Merriam's reader generalizability).`],[`Case-based logic`,`Small (2009): treat cases with sequential, saturation-oriented logic rather than mimicking sample-based reasoning.`]]}],
+ readings:[`Yin, R. K. (2018). <i>Case study research and applications: Design and methods</i> (6th ed.). Sage.`,`Stake, R. E. (1995). <i>The art of case study research</i>. Sage.`,`Stake, R. E. (2006). <i>Multiple case study analysis</i>. Guilford.`,`Flyvbjerg, B. (2006). Five misunderstandings about case-study research. <i>Qualitative Inquiry, 12</i>(2), 219–245.`,`Small, M. L. (2009). 'How many cases do I need?' On science and the logic of case selection in field-based research. <i>Ethnography, 10</i>(1), 5–38.`]
+},
+practice:[
+ {q:`The school board wants to understand why its own wellness center closed after one year. Best design:`, o:['Intrinsic case study','Instrumental case study','Grounded theory'], a:0, w:`Interest is in this case for its own sake.`},
+ {q:`You want findings useful to districts with very different resources. Best design:`, o:['Single intrinsic case','Multisite case study','Phenomenology'], a:1, w:`Variation across cases strengthens transferability.`},
+ {q:`One teacher's classroom is studied to understand culturally responsive pedagogy in general. This is…`, o:['Intrinsic','Instrumental','Not a case'], a:1, w:`The case serves a broader issue.`},
+ {q:`"Bilingual teens' feelings about therapy" is…`, o:['A bounded case','A phenomenon, not yet a case'], a:1, w:`No boundary on who could be included.`},
+ {q:`"Heuristic" means a case study…`, o:['Tests a hypothesis','Illuminates the reader\'s understanding','Uses statistics'], a:1, w:`It can bring new meaning or confirm what's known.`},
+ {q:`What defines a study as a case study?`, o:['Its use of interviews','Its unit of analysis','Its length'], a:1, w:`The bounded case is the unit of analysis.`}],
+quiz:[
+ {q:`A case study is defined mainly by…`, o:[`Its data collection methods`,`Its bounded unit of analysis`,`Its sample size`], a:1, w:`Methods can vary; the bounded case defines the design.`},
+ {q:`Which is a limitation of case studies?`, o:[`They can't use interviews`,`The final report may be too long for some audiences`,`They are always quantitative`], a:1, w:`Thick description is a strength and a practical burden.`},
+ {q:`A study of four schools with cross-case analysis is…`, o:['Intrinsic','Multisite / collective','Ethnography'], a:1, w:`Several cases, compared.`}],
+defend:[
+ {q:`Why is your study a case study and not a basic qualitative study?`, a:`Because the unit of analysis is a bounded system, the unit at one school in its first year, and I want a holistic understanding of that system in context, drawing on multiple data sources (interviews, observation, documents) within it.`},
+ {q:`How can one case tell us anything beyond itself?`, a:`An instrumental case is chosen because it illuminates a broader issue. Through thick description, readers can judge how far the findings transfer to their own settings; I can also select the case for being typical, or use a multisite design for variation.`},
+ {q:`How did you select your case?`, a:`Purposefully, using explicit criteria (Chapter 1.5): a school implementing the unit in its first year, with a large first-generation Latinx population and willingness to grant access. Then I sampled within the case: students, teachers, counselors, documents and events.`}],
+read:`Merriam (2009), Chapter 3: "Qualitative case study research."`,
+next:['1.4 Problem, purpose and theoretical framework','1-4-problem-framework.html']
+});
+</script>
+</body></html>

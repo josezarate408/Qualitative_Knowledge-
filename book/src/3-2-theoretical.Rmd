@@ -1,0 +1,147 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+seg <- read.csv("puentes_segments.csv"); stu <- read.csv("puentes_students.csv")
+```
+
+You have four well-supported categories. Is that the end of the analysis?
+
+A colleague reads your Puentes categories (protecting the family, bridge adults, help in public view, words from home) and asks: "How do these relate to each other?" That question pushes analysis from **describing** categories toward **explaining** how they connect.
+
+This chapter describes levels of analysis, shows how to link categories into a model using displays and comparisons across cases, and surveys the distinctive analytic strategies of each type of qualitative study.
+
+## Levels of analysis
+
+Picture three versions of a findings section. The first retells what each student said, interview by interview. The second presents four categories with evidence. The third shows how those categories relate: family loyalty leads to concealment, school structures reinforce it, and trusted bridge adults and familiar words open safe paths to disclosure. Each version climbs higher on a ladder of abstraction.
+
+```{r ladderfig, hide=TRUE, fig.height=3.6, fig.cap="The ladder of abstraction in qualitative analysis."}
+ladder(c("Description", "Categories (themes, findings)", "Theory: linked categories"),
+       notes = c("what happened, organized by time or topic", "patterns that answer the question", "how the patterns connect and why"))
+```
+
+1. **Description**: organizing data chronologically or topically to tell what happened.
+2. **Category construction**: themes or findings that answer the question (Chapter 3.1).
+3. **Becoming more theoretical**: linking categories in a meaningful way, proposing how they relate, and building a model or theory.
+
+Not every study must reach the top rung, but knowing the ladder helps you see what your analysis could become.
+
+::: {.box .worked}
+**Problem.** Classify each sentence by level: (a) "Itzel told her mother about the class, not about herself." (b) "Students described protecting their families from worry." (c) "Where school structures made help public, family loyalty led to concealment; culturally familiar words made indirect disclosure possible."
+
+1. (a) one student's account: **description**.
+2. (b) a pattern across students: **category**.
+3. (c) links categories with conditions and consequences: **theory**.
+
+**Answer:** description, category, theory.
+:::
+
+## Seeing patterns across cases
+
+A simple and powerful tool is a **case-by-category matrix**: one row per participant, one column per category, and in each cell whether (or how often) that participant's interview contains the category. Miles, Huberman and Saldaña call these **data displays**: they make patterns across cases visible and auditable.
+
+```{r matrix}
+mat <- seg %>% count(id, category) %>% pivot_wider(names_from = category, values_from = n, values_fill = 0)
+head(mat)
+```
+
+```{r matfig, fig.height=5, fig.cap="Case-by-category matrix for the 18 Puentes interviews. Darker cells mean more coded segments."}
+seg %>% count(id, category) %>% complete(id, category, fill = list(n = 0)) %>%
+  ggplot(aes(category, id, fill = n)) + geom_tile(colour = "white") + scale_fill_gradient(low = "#eef6f9", high = blue) +
+  labs(x = NULL, y = NULL, fill = "segments") + theme(axis.text.x = element_text(angle = 25, hjust = 1, size = 11))
+```
+
+Now add what you know about each student. Do students who used counseling talk differently?
+
+```{r compare}
+seg %>% left_join(stu, by = "id") %>% count(used_counseling, id, category) %>%
+  group_by(used_counseling, category) %>% summarise(mean_segments = round(mean(n), 1), .groups = "drop") %>%
+  pivot_wider(names_from = used_counseling, values_from = mean_segments, names_prefix = "used_counseling_")
+```
+
+::: {.box .worked}
+**Problem.** Using the comparison above, what pattern do you see for "Bridge adults" and "Help in public view," and how would you use it?
+
+1. Read the two columns: students who used counseling average about 3.8 bridge-adult segments, against 2.4 for students who didn't.
+2. "Help in public view" is about the same in both groups (around 4), so both groups felt exposed; what differed was having someone to turn to.
+3. This suggests a **relationship** to check, not a conclusion: return to the transcripts of the students who used counseling and ask how a bridge adult figured in their path.
+
+**Answer:** the matrix points to a possible link between bridge adults and help-seeking, even when school barriers are just as present. You then examine that link qualitatively.
+:::
+
+::: {.box .mistake}
+A matrix shows where categories appear; it doesn't explain them. Always go back to the segments to understand *how* categories connect.
+:::
+
+## Linking categories into a model
+
+Questions that help move from categories to a model:
+
+- Which category tends to come **first** in students' accounts, and which later?
+- Which are **conditions** (what has to be in place), which are **actions** (what people do), and which are **consequences**?
+- Does one category **explain variation** in the others? That may be a **core category**.
+- Where does the pattern **break**? Negative cases sharpen the model.
+
+Draw a diagram, with boxes for categories and arrows for relationships, and then go back to the data to check each arrow.
+
+```{r modelfig, hide=TRUE, fig.height=2.8, fig.cap="A tentative model linking the Puentes categories. Each arrow must be checked against the data."}
+flow(c("Protecting the family", "Help in public view", "Bridge adults & words from home", "Indirect, family-safe disclosure"), fills = c(orange, red, green, blue),
+     sub = c("condition", "reinforces concealment", "open a safe path", "consequence"))
+```
+
+::: {.box .worked}
+**Problem.** A student, Marco, went straight to the counselor without telling anyone in his family. How does this negative case help the model?
+
+1. Check his transcript: what was different? Perhaps the counselor spoke Spanish to him, or he met her through a coach (a bridge adult at school).
+2. Revise the model: bridge adults can be **at school** as well as in the family.
+3. Re-examine other cases for school-based bridge adults.
+
+**Answer:** the negative case refines the model rather than breaking it, and points to a new property of a category.
+:::
+
+## Analysis by type of study
+
+Each type of qualitative study (Chapter 1.2) has signature analytic strategies on top of the shared core of coding and constant comparison.
+
+| Type | Distinctive analysis |
+|---|---|
+| Phenomenology | epoche, phenomenological reduction, horizontalization, imaginative variation; a composite description of the essence |
+| Grounded theory | open, axial and selective coding toward a core category; theoretical memos |
+| Ethnography | interpretation through the lens of culture; sometimes cultural category schemes |
+| Narrative analysis | analysis of whole stories: content, structure and how they are told |
+| Case study | within-case analysis, then cross-case analysis in multisite designs |
+| Content analysis | systematic identification (sometimes counting) of concepts in documents |
+| Analytic induction | revising a hypothesis case by case until it fits every case, including negative ones |
+
+::: {.box .worked}
+**Problem.** Match the strategy to the type: (a) integrating categories around a core category; (b) within-case, then cross-case analysis; (c) revising a hypothesis until it fits every case.
+
+1. (a) **grounded theory** (selective coding).
+2. (b) **multisite case study**.
+3. (c) **analytic induction**.
+
+**Answer:** grounded theory, case study, analytic induction.
+:::
+
+::: {.box .sim}
+Match six analytic strategies to the types of study they belong to.
+
+<a class="simlink" href="../lessons/3-2-theoretical.html#mainsim">Open the simulation: Which analysis belongs to which type? →</a>
+:::
+
+::: {.box .remember}
+Climb the ladder: describe, build categories, then link them. Use matrices to see patterns across cases, diagrams to propose relationships, and negative cases to refine them.
+:::
+
+::: {.box .yourturn}
+Identify a core category, describe the relationships among your categories, and write an explanatory statement.
+
+<a class="simlink" href="../lessons/3-2-theoretical.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Analysis can stay descriptive, construct categories, or link categories into a model or theory.
+- Case-by-category matrices and other displays make patterns across cases visible and auditable.
+- Linking categories asks about sequence, conditions, actions, consequences and core categories, and uses negative cases to refine the model.
+- Each type of study has signature analytic strategies, from phenomenological reduction to cross-case analysis.
+
+**Read more.** Merriam (2009), Chapter 8, "Becoming more theoretical" and analysis by type; Miles, M. B., Huberman, A. M., & Saldaña, J. (2020), *Qualitative data analysis: A methods sourcebook* (4th ed.).

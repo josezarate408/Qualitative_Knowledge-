@@ -1,0 +1,156 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+seg <- read.csv("puentes_segments.csv")
+```
+
+Why should anyone believe the findings of a qualitative study?
+
+A skeptical reader asks: "If another researcher interviewed the same students, would they get the same findings? And how do I know you didn't just find what you expected?" A qualitative study can't answer with a reliability coefficient. It answers with **strategies**, each matched to a specific threat, used throughout the study and reported transparently.
+
+This chapter translates validity and reliability into qualitative terms, presents the main strategies for each, and shows how to check the evidence behind your categories.
+
+## Rigor in qualitative terms
+
+Every study must persuade readers that its findings are believable and useful. Merriam pairs the conventional criteria with their qualitative counterparts.
+
+| Conventional term | Qualitative term | The question |
+|---|---|---|
+| Internal validity | **Credibility** | Do the findings match reality as participants experience it? |
+| Reliability | **Consistency** (dependability) | Are the results consistent with the data collected? |
+| External validity | **Transferability** | To what extent do the findings apply in other settings? |
+
+Because people and contexts change, qualitative research doesn't expect another researcher to produce identical findings. The question is whether, given the data, the results make sense: whether they are **consistent and dependable**.
+
+```{r crit, hide=TRUE, fig.height=2.6, fig.cap="Three questions readers ask, and the qualitative names for them."}
+flow(c("Credibility", "Consistency", "Transferability"), fills = c(blue, orange, green), sub = c("do findings fit participants' reality?", "are results consistent with the data?", "can readers judge fit elsewhere?"))
+```
+
+::: {.box .plain}
+Credibility: did you get it right? Consistency: can someone follow how you got there? Transferability: can a reader tell whether it applies to them?
+:::
+
+::: {.box .worked}
+**Problem.** Match each reader concern to the criterion: (a) "Would this apply in my district in Arizona?" (b) "Did you misread what students meant by 'handle it'?" (c) "I can't tell how you got from transcripts to four themes."
+
+1. (a) applying elsewhere: **transferability**.
+2. (b) whether findings match participants' meanings: **credibility**.
+3. (c) whether the process can be followed: **consistency**.
+
+**Answer:** transferability, credibility, consistency.
+:::
+
+## Strategies for credibility
+
+| Strategy | What it involves |
+|---|---|
+| **Triangulation** | multiple methods (interviews, observation, documents), sources (students, counselors), investigators, or theories |
+| **Member checks** | taking tentative interpretations back to some participants to see whether they ring true |
+| **Adequate engagement** | collecting until data feel saturated, and actively seeking variation and **negative cases** |
+| **Researcher's position (reflexivity)** | stating your biases, dispositions and assumptions, and how you monitored them |
+| **Peer examination** | a colleague reviews your process and asks whether findings are plausible given the data |
+
+::: {.box .worked}
+**Problem.** Students say the counselor is inaccessible, but you have only interviews. Which credibility strategy helps most, and how would you apply it?
+
+1. The risk is relying on one source and one method.
+2. **Triangulation** adds methods and sources.
+3. Apply it: observe the sign-in and greeting at lunch; read the flyer's hours and language; interview a counselor.
+
+**Answer:** triangulate across observation, documents and another source; then look at where they converge and where they differ.
+:::
+
+::: {.box .sim}
+For six threats to trustworthiness, choose the strategy that best addresses each.
+
+<a class="simlink" href="../lessons/3-3-trustworthiness.html#mainsim">Open the simulation: Threat and remedy →</a>
+:::
+
+## Checking the evidence behind each category
+
+A practical credibility check is to see **how widely** each category is supported, and **who** doesn't fit it. A category supported by every student is different from one built on three vivid interviews. R can show this quickly.
+
+```{r support}
+support <- seg %>% group_by(category) %>% summarise(students = n_distinct(id), segments = n()) %>% arrange(desc(students))
+support
+```
+
+And for any category, you can list the students whose interviews **don't** contain it: candidates for negative-case analysis.
+
+```{r negcases}
+all_ids <- sort(unique(seg$id))
+has_bridge <- unique(seg$id[seg$category == "Bridge adults"])
+setdiff(all_ids, has_bridge)   # students with no bridge-adult segments
+```
+
+::: {.box .worked}
+**Problem.** The output shows "Bridge adults" is supported by 15 of 18 students; P09, P10 and P13 have no bridge-adult segments. What do you do with those three?
+
+1. Read their transcripts closely: do they have no one, or did the interview simply not reach it?
+2. If they truly have no bridge adult, what happened to them? Did they seek help at all?
+3. Report the variation: "Most, but not all, students described a bridge adult; the three who didn't…"
+
+**Answer:** treat the three as negative cases that refine the category, and report them rather than rounding to "all students."
+:::
+
+::: {.box .mistake}
+Writing "all participants described…" when a few didn't hides useful variation and weakens credibility. Report how widely a category is supported and what the exceptions show.
+:::
+
+## Consistency and the audit trail
+
+Because there's no single correct reading, consistency comes from documenting your process so others can follow it. An **audit trail** records how data were collected, how categories were derived, and how decisions were made: contact summaries, interview reflections, codebook versions with dates, memos, and a decision log. Triangulation, peer examination and stating your position also support consistency.
+
+::: {.box .worked}
+**Problem.** List five items for the Puentes audit trail.
+
+1. An inventory of interviews, observations and documents, with dates.
+2. Post-interview reflections.
+3. Codebook versions, dated, with notes on changes.
+4. Analytic memos.
+5. A decision log ("merged 'not a burden' into 'Protecting the family' because…").
+
+**Answer:** inventory, reflections, codebook versions, memos and a decision log.
+:::
+
+## Transferability
+
+Qualitative researchers don't claim statistical generalization. Instead they support **transferability** with:
+
+- **rich, thick description** of the setting, participants and findings, so readers can judge how closely their own situation matches;
+- **maximum variation** in the sample, so findings hold across differences.
+
+Readers, not the researcher, make the transfer; Merriam calls this **reader or user generalizability**.
+
+::: {.box .worked}
+**Problem.** A counselor in Arizona wants to know whether Puentes findings apply to her school. What should your report give her?
+
+1. A thick description of the school: size, demographics, language profile, services.
+2. A description of participants: ages, languages, family roles, counseling use.
+3. Findings with evidence and variation, including exceptions.
+
+**Answer:** enough context that she can compare her setting and judge fit herself.
+:::
+
+## Putting it together
+
+A strong rigor plan uses a few well-chosen strategies throughout the study rather than a long list added at the end. For a typical interview study: triangulate with observation and documents; keep a reflexive journal; take tentative interpretations back to some participants; meet regularly with a peer who challenges your coding; keep an audit trail; and describe the setting and participants richly. Chapter 5.9 goes deeper into reflexivity, and Chapter 5.8 discusses debates about member checking and intercoder agreement.
+
+::: {.box .remember}
+Trust in qualitative findings is built with strategies matched to threats: triangulation, member checks, engagement with negative cases, reflexivity, peer review, an audit trail and thick description.
+:::
+
+::: {.box .yourturn}
+Write your rigor plan for credibility, consistency and transferability, and a reflexivity statement.
+
+<a class="simlink" href="../lessons/3-3-trustworthiness.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Credibility, consistency and transferability are the qualitative counterparts of internal validity, reliability and external validity.
+- Credibility strategies: triangulation, member checks, adequate engagement with negative cases, reflexivity and peer examination.
+- Check how widely each category is supported and examine who doesn't fit.
+- Consistency is supported by an audit trail documenting the process.
+- Transferability is supported by thick description and maximum variation; readers make the transfer.
+
+**Read more.** Merriam (2009), Chapter 9, "Dealing with validity, reliability, and ethics"; Lincoln, Y. S., & Guba, E. G. (1985), *Naturalistic inquiry*; Morrow, S. L. (2005), *Journal of Counseling Psychology, 52*(2), 250–260.

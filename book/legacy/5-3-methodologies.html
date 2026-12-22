@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Choosing a methodology: the landscape</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'5.3', level:4, title:'Choosing a methodology: the landscape',
+question:`Which methodology does your question call for?`,
+intro:`<p>A methodology is the strategy, plan of action or design that links your theoretical perspective to your choice of methods. Merriam's six types (Chapter 1.2) are a starting point; the full landscape is wider, including ethnography's variants, action research, discourse and conversation analysis, autoethnography, and portraiture.</p>
+<p>The rule is simple to state and hard to follow: the <b>question</b> chooses the methodology, and the methodology must be coherent with your <b>epistemology and perspective</b>.</p>`,
+predict:{q:`should you choose a methodology first, then write a question to fit it?`, options:[`Yes, pick what you know`,`No, the question and philosophy should lead`], answer:1,
+ go:`Match each research question to the methodology it calls for.`,
+ reveal:`Each methodology answers a characteristic kind of question: essence (phenomenology), process/theory (grounded theory), culture (ethnography), stories (narrative), a bounded case (case study), language in use (discourse/conversation analysis), the self in culture (autoethnography), change through collaboration (action research).`},
+lab:{type:'sort', intro:`Which methodology does each question call for?`, buckets:['Phenomenology','Grounded theory','Ethnography','Narrative inquiry','Case study','Discourse analysis','Action research / PAR','Autoethnography'], items:[
+ {t:`What is it like to interpret for a parent in a mental health appointment?`, b:'Phenomenology', why:`The essence of a lived experience.`},
+ {t:`How do teens move from handling distress alone to seeking formal help?`, b:'Grounded theory', why:`A theory of a social process.`},
+ {t:`What are the shared beliefs and practices around emotion in a high school's Latinx student club?`, b:'Ethnography', why:`Culture of a group.`},
+ {t:`How do three young women story their first disclosure across their lives?`, b:'Narrative inquiry', why:`Stories over time.`},
+ {t:`How did one school implement the curriculum in its first year?`, b:'Case study', why:`A bounded system.`},
+ {t:`How do district policy documents construct "students in need of services"?`, b:'Discourse analysis', why:`Language and power in texts.`},
+ {t:`How can students and counselors redesign the wellness center's sign-in process together?`, b:'Action research / PAR', why:`Collaborative cycles of inquiry and change.`},
+ {t:`How did my own experience as the child of immigrants shape my journey into school counseling?`, b:'Autoethnography', why:`Self in cultural context.`}]},
+ideaTitle:`The methodology landscape`,
+idea:`<table class="cmp"><tr><th>Methodology</th><th>Question type</th><th>Key sources</th></tr>
+<tr><td>Basic / generic interpretive; qualitative description</td><td>How do people interpret X?</td><td>Merriam & Tisdell; Sandelowski</td></tr>
+<tr><td>Phenomenology (descriptive, hermeneutic, IPA)</td><td>What is the experience of X?</td><td>Giorgi; van Manen; Smith et al. (Chapter 5.5)</td></tr>
+<tr><td>Grounded theory (classic, Straussian, constructivist, situational)</td><td>What theory explains process X?</td><td>Glaser; Corbin & Strauss; Charmaz; Clarke (Chapter 5.4)</td></tr>
+<tr><td>Ethnography (classic, critical, institutional, digital, auto-)</td><td>What is the culture of group X?</td><td>Spradley; Madison; Smith (institutional ethnography); Hine (digital)</td></tr>
+<tr><td>Narrative inquiry; life history; testimonio</td><td>How is X storied?</td><td>Clandinin & Connelly; Riessman; Delgado Bernal (Chapter 5.6)</td></tr>
+<tr><td>Case study</td><td>How/why does X happen in this bounded case?</td><td>Merriam; Stake; Yin</td></tr>
+<tr><td>Discourse analysis; critical discourse analysis; conversation analysis</td><td>How does language construct X?</td><td>Gee; Fairclough; Sacks</td></tr>
+<tr><td>Action research; PAR; YPAR</td><td>How can we change X together?</td><td>Freire; Kemmis & McTaggart; Cammarota & Fine</td></tr>
+<tr><td>Autoethnography</td><td>How does my experience illuminate culture?</td><td>Ellis, Adams & Bochner</td></tr>
+<tr><td>Portraiture</td><td>What is good here, rendered with art and science?</td><td>Lawrence-Lightfoot & Davis</td></tr>
+<tr><td>Post-qualitative inquiry</td><td>(Refuses pre-set methodology)</td><td>St. Pierre (Chapter 5.12)</td></tr></table>
+<p><b>Institutional ethnography</b> (Dorothy Smith) is especially useful in education: it starts from people's everyday work and traces how texts (forms, policies, referral procedures) coordinate it across sites. <b>Portraiture</b>, developed by Sara Lawrence-Lightfoot, searches for "goodness" and blends aesthetic and empirical description, which is a useful counterweight to deficit framings.</p>`,
+terms:[[`Methodology`,`The strategy linking perspective to methods (Crotty).`],[`Institutional ethnography`,`Tracing how texts coordinate people's work across settings.`],[`Portraiture`,`A methodology seeking goodness and blending art and science.`],[`Conversation analysis`,`Fine-grained study of the sequential organization of talk.`]],
+goals:[`Define methodology and distinguish it from methods`,`Survey the main qualitative methodologies and the questions each answers`,`Write a methodology decision linking philosophy to methods`],
+book:[
+ {h:`Strategy versus technique`, level:'basic', html:`<p>A <b>method</b> is a technique: interviewing, observing, analyzing documents. A <b>methodology</b> is the overall strategy that explains why and how you use those techniques to answer a question. "I interviewed 18 students" describes methods. "I used constructivist grounded theory" names a methodology, which in turn implies theoretical sampling, constant comparison, memoing and building a theory.</p>`},
+ {h:`Questions and methodologies`, level:'basic', html:`<p>Match each research question to the methodology it calls for.</p>`, sim:'main', simTitle:`Which methodology does this question need?`},
+ {idea:true},
+ {h:`Your methodology decision`, level:'core', doit:true}
+],
+summary:[`Methodology is the strategy linking perspective to methods; methods are techniques.`,`Each methodology answers a characteristic kind of question.`,`Choose methodology by question and philosophical fit, and consider the strongest alternative.`],
+seminar:{
+ debates:[
+ {title:`Methodology vs. method`, text:`"I used interviews" answers a methods question. "I used constructivist grounded theory" answers a methodology question. A complete account gives both, and a justification of how the methodology determines the methods.`},
+ {title:`The "eighth moment" and beyond`, text:`Denzin and Lincoln narrate qualitative research through historical "moments": traditional, modernist, blurred genres, crisis of representation, postmodern, post-experimental, methodologically contested present, and the future. Knowing this history helps you locate current debates (e.g., post-qualitative inquiry, decolonizing methodologies).`}],
+ readings:[`Creswell, J. W., & Poth, C. N. (2018). <i>Qualitative inquiry and research design: Choosing among five approaches</i> (4th ed.). Sage.`,`Merriam, S. B., & Tisdell, E. J. (2016). <i>Qualitative research: A guide to design and implementation</i> (4th ed.). Jossey-Bass.`,`Smith, D. E. (2005). <i>Institutional ethnography: A sociology for people</i>. AltaMira.`,`Lawrence-Lightfoot, S., & Davis, J. H. (1997). <i>The art and science of portraiture</i>. Jossey-Bass.`,`Ellis, C., Adams, T. E., & Bochner, A. P. (2011). Autoethnography: An overview. <i>Forum Qualitative Sozialforschung / Forum: Qualitative Social Research, 12</i>(1), Article 10.`,`Gee, J. P. (2014). <i>An introduction to discourse analysis: Theory and method</i> (4th ed.). Routledge.`]},
+doit:{title:`Methodology decision memo`,
+ fields:[
+ {key:'mt_choice', label:'Your methodology (and school/variant)', short:true},
+ {key:'mt_logic', label:'Chain: epistemology → perspective → methodology → methods, one line each', rows:4},
+ {key:'mt_alt', label:'The strongest alternative methodology and why you rejected it', rows:3}],
+ template:`<b>Methodology:</b> {{mt_choice}}<br><b>Chain:</b><br>{{mt_logic}}<br><b>Alternative considered:</b> {{mt_alt}}`},
+practice:[
+ {q:`Tracing how a referral form coordinates teachers', counselors' and parents' work is…`, o:['Institutional ethnography','IPA'], a:0, w:`Smith's approach.`},
+ {q:`A methodology that searches for "goodness" is…`, o:['Portraiture','Critical discourse analysis'], a:0, w:`Lawrence-Lightfoot.`},
+ {q:`Fine-grained analysis of turn-taking in counseling sessions is…`, o:['Conversation analysis','Grounded theory'], a:0, w:`Sequential organization of talk.`},
+ {q:`"I used semistructured interviews" names a…`, o:['Method','Methodology'], a:0, w:`Technique.`},
+ {q:`A researcher studies her own experience of being a first-gen counselor in cultural context:`, o:['Autoethnography','Case study only'], a:0, w:`Ellis et al.`},
+ {q:`Cycles of plan–act–observe–reflect with participants:`, o:['Action research','Phenomenology'], a:0, w:`Kemmis & McTaggart.`}],
+quiz:[
+ {q:`Methodology is best defined as…`, o:[`The strategy linking perspective to methods`,`The list of data collection tools`], a:0, w:`Crotty.`},
+ {q:`Critical discourse analysis examines…`, o:['Language and power','Lived experience essence'], a:0, w:`Fairclough.`},
+ {q:`Which should lead methodology choice?`, o:['The research question and philosophy','Software availability'], a:0, w:`Fit.`}],
+defend:[
+ {q:`Why this methodology over the alternatives?`, a:`State the question's form (process, experience, culture, story, case, discourse, change), show the methodology answers that form, show coherence with your epistemology and perspective, and name what the alternative would have offered and why it fits less well.`},
+ {q:`Is your study really ethnographic?`, a:`Only if it involves sustained fieldwork and a cultural interpretation; otherwise I describe it as a basic qualitative study using observation.`},
+ {q:`Why not action research, given your equity aims?`, a:`(If not chosen:) The district partnership and timeline don't allow shared control; instead I build in community review and plan a follow-up PAR phase.`}],
+read:`Merriam (2009), Chapter 2; Creswell & Poth (2018); Crotty (1998), chapter 1 on methodology.`,
+next:['5.4 Grounded theory: three schools','5-4-grounded-theory.html']
+});
+</script>
+</body></html>

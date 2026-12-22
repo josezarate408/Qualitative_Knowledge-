@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Theoretical perspectives</title><link rel="stylesheet" href="../assets/lesson.css"></head>
+<body>
+<script src="../assets/lesson.js"></script>
+<script>
+Lesson({
+id:'5.2', level:4, title:'Theoretical perspectives',
+question:`Which lens is behind your methodology?`,
+intro:`<p>Between epistemology and methodology sits the <b>theoretical perspective</b>: the philosophical stance that informs the methodology and gives it its logic and criteria. Ethnography rests on interpretivism (often symbolic interactionism); phenomenological research rests on phenomenology as philosophy; participatory action research rests on critical inquiry.</p>
+<p>This isn't the same as your substantive theoretical framework (e.g., mental health literacy). It's the philosophical lens on human beings and the social world.</p>`,
+predict:{q:`is "critical race theory" a methodology?`, options:[`Yes`,`No, it's a theoretical perspective that can inform several methodologies`], answer:1,
+ go:`Match each assumption to the theoretical perspective it comes from.`,
+ reveal:`Theoretical perspectives (post-positivism; interpretivism with symbolic interactionism, phenomenology and hermeneutics; critical inquiry including critical theory, feminism, CRT and LatCrit; postmodernism/poststructuralism; posthumanism) supply the assumptions that methodologies put into practice.`},
+lab:{type:'sort', intro:`Which theoretical perspective does each assumption come from?`, buckets:['Post-positivism','Symbolic interactionism','Hermeneutics','Critical theory / CRT','Feminist','Poststructuralism','Posthumanism / new materialism'], items:[
+ {t:`People act toward things on the basis of the meanings those things have for them, and meanings arise from social interaction.`, b:'Symbolic interactionism', why:`Blumer's (1969) premises.`},
+ {t:`Understanding a text or action requires moving between parts and whole, and between the interpreter's horizon and the text's.`, b:'Hermeneutics', why:`Gadamer; Ricoeur.`},
+ {t:`Research must expose how race and racism are embedded in institutions and law, and center counter-narratives.`, b:'Critical theory / CRT', why:`Critical race theory.`},
+ {t:`Women's lives and gendered power should be central, and knowledge is situated (standpoint).`, b:'Feminist', why:`Standpoint theory (Harding; Hill Collins).`},
+ {t:`Discourses produce subjects; "at-risk youth" is a category produced by power/knowledge, not a natural kind.`, b:'Poststructuralism', why:`Foucault.`},
+ {t:`Agency is distributed across humans and non-humans: the sign-in tablet, the room, and the policy all act.`, b:'Posthumanism / new materialism', why:`Barad; Bennett; Latour.`},
+ {t:`Reality exists but can only be known imperfectly; bias should be minimized and claims are probabilistic.`, b:'Post-positivism', why:`Common in some case study and applied work.`}]},
+ideaTitle:`The main theoretical perspectives`,
+idea:`<table class="cmp"><tr><th>Perspective</th><th>Core idea</th><th>Typical methodologies</th></tr>
+<tr><td><b>Post-positivism</b></td><td>Fallible but real knowledge; control bias; validity tests</td><td>Some case study (Yin), coding-reliability TA</td></tr>
+<tr><td><b>Interpretivism</b>: symbolic interactionism</td><td>Meaning arises in interaction; the self is social (Mead, Blumer)</td><td>Grounded theory, ethnography</td></tr>
+<tr><td>Interpretivism: phenomenology</td><td>Return to lived experience as it appears (Husserl, Merleau-Ponty)</td><td>Phenomenological research</td></tr>
+<tr><td>Interpretivism: hermeneutics</td><td>Understanding is interpretive and historical (Heidegger, Gadamer)</td><td>Hermeneutic phenomenology, IPA, narrative</td></tr>
+<tr><td><b>Critical inquiry</b>: critical theory</td><td>Expose and transform domination (Frankfurt School; Freire)</td><td>Critical ethnography, PAR</td></tr>
+<tr><td>Critical: CRT / LatCrit</td><td>Racism is ordinary and structural; counter-storytelling; intersectionality</td><td>Counter-storytelling, testimonio, critical ethnography</td></tr>
+<tr><td>Critical: feminism</td><td>Gender and power; standpoint; Black feminist thought; Chicana feminist epistemology</td><td>Feminist interviewing, narrative, PAR</td></tr>
+<tr><td><b>Postmodernism / poststructuralism</b></td><td>Suspicion of grand narratives; discourse produces subjects (Lyotard, Foucault, Derrida)</td><td>Discourse analysis, deconstruction</td></tr>
+<tr><td><b>Posthumanism / new materialism</b></td><td>Decenters the human; matter and affect have agency (Barad, Braidotti)</td><td>Post-qualitative inquiry, "thinking with theory"</td></tr>
+<tr><td><b>Pragmatism</b></td><td>Knowledge judged by consequences (Dewey)</td><td>Mixed methods, action research</td></tr>
+<tr><td><b>Decolonial / Indigenous</b></td><td>Relationality, sovereignty, refusal of extractive research</td><td>Indigenous methodologies, community-based research</td></tr></table>
+<p>The perspective tells you what to look for and how to interpret. A symbolic interactionist analyzing Itzel asks how meanings of "help" form in interaction with her mother and tía. A CRT/LatCrit analysis asks how English-only services and immigration fear structure access. A poststructural analysis asks how the curriculum's discourse constructs a "help-seeking subject."</p>`,
+terms:[[`Theoretical perspective`,`The philosophical stance informing a methodology (Crotty).`],[`Standpoint`,`Knowledge is situated; marginalized standpoints can reveal what dominant ones obscure.`],[`Intersectionality`,`Interlocking systems of oppression (Crenshaw, 1989).`],[`Discourse`,`Systems of statements and practices that produce objects and subjects.`]],
+goals:[`Explain what a theoretical perspective is and how it differs from a theoretical framework`,`Describe interpretivism, critical inquiry, feminism, CRT/LatCrit, poststructuralism and posthumanism`,`Analyze the same data through different perspectives`],
+book:[
+ {h:`A lens on social life`, level:'basic', html:`<p>Between your epistemology and your methodology sits a <b>theoretical perspective</b>: a philosophical stance on what people and society are like. It gives a methodology its logic. Grounded theory makes sense because of symbolic interactionism's idea that meanings arise in interaction. Participatory action research makes sense because critical theory holds that research should help people change unjust conditions.</p>
+<p>This is different from the theoretical <i>framework</i> you met in Chapter 1.4 (a substantive theory of your topic, like mental health literacy). A study usually has both.</p>`},
+ {h:`Hearing perspectives`, level:'basic', html:`<p>Match each assumption to its perspective.</p>`, sim:'main', simTitle:`Which perspective is this?`},
+ {idea:true},
+ {h:`One excerpt, three readings`, level:'core', html:`<p>Take one line from Itzel: <i>"To go you have to sign in on the iPad by the door where everyone sees."</i></p>
+<ul><li><b>Symbolic interactionism</b> reads it as a story about meaning formed in anticipated interaction: signing in is a public act whose meaning ("she's loca," "something's wrong at home") is negotiated with peers.</li>
+<li><b>LatCrit</b> reads it as a story about institutional design: whose comfort the school was built for, and how visibility, language and immigration climate intersect to make help risky.</li>
+<li><b>New materialism</b> reads it as a story about an assemblage: the tablet, the doorway and the room are actors that help produce (non)help-seeking alongside people.</li></ul>
+<p>Same data, three findings. The perspective decides what counts as an explanation and what kind of change the findings point to.</p>`},
+ {h:`Choosing your perspective`, level:'core', doit:true}
+],
+summary:[`A theoretical perspective is the philosophical stance that gives a methodology its logic.`,`Main families: post-positivism, interpretivism, critical inquiry (critical theory, feminism, CRT/LatCrit), poststructuralism, posthumanism, pragmatism, decolonial approaches.`,`Perspective (philosophy) differs from framework (substantive theory); most studies need both.`,`The same data read through different perspectives yield different findings.`],
+seminar:{
+ debates:[
+ {title:`Theoretical perspective vs. theoretical framework`, text:`Students often confuse the philosophical perspective (e.g., symbolic interactionism) with the substantive framework (e.g., mental health literacy or community cultural wealth). Many proposals need both: one in the methodology chapter, one in the literature review.`},
+ {title:`Can perspectives be combined?`, positions:[[`Yes, carefully`,`Interpretivism plus a critical lens is common (e.g., constructivist GT informed by CRT).`],[`Caution`,`Some combinations conflict: post-positivist validity tests with poststructural claims that meaning is unstable.`]],
+  take:`Name the primary perspective and explain how any second lens is used.`}],
+ readings:[`Blumer, H. (1969). <i>Symbolic interactionism: Perspective and method</i>. Prentice-Hall.`,`Gadamer, H.-G. (2004). <i>Truth and method</i> (2nd rev. ed.; J. Weinsheimer & D. G. Marshall, Trans.). Continuum. (Original work published 1960)`,`Freire, P. (1970). <i>Pedagogy of the oppressed</i>. Herder and Herder.`,`Collins, P. H. (2000). <i>Black feminist thought: Knowledge, consciousness, and the politics of empowerment</i> (2nd ed.). Routledge.`,`Crenshaw, K. (1989). Demarginalizing the intersection of race and sex. <i>University of Chicago Legal Forum, 1989</i>(1), 139–167.`,`Foucault, M. (1977). <i>Discipline and punish: The birth of the prison</i> (A. Sheridan, Trans.). Pantheon.`,`Barad, K. (2007). <i>Meeting the universe halfway: Quantum physics and the entanglement of matter and meaning</i>. Duke University Press.`,`Jackson, A. Y., & Mazzei, L. A. (2012). <i>Thinking with theory in qualitative research: Viewing data across multiple perspectives</i>. Routledge.`]},
+doit:{title:`Choose and justify your theoretical perspective`,
+ fields:[
+ {key:'tp_primary', label:'Primary theoretical perspective', options:['Post-positivism','Interpretivism: symbolic interactionism','Interpretivism: phenomenology','Interpretivism: hermeneutics','Critical theory','CRT / LatCrit','Feminist / Chicana feminist','Poststructuralism','Posthumanism / new materialism','Pragmatism','Decolonial / Indigenous']},
+ {key:'tp_why', label:'Why it follows from your epistemology and fits your question', rows:3},
+ {key:'tp_second', label:'Any secondary lens, and how you\'ll use it without contradiction', rows:2},
+ {key:'tp_reading', label:'How it changes what you look for in the data', rows:2}],
+ template:`<b>Perspective:</b> {{tp_primary}}. {{tp_why}}<br><b>Secondary lens:</b> {{tp_second}}<br><b>In analysis:</b> {{tp_reading}}`},
+practice:[
+ {q:`"Meanings are handled in, and modified through, an interpretive process." This is…`, o:['Symbolic interactionism','Post-positivism'], a:0, w:`Blumer's third premise.`},
+ {q:`Freire's conscientização belongs to…`, o:['Critical theory / critical pedagogy','Phenomenology'], a:0, w:`Critical consciousness.`},
+ {q:`"Thinking with theory" across data is associated with…`, o:['Jackson & Mazzei','Glaser'], a:0, w:`Post-qualitative/poststructural analysis.`},
+ {q:`Intersectionality was named by…`, o:['Crenshaw','Blumer'], a:0, w:`Crenshaw (1989).`},
+ {q:`A methodology that seeks the essence of lived experience is grounded in…`, o:['Phenomenology','Pragmatism'], a:0, w:`Philosophical phenomenology.`},
+ {q:`Is CRT a methodology?`, o:['No, a theoretical perspective','Yes'], a:0, w:`It informs methodologies like counter-storytelling.`}],
+quiz:[
+ {q:`A theoretical perspective sits between…`, o:['Epistemology and methodology','Methods and analysis'], a:0, w:`Crotty's second level.`},
+ {q:`Grounded theory has historical roots in…`, o:['Symbolic interactionism (Chicago School)','Positivism only'], a:0, w:`Strauss trained in the Chicago tradition.`},
+ {q:`Standpoint theory holds that…`, o:[`Knowledge is situated in social position`,`All views are equally partial and irrelevant`], a:0, w:`Harding; Collins.`}],
+defend:[
+ {q:`Why symbolic interactionism?`, a:`Because my question is about how meanings of help-seeking are formed and modified in interaction with family, peers and school staff; Blumer's premises point me to those interactions and to students' definitions of situations.`},
+ {q:`You cite CRT but analyze individual attitudes. Is that coherent?`, a:`It would not be. I use LatCrit to analyze how institutional structures (language policy, visibility, immigration climate) shape students' accounts, and I report findings at that structural level, not as cultural deficits.`},
+ {q:`How is your theoretical perspective different from your theoretical framework?`, a:`The perspective is the philosophical lens on social life (interpretivism/symbolic interactionism); the framework is the substantive theory of the phenomenon (culturally relevant mental health literacy) drawn from the literature.`}],
+read:`Merriam (2009), Chapter 1; Crotty (1998), chapters 4–9 (each perspective has a chapter).`,
+next:['5.3 Choosing a methodology: the landscape','5-3-methodologies.html']
+});
+</script>
+</body></html>

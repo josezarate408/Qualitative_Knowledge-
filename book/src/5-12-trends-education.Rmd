@@ -1,0 +1,132 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Where is qualitative research in education heading, and how should those changes shape your own study?
+
+Qualitative research in education isn't a settled set of procedures. In the past fifteen years the field has been pushed in several directions at once: toward **humanizing, decolonizing and community-engaged** work; toward **post-qualitative and new materialist** inquiry that questions method itself; toward **transparency, reporting standards and open science**; toward **participatory and digital** methods; and, since 2023, into an open dispute about **generative AI** in analysis.
+
+This chapter surveys these currents as of late 2026, so you can read new studies with context and make informed choices of your own.
+
+## Six currents
+
+```{r trendsfig, hide=TRUE, fig.height=4.2, fig.cap="Six currents in qualitative research in education, pulling in different directions."}
+d <- data.frame(x = c(2, 5, 8, 2, 5, 8), y = c(7.5, 8.5, 7.5, 2.5, 1.5, 2.5),
+                lab = c("Humanizing & decolonizing", "Post-qualitative & new materialist", "Transparency & standards", "Participatory & youth-led", "Generative AI debate", "Digital & remote methods"),
+                fill = c(red, purple, blue, orange, grey, green))
+ggplot(d) + geom_label(aes(x, y, label = wrap(lab, 16), fill = fill), colour = "white", fontface = "bold", size = 4.6, label.padding = unit(.6, "lines"), lineheight = .95) +
+  annotate("text", x = 5, y = 5, label = "your study", size = 5.5, fontface = "italic", colour = "#555555") +
+  geom_segment(aes(x = 5, y = 5, xend = x, yend = y), colour = "#bbbbbb", linetype = 2, data = transform(d, x = 5 + (x - 5) * .62, y = 5 + (y - 5) * .55)) +
+  scale_fill_identity() + coord_cartesian(xlim = c(0, 10), ylim = c(0, 10)) + blank
+```
+
+::: {.box .worked}
+**Problem.** Match each development to a current: (a) high school students lead research on school climate and present to the board; (b) a journal requires a JARS-Qual checklist; (c) a study refuses pre-set methodology and "thinks with" Barad and Deleuze instead of coding.
+
+1. (a) **participatory and youth-led**.
+2. (b) **transparency and standards**.
+3. (c) **post-qualitative and new materialist**.
+
+**Answer:** participatory, transparency, post-qualitative.
+:::
+
+::: {.box .sim}
+Match six developments to the trend they belong to.
+
+<a class="simlink" href="../lessons/5-12-trends-education.html#mainsim">Open the simulation: Which trend is this? →</a>
+:::
+
+## Humanizing, decolonizing and desire-based research
+
+Paris and Winn's *Humanizing Research* (2014) brought together approaches to qualitative and ethnographic inquiry with youth and communities built on relationships of care, dignity and reciprocity. Related currents include Indigenous and decolonizing methodologies (Smith, 2021; Wilson, 2008); Tuck and Yang's argument for **refusal**, a community's right to decline being researched and a researcher's decision not to produce certain knowledge; and **desire-based** rather than damage-centered research (Tuck, 2009), which asks about hope, complexity and agency as well as harm.
+
+::: {.box .worked}
+**Problem.** Name two concrete practices that would make the Puentes study more humanizing.
+
+1. A youth advisory group that helps shape the questions and reviews findings.
+2. Asset-oriented questions ("Who helps you? What works in your family?") alongside questions about barriers.
+3. Returning findings to students and families in bilingual, accessible forms.
+
+**Answer:** any two of these, each moving the study from extracting data toward relationship and reciprocity.
+:::
+
+## Post-qualitative inquiry and new materialisms
+
+Elizabeth St. Pierre introduced "post qualitative" inquiry around 2011, critiquing what she called conventional humanist qualitative inquiry: methods-driven research shaped by textbooks, publishing norms, and the evidence-based "what works" movement in U.S. education after No Child Left Behind. Post-qualitative inquiry draws on poststructuralism, posthumanism and new materialism (Barad, Deleuze), refuses pre-set methodology, and favors **thinking with theory** (Jackson & Mazzei, 2012) over coding. Critics ask how readers can evaluate claims, and how students can learn, without method.
+
+::: {.box .worked}
+**Problem.** Why might a Puentes researcher draw on post-qualitative critiques but still use a conventional design?
+
+1. The study aims to give schools practice recommendations, which require accountable empirical claims.
+2. Post-qualitative critiques still help: they prompt reflection on how coding procedures shape what counts as a finding.
+
+**Answer:** use the critique to stay reflexive about method while keeping a design whose claims can be evaluated.
+:::
+
+## Transparency, standards and open science
+
+APA's **JARS-Qual** (Levitt et al., 2018), **COREQ** and **SRQR** have made method reporting more explicit, and journals increasingly ask about data availability. Debates continue over whether open qualitative data are ethical, given re-identification risks and consent that rarely anticipates reuse, and whether checklists encourage box-ticking rigor rather than thoughtful methodology.
+
+::: {.box .worked}
+**Problem.** A journal asks you to share the Puentes transcripts in a public repository. What do you do?
+
+1. Recognize the risks: minors, small community, immigration-related content.
+2. Check what participants consented to: reuse wasn't included.
+3. Offer alternatives: share the codebook, memos, coding structure and de-identified excerpts; deposit data under controlled access only if consent allows.
+
+**Answer:** share analytic materials and explain why full transcripts can't be made public.
+:::
+
+## Generative AI in qualitative analysis
+
+Since 2023, qualitative software and large language models have been used to transcribe, summarize, suggest codes and propose themes, prompting a polarized debate. In 2025, Jowsey, Braun, Clarke, Lupton and Fine published an open letter in *Qualitative Inquiry*, signed by over 400 qualitative researchers, arguing that reflexive approaches such as reflexive thematic analysis require a subjective, positioned researcher, so generative AI is methodologically incongruent with them; they also raised social and environmental justice concerns. Responses (for example, Friese et al., 2026) called for moving beyond binary positions: distinguishing AI-led from human-led analysis, keeping interpretive authority with the researcher, and governing risks. Others call for **technological reflexivity**: examining how tools shape interpretation.
+
+::: {.box .mistake}
+Uploading identifiable interview transcripts, especially minors', to a public AI tool without ethics approval and consent is a confidentiality breach, whatever your view of AI in analysis.
+:::
+
+::: {.box .worked}
+**Problem.** Write a generative AI policy for the Puentes study.
+
+1. **Methodology:** reflexive TA, so interpretation stays with the researcher; no AI coding or theme generation.
+2. **Possible use:** secure, institutionally approved transcription, if the ethics board approves.
+3. **Data protection:** no transcripts in public tools.
+4. **Disclosure:** state exactly what was and wasn't used.
+
+**Answer:** a policy aligned with the methodology, protective of participants, and transparent.
+:::
+
+## Participatory and digital methods
+
+**YPAR**, research–practice partnerships and community-based participatory research are increasingly common and funded in education, with attention to compensation, authorship and shared power (Chapter 5.6). **Video interviews, digital ethnography, social media data and multimodal analysis** became mainstream after 2020, raising questions about privacy, platforms and consent (Chapter 5.7).
+
+::: {.box .worked}
+**Problem.** Position the Puentes study among the six currents.
+
+1. **Humanizing:** youth advisory group, asset-oriented questions, reciprocity.
+2. **Transparency:** JARS-Qual reporting, an audit trail, a careful data-sharing statement.
+3. **GenAI:** a stated policy aligned with reflexive analysis.
+4. **Considered but not adopted:** post-qualitative inquiry (practice aims) and full YPAR (timeline), with a planned participatory follow-up.
+
+**Answer:** a study that draws deliberately on some currents and explains its choices on the others.
+:::
+
+::: {.box .remember}
+Know the currents shaping the field and make deliberate, stated choices about each: how humanizing your study is, how transparent, whether and how you use AI, and why.
+:::
+
+::: {.box .yourturn}
+Position your study among current trends, write your generative AI policy, and name one humanizing practice.
+
+<a class="simlink" href="../lessons/5-12-trends-education.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Humanizing, decolonizing and desire-based research center relationships, reciprocity and community.
+- Post-qualitative inquiry questions method itself and draws on posthumanist and new materialist theory.
+- Reporting standards and open-science pressures increase transparency but raise ethical tensions for qualitative data.
+- Generative AI in analysis is actively debated; align any use with your methodology, protect participant data and disclose it.
+- Participatory and digital methods continue to grow.
+
+**Read more.** Paris, D., & Winn, M. T. (Eds.) (2014), *Humanizing research*; St. Pierre, E. A. (2021), *Qualitative Inquiry, 27*(1), 3–9; Jowsey, T., Braun, V., Clarke, V., Lupton, D., & Fine, M. (2025), We reject the use of generative artificial intelligence for reflexive qualitative research, *Qualitative Inquiry*; Friese, S., Nguyen-Trung, K., Powell, S., & Morgan, D. L. (2026), Beyond binary positions, *Qualitative Inquiry*.

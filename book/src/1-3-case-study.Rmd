@@ -1,0 +1,145 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+When is a study a "case study," and when is it just a study of a topic?
+
+"I'm doing a case study of Latinx teens' attitudes toward therapy," a student announces. Her methods professor asks one question: *How many people could you possibly interview?* The answer, "as many as exist," is the problem. A case study is defined by its unit of analysis: a single, bounded system.
+
+This chapter explains what makes something a case, the special features of case studies, the kinds of case study, how to design one, and its strengths and limitations.
+
+## What makes something a case
+
+In everyday talk, "a case" can mean almost anything. In qualitative research it has a precise meaning: a **single, bounded system**, a thing with edges. One student. One classroom. One program in one year. One school's response to a new policy. What makes a study a case study is not its topic or its methods but its **unit of analysis**: the bounded thing you're trying to understand as a whole.
+
+A quick check is the **fence test**. Picture drawing a fence around what you're studying. Is there a limit, at least in principle, to how many people you could interview or how much time you could spend observing? If the pool of possible participants is endless (all Latinx teens; everyone who has felt stigma), you have a topic, not yet a case.
+
+::: {.box .plain}
+A case is something you can draw a fence around: a person, a program, a school, a group, a policy, in a particular time and place.
+:::
+
+::: {.box .worked}
+**Problem.** Apply the fence test: (a) the literacy unit at Lincoln High in 2026–27; (b) Latinx adolescents' attitudes toward therapy; (c) one counselor's first year using the curriculum; (d) how students experience stigma.
+
+1. (a) One program, one place, one year: finite people and time. **Bounded.**
+2. (b) No limit on who could be included. **Not yet a case.**
+3. (c) One person over one year. **Bounded.**
+4. (d) A phenomenon, not an entity. **Not a case**; better suited to a basic study or phenomenology.
+
+**Answer:** (a) and (c) are cases; (b) and (d) are topics that would need bounding.
+:::
+
+## Special features of case studies
+
+Merriam describes three special features.
+
+- **Particularistic:** the study focuses on a particular situation, event, program or person, and what that particular case reveals about a larger issue.
+- **Descriptive:** the end product is a rich, "thick" description of the case and its context.
+- **Heuristic:** the study illuminates the reader's understanding; it can bring new meaning, extend experience or confirm what is known.
+
+Because the case is studied as a whole, case studies usually combine several kinds of data, often interviews, observation and documents, to build a holistic picture.
+
+::: {.box .worked}
+**Problem.** A report on one school's first year with the curriculum includes a 20-page description of the school, its students, its schedule and its wellness center, then shows how one teacher's adaptations changed students' participation. Point to each special feature.
+
+1. **Particularistic:** one school, one teacher's adaptations.
+2. **Descriptive:** the 20-page thick description of context.
+3. **Heuristic:** it shows readers how curriculum adaptation can change participation, which they can relate to their own schools.
+
+**Answer:** all three features are present.
+:::
+
+## Kinds of case studies
+
+Case studies can be described by why the case was chosen.
+
+| Kind | Why this case | Puentes example |
+|---|---|---|
+| **Intrinsic** | The case itself is of interest. | The only school in the state that teaches the unit in Spanish and Mixteco. |
+| **Instrumental** | The case helps understand a broader issue. | One school, studied to understand how teachers adapt culturally responsive curricula. |
+| **Multisite (collective)** | Several cases are compared; variation strengthens interpretation and transferability. | Three schools with different implementation models. |
+
+Case studies can also be described by discipline (ethnographic, historical, psychological, sociological case studies) or by purpose (descriptive, interpretive or evaluative).
+
+```{r kinds, hide=TRUE, fig.height=2.6, fig.cap="Three reasons to choose a case: for itself, for what it shows about something larger, or to compare several cases."}
+flow(c("Intrinsic", "Instrumental", "Multisite"), fills = c(blue, orange, green),
+     sub = c("the case itself matters", "the case illuminates an issue", "several cases, compared"))
+```
+
+::: {.box .worked}
+**Problem.** Choose the kind: (a) A school board wants to understand why its own wellness center closed after one year. (b) You want findings useful to districts with very different resources.
+
+1. (a) Interest is in this case for its own sake: **intrinsic**.
+2. (b) Variation across cases is the point: **multisite**.
+
+**Answer:** (a) intrinsic; (b) multisite.
+:::
+
+## Designing a case study
+
+1. **Bound the case.** Name who, where and when, and what is inside and outside the fence.
+2. **Decide the kind**: intrinsic, instrumental or multisite.
+3. **Select the case purposefully** using criteria (Chapter 1.5).
+4. **Sample within the case**: people, events, times and documents.
+5. **Collect multiple kinds of data**: interviews, observation, documents.
+6. **Analyze within the case**, then across cases in a multisite design.
+7. **Write a thick description** so readers can judge how the case relates to their settings.
+
+::: {.box .mistake}
+Calling a study a case study doesn't make it one. If you can't say where the fence is, the case isn't bounded and the design isn't yet a case study.
+:::
+
+::: {.box .worked}
+**Problem.** Bound an instrumental case for the Puentes study.
+
+1. **Who:** 10th-grade health students, their three teachers and two counselors.
+2. **Where:** Lincoln High School, a Central Valley high school in its first year of the unit.
+3. **When:** August to June of one school year.
+4. **Why instrumental:** to understand how first-generation Latinx students take up culturally responsive mental health literacy.
+
+**Answer:** "An instrumental case study of 10th-grade health classes at Lincoln High during the unit's first year (August–June), including about 180 students, 3 teachers and 2 counselors."
+:::
+
+::: {.box .sim}
+Practice the fence test on six candidates from the Puentes district.
+
+<a class="simlink" href="../lessons/1-3-case-study.html#mainsim">Open the simulation: Bounded or not? →</a>
+:::
+
+## Strengths and limitations
+
+**Strengths.** Case studies offer holistic accounts of complex social units with many interacting variables. They're anchored in real-life situations and are especially useful for advancing practice, informing policy and evaluating programs.
+
+**Limitations.** They take time and money. They depend heavily on the researcher's sensitivity and integrity. A thick description can be too long for busy policymakers. And readers often ask whether findings from one case generalize. Qualitative researchers answer with **transferability**: give enough description for readers to judge fit with their own settings (Chapter 3.3).
+
+::: {.box .worked}
+**Problem.** A reviewer writes: "One school can't tell us anything about other schools." Respond.
+
+1. Statistical generalization isn't the aim; understanding how a process works in context is.
+2. The case was chosen because it illuminates a broader issue (instrumental).
+3. Thick description of the school, students and implementation lets readers judge how far findings transfer.
+4. A multisite design could extend the study.
+
+**Answer:** "The case is instrumental and richly described, so readers can judge transferability; a follow-up multisite design would test the patterns across settings."
+:::
+
+::: {.box .remember}
+A case is a bounded system. If you can draw the fence, you can design the case study.
+:::
+
+::: {.box .yourturn}
+Decide whether your study could be a case study, draw its boundary, and apply the fence test.
+
+<a class="simlink" href="../lessons/1-3-case-study.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- A case is a single bounded system; a case study is defined by its unit of analysis, not its methods.
+- Use the fence test: if there's no limit to who could be included, the case isn't bounded yet.
+- Case studies are particularistic, descriptive and heuristic.
+- Intrinsic cases matter for themselves; instrumental cases illuminate a broader issue; multisite designs compare cases.
+- Design steps: bound, choose the kind, select purposefully, sample within, use multiple data sources, analyze within and across, describe richly.
+- Case studies are holistic and practice-relevant but costly; transferability is judged by readers.
+
+**Read more.** Merriam (2009), Chapter 3, "Qualitative case study research"; Stake, R. E. (1995), *The art of case study research*; Yin, R. K. (2018), *Case study research and applications* (6th ed.).

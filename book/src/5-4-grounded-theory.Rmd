@@ -1,0 +1,138 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+If two studies both say "grounded theory," are they doing the same thing?
+
+One study uses a coding paradigm of conditions, actions and consequences, and reviews the literature early. Another insists on emergence, avoids the literature until late, and calls the first one "forcing." A third positions the researcher as co-constructing the theory with participants. All three are grounded theory. They belong to different schools, with different epistemologies.
+
+This chapter explains the shared core of grounded theory, its three main schools, how coding and memoing work in each, and how to judge a grounded theory study.
+
+## Building theory from the ground up
+
+In 1967, Barney Glaser and Anselm Strauss argued that sociologists spent too much time testing grand theories and too little generating new ones from data. Their alternative, **grounded theory**, builds an explanation of a social process directly from what people say and do.
+
+All versions share a core.
+
+- **Simultaneous data collection and analysis.**
+- **Constant comparison**: incident with incident, incident with category, category with category.
+- **Theoretical sampling**: choosing the next data to develop emerging concepts, not people chosen in advance.
+- **Memo writing** throughout.
+- **Theoretical sensitivity**: the ability to recognize what's significant in data.
+- Building toward a **core category** that integrates the theory.
+- **Theoretical saturation**: categories are fully developed in their properties and dimensions.
+
+```{r gtcycle, hide=TRUE, fig.height=2.7, fig.cap="The grounded theory cycle: each round of analysis decides what data to collect next."}
+flow(c("Collect", "Code & compare", "Memo", "Sample theoretically"), fills = c(blue, orange, purple, green), sub = c("interviews, observation", "constant comparison", "develop categories", "go where the theory needs"))
+```
+
+::: {.box .worked}
+**Problem.** After eight Puentes interviews, the category "testing the waters" (indirect disclosure to gauge a parent's response) is emerging, but you know little about what happens when the parent responds badly. What does theoretical sampling tell you to do?
+
+1. Identify the underdeveloped property: the parent's response.
+2. Sample for that property: students whose indirect disclosure met a negative response, and perhaps a few parents.
+3. Compare their accounts with the existing category.
+
+**Answer:** recruit participants who can develop the "parent's response" property, rather than simply more of the same students.
+:::
+
+## Three schools
+
+| | Classic (Glaser) | Straussian (Strauss & Corbin) | Constructivist (Charmaz) |
+|---|---|---|---|
+| Epistemology | theory "emerges"; leans post-positivist or critical realist | pragmatist and interpretive | constructivist: theory is co-constructed |
+| Coding | substantive (open, selective) and theoretical coding | open, axial, selective; the paradigm model; the conditional/consequential matrix | initial (line-by-line, gerunds), focused, theoretical |
+| Literature | delay until the theory is emerging | can inform analysis | used reflexively; review often written later |
+| Researcher | neutral and open | systematic analyst | reflexive co-constructor; positionality central |
+| Product | a theory of how participants resolve their main concern | a theory with conditions, actions and consequences | an interpretive theory that is plausible, useful and situated |
+
+Glaser (1992) criticized Strauss and Corbin's procedures as **forcing** data into preconceived frames instead of letting theory **emerge**. Charmaz built on both but repositioned grounded theory within constructivism, emphasizing reflexivity and attention to power. Later developments include Clarke's **situational analysis**, which maps human and nonhuman elements, discourses and positions in a situation, and Thornberg's **informed grounded theory**, which uses the literature reflexively throughout.
+
+::: {.box .worked}
+**Problem.** Attribute each statement to a school: (a) "Code with gerunds to stay close to action: 'protecting family,' 'testing disclosure.'" (b) "Use the paradigm model of conditions, actions/interactions and consequences." (c) "All is data; don't read the literature until the theory is emerging."
+
+1. (a) initial coding with gerunds: **Charmaz**.
+2. (b) the paradigm model: **Strauss and Corbin**.
+3. (c) "all is data" and delaying the literature: **Glaser**.
+
+**Answer:** constructivist, Straussian, classic.
+:::
+
+::: {.box .sim}
+Attribute seven statements to the grounded theory school that would make them.
+
+<a class="simlink" href="../lessons/5-4-grounded-theory.html#mainsim">Open the simulation: Which school is speaking? →</a>
+:::
+
+## Coding in grounded theory
+
+In **Charmaz's** constructivist version, coding proceeds in phases.
+
+1. **Initial coding:** line by line, using **gerunds** (words ending in -ing) to stay close to action: *handling it alone*, *protecting mom*, *testing disclosure*.
+2. **Focused coding:** selecting the most significant or frequent initial codes and using them to sort larger amounts of data.
+3. **Theoretical coding:** specifying how focused codes relate to each other, building toward a theory.
+
+**Strauss and Corbin** add **axial coding**, relating categories to their subcategories along the paradigm model, and **selective coding**, integrating categories around a core category.
+
+::: {.box .worked}
+**Problem.** Write gerund codes for: "I told my mom about the class. Not about me, just the class. She actually listened."
+
+1. What is Itzel doing? *Talking about the class instead of herself.*
+2. Why? *Protecting herself and her mother while testing the topic.*
+3. What happened? *Finding her mother receptive.*
+
+**Answer:** *disclosing indirectly*, *testing the waters*, *gauging the parent's response*, *finding an opening*.
+:::
+
+## Memos and the core category
+
+**Memos** are where grounded theory happens. They define categories, record comparisons, explore relationships, raise questions for theoretical sampling, and are finally **sorted** to build the structure of the theory. A **core category** is the concept that accounts for the most variation and links the others. In Glaser's terms, it often names how participants resolve their **main concern**.
+
+::: {.box .worked}
+**Problem.** The Puentes focused codes include *protecting the family*, *testing the waters*, *finding a bridge adult*, *feeling exposed at school* and *finding words from home*. Propose a core category and test it.
+
+1. Ask what students' main concern is: getting help without betraying or burdening the family.
+2. Propose a core category: **negotiating loyalty**.
+3. Test: does it link the others? Protecting the family is loyalty; testing the waters and bridge adults are ways of negotiating it; feeling exposed raises its cost; familiar words lower it.
+4. Check negative cases (a student who went straight to the counselor).
+
+**Answer:** "negotiating loyalty," provisionally, pending negative-case analysis.
+:::
+
+## Judging a grounded theory study
+
+Charmaz suggests four criteria for constructivist grounded theory: **credibility** (enough data, systematic comparisons, strong links between data and argument), **originality**, **resonance** (the theory makes sense to participants and people in similar circumstances) and **usefulness**. Glaser emphasized **fit**, **workability**, **relevance** and **modifiability**.
+
+::: {.box .mistake}
+Many studies call themselves grounded theory but sample everyone in advance and report themes rather than a theory. Without theoretical sampling and an integrated theory, call the study what it is: a basic qualitative study using constant comparison.
+:::
+
+::: {.box .worked}
+**Problem.** A study says: "We used grounded theory. All 18 participants were recruited at once with fixed criteria; findings are presented as four themes." Evaluate it.
+
+1. Theoretical sampling is missing: all participants were chosen in advance.
+2. No integrated theory: four themes, no core category, no relationships.
+3. Recommendation: relabel as a basic qualitative study, or add theoretical sampling and theory integration.
+
+**Answer:** it uses grounded theory techniques but isn't a grounded theory.
+:::
+
+::: {.box .remember}
+Grounded theory is defined by building theory through constant comparison and theoretical sampling. Name your school, because it decides your coding, your use of literature and what your theory claims to be.
+:::
+
+::: {.box .yourturn}
+Write gerund codes, a memo on one emerging category, and a theoretical sampling plan.
+
+<a class="simlink" href="../lessons/5-4-grounded-theory.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Grounded theory builds theory from data through simultaneous collection and analysis, constant comparison, theoretical sampling and memos, toward a core category.
+- Classic (Glaser), Straussian (Strauss & Corbin) and constructivist (Charmaz) schools differ in epistemology, coding procedures and use of literature.
+- Charmaz's coding moves from initial (gerund) to focused to theoretical coding; Strauss and Corbin use open, axial and selective coding.
+- Theoretical saturation means categories are fully developed, not that topics repeat.
+- Without theoretical sampling and an integrated theory, a study isn't grounded theory.
+
+**Read more.** Glaser, B. G., & Strauss, A. L. (1967), *The discovery of grounded theory*; Corbin, J., & Strauss, A. (2015), *Basics of qualitative research* (4th ed.); Charmaz, K. (2014), *Constructing grounded theory* (2nd ed.); Clarke, A. E., Friese, C., & Washburn, R. S. (2018), *Situational analysis* (2nd ed.).

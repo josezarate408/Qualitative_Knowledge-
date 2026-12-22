@@ -1,0 +1,134 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Can you study an experience without your own assumptions getting in the way, and should you even try?
+
+You want to study the lived experience of adolescents who interpret for a parent in a mental health appointment. A descriptive phenomenologist tells you to bracket your assumptions. A hermeneutic phenomenologist tells you that's impossible: you can only understand through your own pre-understandings. The disagreement goes back to Husserl and his student Heidegger, and it decides how you analyze and what you claim.
+
+This chapter explains what phenomenology studies, its three main traditions, how analysis works in each, and how to judge a phenomenological study.
+
+## The study of lived experience
+
+**Phenomenology** asks: what is this experience like for the people who live it? Not what causes it or how often it happens, but its texture and structure as lived. Phenomenological studies usually gather rich first-person descriptions from people who share an experience, and analyze them with great care to stay close to that experience.
+
+::: {.box .worked}
+**Problem.** Which of these is a phenomenological question? (a) How many teens interpret for their parents? (b) What predicts language brokering stress? (c) What is it like to translate a doctor's questions about your parent's mental health?
+
+1. (a) asks how many: a survey question.
+2. (b) asks about prediction: a quantitative question.
+3. (c) asks what an experience is like for those who live it: **phenomenological**.
+
+**Answer:** (c).
+:::
+
+## Three traditions
+
+| | Descriptive | Hermeneutic | Interpretative phenomenological analysis (IPA) |
+|---|---|---|---|
+| Philosophical root | Husserl: "to the things themselves" | Heidegger (being-in-the-world), Gadamer (fusion of horizons) | Husserl and Heidegger, hermeneutics and idiography |
+| Researcher | brackets presuppositions (**epoche**) | pre-understandings acknowledged and used | **double hermeneutic**; reflexive interpreter |
+| Aim | the essential, invariant structure of an experience | interpretive understanding of meaning in context | a detailed account of how particular people make sense of a significant experience |
+| Sample | people who share the experience | varied; may also use texts, art and anecdotes | small and homogeneous (often 3–10) |
+| Analysis | Giorgi: meaning units → transformations → general structure; Moustakas: horizontalization → invariant constituents → textural and structural descriptions → composite essence | van Manen: holistic, selective and line-by-line reading; reflection on lived existentials; writing and rewriting | exploratory notes → experiential statements → personal experiential themes → group experiential themes |
+
+The **double hermeneutic** means the researcher is trying to make sense of the participant trying to make sense of their experience. **Idiography** is IPA's commitment to analyzing each case in depth before looking across cases.
+
+```{r phenotrad, hide=TRUE, fig.height=2.9, fig.cap="Phenomenological traditions range from describing essences with assumptions bracketed to openly interpretive accounts."}
+spectrum(c("Descriptive", "IPA", "Hermeneutic"), "bracket and describe", "interpret through pre-understanding",
+         notes = c("Husserl, Giorgi, Moustakas", "Smith, Flowers & Larkin", "Heidegger, Gadamer, van Manen"), col = blue)
+```
+
+::: {.box .worked}
+**Problem.** A researcher writes: "I am making sense of how students make sense of interpreting for their parents." Which tradition, and which key idea?
+
+1. Two layers of sense-making: the participant's and the researcher's.
+2. That's the **double hermeneutic**.
+
+**Answer:** IPA.
+:::
+
+::: {.box .sim}
+Sort six practices into descriptive phenomenology, hermeneutic phenomenology or IPA.
+
+<a class="simlink" href="../lessons/5-5-phenomenology.html#mainsim">Open the simulation: Descriptive, hermeneutic or IPA? →</a>
+:::
+
+## Descriptive phenomenology in practice
+
+In descriptive phenomenology the researcher first writes an **epoche**, setting aside presuppositions so the phenomenon can show itself. **Horizontalization** treats every statement as having equal weight at first; **imaginative variation** varies features of the experience to find what is invariant, what the experience could not be without. Moustakas then writes **textural** descriptions (what was experienced) and **structural** descriptions (how it was experienced), combined into a **composite description of the essence**. Giorgi's method divides each transcript into **meaning units**, transforms them into psychologically sensitive expressions, and synthesizes a general structure.
+
+::: {.box .worked}
+**Problem.** Write two horizontalized statements and one structural element from: "I had to say it in Spanish to my own mom. I didn't want to say it right. I made it softer."
+
+1. **Statement:** translating a clinical question to one's own parent.
+2. **Statement:** deliberately softening the translation.
+3. **Structural element (how):** the experience is structured by holding two roles at once, voice of the clinician and protector of the parent.
+
+**Answer:** each statement is listed with equal weight first; the structural element names the "how" of the experience.
+:::
+
+## IPA in practice
+
+IPA analysis proceeds case by case.
+
+1. **Read and re-read** one transcript.
+2. Write **exploratory notes**: descriptive (what is said), linguistic (how it's said: repetition, metaphor, pronouns) and conceptual (interpretive questions).
+3. Turn notes into **experiential statements**: short phrases capturing the meaning of a chunk.
+4. Cluster statements into **personal experiential themes** for that case.
+5. Repeat for each case, then look across cases for **group experiential themes**, attending to divergence as well as convergence.
+
+IPA's second edition (Smith, Flowers & Larkin, 2022) renamed "emergent themes" as experiential statements and "superordinate themes" as personal and group experiential themes.
+
+::: {.box .worked}
+**Problem.** Write exploratory notes and two experiential statements for Itzel: "I felt like I was the doctor and the daughter at the same time and neither one was really me."
+
+1. **Descriptive:** feeling in two roles at once.
+2. **Linguistic:** the pairing "doctor and daughter"; "neither one was really me" signals loss of self.
+3. **Conceptual:** language brokering as a collapse of roles; protecting the parent while standing in for authority.
+4. **Experiential statements:** "Speaking for the doctor while protecting my mother"; "Losing myself between two roles."
+
+**Answer:** notes at three levels, condensed into two experiential statements.
+:::
+
+## Bracketing and quality
+
+Can a researcher really bracket assumptions? Giorgi treats bracketing as an attitude of openness, not the erasure of the self. Heidegger and Gadamer argue that we are always already interpreting from within a historical horizon. Many researchers take a middle path: they **reflexively manage** pre-understandings (Dahlberg calls it "bridling"), documenting them in a journal.
+
+Some phenomenological philosophers argue that IPA is closer to thematic analysis with phenomenological vocabulary; IPA's authors reply that it is grounded in phenomenology, hermeneutics and idiography. If you choose IPA, know both sides.
+
+::: {.box .mistake}
+A "phenomenological study" with 30 varied participants, brief interviews, general thematic coding and no discussion of bracketing or interpretation is usually generic description wearing a phenomenological label.
+:::
+
+::: {.box .worked}
+**Problem.** Redesign that study as IPA.
+
+1. **Phenomenon:** interpreting for a parent in mental health care.
+2. **Sample:** 6–8 students who share this experience (homogeneous).
+3. **Data:** long semistructured interviews inviting rich, concrete accounts.
+4. **Analysis:** case by case, with exploratory notes, experiential statements, then personal and group experiential themes.
+5. **Researcher:** acknowledge the double hermeneutic and keep a reflexive journal.
+
+**Answer:** a small, homogeneous, idiographic study with interpretive analysis made explicit.
+:::
+
+::: {.box .remember}
+Phenomenology studies lived experience. Decide whether you're describing an essence (bracketing) or interpreting meaning (hermeneutics or IPA), and follow that tradition's analytic steps.
+:::
+
+::: {.box .yourturn}
+Write your pre-understandings, exploratory notes and experiential statements on an interview excerpt.
+
+<a class="simlink" href="../lessons/5-5-phenomenology.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Phenomenology studies the structure and meaning of lived experience.
+- Descriptive phenomenology brackets assumptions to describe essences (Husserl, Giorgi, Moustakas).
+- Hermeneutic phenomenology treats understanding as interpretive (Heidegger, Gadamer, van Manen).
+- IPA combines phenomenology, hermeneutics and idiography, with a double hermeneutic; analysis moves from exploratory notes to experiential statements to personal and group experiential themes.
+- Whether bracketing is possible is debated; reflexive management of pre-understandings is common.
+
+**Read more.** Merriam (2009), Chapters 2 and 8 (phenomenology); Giorgi, A. (2009), *The descriptive phenomenological method in psychology*; Moustakas, C. (1994), *Phenomenological research methods*; van Manen, M. (2016), *Researching lived experience* (2nd ed.); Smith, J. A., Flowers, P., & Larkin, M. (2022), *Interpretative phenomenological analysis* (2nd ed.).

@@ -1,0 +1,175 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+What kind of question can only qualitative research answer, and what makes a study qualitative in the first place?
+
+A school district adopts a culturally responsive mental health literacy unit for its 10th-grade health classes. A year later, a survey shows that students' stigma scores went down. But almost none of them went to the school counselor. The numbers can tell you *that* this happened. They can't tell you *why*: what students thought "getting help" meant, what their families expected, what it felt like to walk past the wellness center. Questions like these need a different kind of research.
+
+This chapter introduces qualitative research: the questions it answers, the philosophical assumptions underneath it, the four features every qualitative study shares, and how to write a first research question. Throughout the book you'll design and carry out one study, the **Puentes** study, built around exactly this puzzle.
+
+## What qualitative research is
+
+All research is a systematic way of finding things out. What makes research *qualitative* is the kind of thing it tries to find out. Quantitative research asks how much, how many, how often, and whether one variable predicts another. Qualitative research asks what something **means** to the people living it, how a **process** unfolds, and how people **make sense** of their worlds.
+
+Picture two researchers walking into the same high school. The first hands out a survey: on a scale from 1 to 5, how comfortable would you be talking to a counselor? The second sits with a student for an hour and asks, "Tell me about the last time something felt really hard. What did you do?" Both are doing legitimate research. They produce different knowledge. The survey tells you how comfort is distributed across hundreds of students. The conversation tells you why one student didn't go, in her own words, with the family history, school routines and feelings that shaped her decision.
+
+Merriam describes qualitative researchers as interested in how people interpret their experiences, how they construct their worlds, and what meaning they attribute to their experiences. The data are usually words and images: interview transcripts, notes from observation, documents, photographs. The findings are descriptions, categories, themes and interpretive models rather than numbers.
+
+::: {.box .plain}
+Quantitative research measures how much of something there is. Qualitative research asks what that something is, for the people who live it.
+:::
+
+::: {.box .worked}
+**Problem.** For each question, decide whether qualitative or quantitative research is the better fit: (a) What percentage of 10th graders know the crisis text line number? (b) How do students decide whom to tell first when they feel overwhelmed? (c) Is stigma score correlated with GPA? (d) What does "asking for help" mean in families where the teen is the main English speaker?
+
+1. (a) asks *how many*: a proportion across a population. **Quantitative.**
+2. (b) asks *how* a decision unfolds, from the student's point of view. **Qualitative.**
+3. (c) asks about a relationship between two measured variables. **Quantitative.**
+4. (d) asks what something *means*, in a specific context. **Qualitative.**
+
+**Answer:** (a) and (c) quantitative; (b) and (d) qualitative. A useful test: if the answer is a number, it's quantitative; if it's a description of meaning or process, it's qualitative.
+:::
+
+## Where research begins: worldviews
+
+Before you choose a method, you already hold assumptions about two big questions. What is reality like? That's **ontology**. How can we know it? That's **epistemology**. Most people never write these down, but they shape everything: which questions seem worth asking, what counts as evidence, and what a good answer looks like. Merriam describes four broad orientations.
+
+| Orientation | Reality is… | Research aims to… | A Puentes question |
+|---|---|---|---|
+| **Positivist / post-positivist** | single, external, measurable | predict, control, generalize | Does the unit raise help-seeking rates? |
+| **Interpretive / constructivist** | multiple, socially constructed | describe, understand, interpret | How do students make sense of "getting help"? |
+| **Critical** | shaped by power (race, class, gender, language) | critique, challenge, change | Whose definitions of mental health does the curriculum privilege? |
+| **Postmodern / poststructural** | multiple, partial, shifting | deconstruct, problematize | How is the category "at-risk Latinx youth" produced in district documents? |
+
+Most qualitative research in applied fields such as education, counseling and health is **interpretive**: the researcher wants to understand meaning from the participant's point of view. Critical and postmodern research are qualitative too; they add a commitment to examining power or to questioning taken-for-granted categories. Chapter 5.1 and Chapter 5.2 return to these ideas in depth.
+
+```{r worldviews, hide=TRUE, fig.height=2.6, fig.cap="The same topic, four orientations. What you assume about reality and knowledge decides the question you ask."}
+flow(c("Positivist", "Interpretive", "Critical", "Postmodern"), fills = c(grey, blue, orange, purple),
+     sub = c("measure and predict", "understand meaning", "expose and change power", "question categories"))
+```
+
+::: {.box .worked}
+**Problem.** Four researchers react to the same assignment. Identify each one's orientation. (1) "I'll run a randomized trial with a validated stigma scale." (2) "I want to understand what 'being stressed' means to these students in their own words." (3) "I want to expose how English-only counseling keeps immigrant families from care, and work with families to change it." (4) "I want to show how the label 'resilient' turns structural problems into individual traits."
+
+1. Measurement, a trial and prediction: **positivist**.
+2. Meaning in participants' own words: **interpretive**.
+3. Power, inequity and an aim to change it: **critical**.
+4. Taking apart a category and the story it tells: **postmodern**.
+
+**Answer:** positivist, interpretive, critical, postmodern. Same topic, four different studies.
+:::
+
+::: {.box .sim}
+Before reading further, try sorting six researcher statements by worldview and see where your instincts are right.
+
+<a class="simlink" href="../lessons/1-1-what-is-qualitative.html#mainsim">Open the simulation: Which worldview is speaking? →</a>
+:::
+
+## Four defining characteristics
+
+Across its many types, qualitative research shares a recognizable core. Merriam identifies four characteristics.
+
+1. **A focus on meaning and understanding.** The aim is to understand a phenomenon from the participants' perspective, the **emic** (insider) view, not only the researcher's **etic** (outsider) view.
+2. **The researcher is the primary instrument.** You collect and analyze the data yourself. That's an asset: you can adapt, clarify, probe and notice nonverbal cues. It's also a risk, because your biases travel with you.
+3. **An inductive process.** You gather data to build concepts, categories and theories, rather than to test hypotheses you started with.
+4. **Richly descriptive findings.** Words and pictures carry the evidence: quotes, field-note excerpts, document extracts and detailed descriptions of context.
+
+Other common features follow from these: an **emergent, flexible design** that can change as you learn; **small, purposeful samples** chosen for what they can teach you; time spent in natural settings; and a researcher who can tolerate ambiguity, listen carefully and write well.
+
+::: {.box .worked}
+**Problem.** A study design says: "We will recruit 400 randomly selected students, administer a fixed questionnaire of 40 closed items, and test the hypothesis that family cohesion predicts help-seeking." Which of the four characteristics does it lack?
+
+1. Meaning from the participant's view? Closed items fix the categories in advance, so the emic view is missing.
+2. Researcher as instrument? A fixed questionnaire is the instrument; no one adapts or probes.
+3. Inductive? It tests a pre-stated hypothesis, so it is deductive.
+4. Richly descriptive findings? The results will be coefficients, not descriptions.
+
+**Answer:** all four. It is a well-designed quantitative study, not a qualitative one.
+:::
+
+## Why the researcher is part of the method
+
+In a survey, the questionnaire is the instrument. In qualitative research, **you** are. You decide what to ask next, what to notice in a classroom, which part of a transcript matters. That makes qualitative research responsive: you can follow an unexpected comment, clarify a confusing answer, notice a long pause.
+
+It also means your background, beliefs and position shape every stage. The qualitative answer is not to pretend you can remove yourself. Instead you **identify and monitor** your influence: write down your assumptions before you begin, keep a journal of your reactions, check interpretations against the data and with others, and tell readers who you are in relation to the topic. Chapter 3.3 and Chapter 5.9 turn this into specific strategies.
+
+::: {.box .mistake}
+Don't claim your qualitative study is "objective" or "unbiased." Readers know the researcher shapes the study. What persuades them is evidence that you noticed how, and did something about it.
+:::
+
+::: {.box .worked}
+**Problem.** A colleague says, "Your study is biased because you, a former school counselor, did all the interviews." Write a two-part response.
+
+1. **Acknowledge.** "Yes, my experience shapes what I notice. For example, I may be quick to read 'handling it' as avoidance."
+2. **Show monitoring.** "So I wrote down my assumptions before the study, kept a journal after each interview, and asked a colleague without a counseling background to review my codes for places where I'd imposed a clinical reading."
+
+**Answer:** A good response doesn't deny the influence; it names it and shows how it was managed.
+:::
+
+## Qualitative and quantitative compared
+
+The two approaches aren't rivals; they answer different questions, and Chapter 5.11 shows how they combine.
+
+| | Qualitative | Quantitative |
+|---|---|---|
+| Focus | quality, nature, essence | quantity: how much, how many |
+| Goal | understand, describe, discover meaning | predict, control, confirm, test |
+| Design | flexible, emergent | predetermined, structured |
+| Sample | small, nonrandom, purposeful | large, random, representative |
+| Data collection | researcher as instrument: interviews, observation, documents | instruments: scales, tests, surveys |
+| Analysis | inductive, constant comparison | deductive, statistical |
+| Findings | comprehensive, holistic, richly descriptive | precise, numerical |
+
+::: {.box .worked}
+**Problem.** The Puentes district asks: "Did the unit work?" Reframe the question twice, once quantitatively and once qualitatively.
+
+1. **Quantitative:** "Did students who completed the unit have lower stigma scores and higher counseling visits than students who didn't?" (comparison of measured outcomes).
+2. **Qualitative:** "How do students describe changes, if any, in how they think about mental health and getting help after the unit?" (meaning and process).
+
+**Answer:** Both are useful. The first establishes whether outcomes changed; the second explains what the change meant to students, and why it did or didn't lead to action.
+:::
+
+## From topic to a qualitative research question
+
+Good qualitative questions share a recognizable shape. They usually begin with **How** or **What**; they name a **process or experience**; they name **who** experiences it; and they avoid yes/no wording and assumed causes.
+
+| Weaker | Stronger | Why |
+|---|---|---|
+| Does the unit reduce stigma? | How do students describe changes, if any, in how they think about mental health after the unit? | Removes yes/no and the assumed cause |
+| Why don't Latinx teens use counseling? | How do first-generation Latinx 10th graders decide whether, when and from whom to seek help? | Removes the deficit assumption; names a process |
+| What is stigma? | What does "being stressed" mean to students in families where they are the main English speaker? | Grounds the question in people and context |
+
+A qualitative question is often broad at first and sharpens as you learn more. That flexibility is a feature: qualitative design is **emergent**.
+
+::: {.box .worked}
+**Problem.** Improve this question: "Why don't Latino students use the wellness center?"
+
+1. **Remove the deficit frame.** "Why don't…" assumes something is wrong with students. Ask about their decision instead.
+2. **Name a process.** Use "how … decide" or "how … make sense of."
+3. **Name who.** Specify the group: first-generation Latinx 10th graders at one school.
+4. **Keep it open.** Allow for students who do use it.
+
+**Answer:** "How do first-generation Latinx 10th graders make sense of the wellness center and decide whether to use it?"
+:::
+
+::: {.box .remember}
+A qualitative research question usually starts with How or What, names a process or experience, names who experiences it, and leaves room for answers you didn't expect.
+:::
+
+::: {.box .yourturn}
+State your orientation, write down your assumptions about the topic, and draft your first research question. Your answers are saved to your research notebook.
+
+<a class="simlink" href="../lessons/1-1-what-is-qualitative.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Qualitative research seeks to understand meaning, experience and process, usually through words and images collected in natural settings.
+- Researchers' assumptions about reality (ontology) and knowledge (epistemology) shape every choice. Four broad orientations are positivist, interpretive, critical and postmodern.
+- Most applied qualitative research is interpretive: it seeks participants' own meanings.
+- Four defining characteristics: a focus on meaning, the researcher as primary instrument, an inductive process, and richly descriptive findings.
+- The researcher's influence is identified and monitored, not denied.
+- Good qualitative questions begin with How or What, name a process or experience and a group, and avoid yes/no and assumed causes.
+
+**Read more.** Merriam (2009), Chapter 1, "What is qualitative research?"; Crotty, M. (1998), *The foundations of social research*, Chapter 1.

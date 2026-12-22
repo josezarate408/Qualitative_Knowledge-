@@ -1,0 +1,163 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+seg <- read.csv("puentes_segments.csv")
+```
+
+How do you get from hundreds of pages of transcripts to a handful of findings that answer your question?
+
+You've finished your first Puentes interview. Reading it, you jot labels in the margin: *"handle it," protecting mom, tía as safe adult, counselor only speaks English, the unit gave words for it…* Soon you have dozens. A findings chapter with 60 codes is a list, not an answer. Analysis is the work of turning many codes into a few **categories** that answer your research question.
+
+This chapter explains when analysis begins, how to manage data, how to code, how to build categories with the constant comparative method, how to judge good categories, and how memos carry your thinking. It also shows how R can organize a coded dataset.
+
+## What analysis is, and when it begins
+
+Qualitative data analysis is the process of making sense of data: consolidating, reducing and interpreting what people said and what you saw, so that you arrive at answers to your research question. Merriam stresses two habits.
+
+1. **Analyze as you go.** Read and code each interview before the next one, so emerging ideas shape what you ask later. Waiting until all the data are in leaves you facing a mountain, and loses the chance to follow leads.
+2. **Manage your data** from day one: an inventory of every transcript, field note and document; consistent file names; and a place for memos.
+
+::: {.box .worked}
+**Problem.** After coding the first three Puentes interviews, you notice that two students mention an aunt or older cousin as the person they text at night. What do you do before interview 4?
+
+1. Write a short memo about this "bridge adult" idea.
+2. Add a question or probe to the guide: "Is there someone in your family you'd talk to before your parents?"
+3. Stay open: also ask about students who have no such person.
+
+**Answer:** let the emerging idea shape the next interview, while keeping room for disconfirming cases. That's why analysis starts during data collection.
+:::
+
+## Coding
+
+Coding means attaching short labels to segments of data that might be relevant to your question. In **open coding** you label anything that seems potentially relevant, staying close to the data. Codes can be your own words, terms from your framework, or the participant's own words, called **in vivo** codes ("handle it").
+
+::: {.box .worked}
+**Problem.** Code this segment from Itzel: "I didn't tell my mom. She already had so much. I didn't want to be one more thing she had to worry about."
+
+1. What is she doing? Not telling her mother: **concealment from parent**.
+2. Why? Her mother's burden: **parents already stressed**.
+3. In her terms: "one more thing": an in vivo code, **"one more thing"**.
+
+**Answer:** codes such as *concealment from parent*, *parents already stressed* and *"one more thing"*. More than one code per segment is normal.
+:::
+
+::: {.box .sim}
+Code the full Itzel interview yourself: tap a segment, give it a code, then group your codes into categories and write memos. You can download your codebook.
+
+<a class="simlink" href="../lessons/3-1-coding.html#mainsim">Open the simulation: The coding lab →</a>
+:::
+
+## From codes to categories: constant comparison
+
+Codes pile up quickly. The next step groups codes that go together into **categories**, by comparing segments and codes with one another. This is the **constant comparative method**, borrowed from grounded theory but used throughout qualitative research: each new segment is compared with existing codes, and each code with other codes, until groups emerge. Merriam calls this step **analytical** coding (others say axial coding).
+
+Categories are **abstractions derived from the data**, not the data themselves; the coded segments are the evidence for them. Names can come from you, from participants' words, or from the literature.
+
+In the Puentes data, every coded segment has been grouped into one of five categories. R can show how the codes sit inside them.
+
+```{r catcodes}
+seg %>% distinct(category, code) %>% count(category, name = "codes")
+seg %>% count(category, name = "segments") %>% arrange(desc(segments))
+```
+
+```{r catfig, fig.height=3.8, fig.cap="Coded segments per category in the 18 Puentes interviews."}
+seg %>% count(category) %>% ggplot(aes(reorder(category, n), n)) + geom_col(fill = blue) + coord_flip() + labs(x = NULL, y = "Coded segments")
+```
+
+::: {.box .worked}
+**Problem.** Group these codes into categories: *handle it*, *English-only counselor*, *tía as confidant*, *nervios*, *public sign-in*, *not a burden*, *older sibling*, *in our family too*.
+
+1. Codes about keeping problems inside the family: *handle it*, *not a burden*: **Protecting the family**.
+2. Codes about school features that expose or exclude: *English-only counselor*, *public sign-in*: **Help in public view**.
+3. Codes about trusted people outside the parents: *tía as confidant*, *older sibling*: **Bridge adults**.
+4. Codes about culturally familiar language: *nervios*, *in our family too*: **Words from home**.
+
+**Answer:** four categories, each named so an outsider can grasp its meaning.
+:::
+
+## What makes a good category
+
+Merriam gives five criteria.
+
+| Criterion | Meaning | Test |
+|---|---|---|
+| **Responsive to the purpose** | categories answer the research question | Does each category help answer the question? |
+| **Exhaustive** | all relevant data fit somewhere | Is any important segment left without a home? |
+| **Mutually exclusive** | each segment fits in only one category | Does any segment belong equally in two? |
+| **Sensitizing** | the name captures the meaning for an outsider | Would a reader understand "Theme 2"? (No.) |
+| **Conceptually congruent** | all categories are at the same level of abstraction | Are some categories much broader than others? |
+
+**How many categories?** Usually few: Merriam suggests that a handful (around five or six) is manageable for most studies. The more categories, the lower the level of abstraction and the harder they are to communicate. Analysis also shifts over time, from mostly **inductive** (discovering categories) to more **deductive** (checking tentative categories against new data until saturation).
+
+::: {.box .mistake}
+A category called "Family" alongside one called "Grandma's sayings about privacy" breaks conceptual congruence: one is a broad domain, the other a single code. Either raise the second or fold it into the first.
+:::
+
+::: {.box .worked}
+**Problem.** A draft has categories: "Family," "Barriers," "Grandma's sayings," "Theme 4." Which criteria are violated?
+
+1. "Grandma's sayings" is far narrower than "Family": **not conceptually congruent**.
+2. "Theme 4" tells an outsider nothing: **not sensitizing**.
+3. "Family" and "Barriers" are topics, not claims; some family segments are also barriers, so they may **not be mutually exclusive**.
+
+**Answer:** rename and restructure, for example "Protecting the family," "Help in public view," "Bridge adults," "Words from home."
+:::
+
+## Mentions or people? Counting carefully
+
+How often a code appears is not the same as how many participants mention it. One student who talks about her tía five times produces five segments, but she is one person. R makes the difference easy to see.
+
+```{r breadth}
+by_code <- seg %>% group_by(code) %>% summarise(segments = n(), students = n_distinct(id)) %>% arrange(desc(students))
+head(by_code, 8)
+```
+
+::: {.box .worked}
+**Problem.** A code has 12 segments but comes from only 3 of 18 students. Another has 12 segments from 12 students. What should you say about each?
+
+1. The first is **intense** for a few students: important to them, but not widely shared.
+2. The second is **widely shared**.
+3. Neither number makes a code "true" or "important" on its own; report both, and explain meaning, not just frequency.
+
+**Answer:** describe the first as salient for a few participants and the second as common across participants, with evidence from each.
+:::
+
+## Memos: thinking on paper
+
+A **memo** is a note to yourself about your data and your analysis. It's where interpretation happens. Write memos to define a code, compare two segments, wonder about a pattern, or record a hunch to test in the next interview. Memos accumulate into the raw material for your findings, and they document how your thinking developed (part of your audit trail, Chapter 3.3).
+
+::: {.box .worked}
+**Problem.** Write a memo on the code "handle it."
+
+1. **Define:** students say they "handle it" when they manage distress without telling parents.
+2. **Compare:** it appears with *not a burden* and *parents already stressed* in most interviews.
+3. **Wonder:** is self-reliance here about strength, or about protecting parents?
+4. **Plan:** ask the next participant what "handling it" protects.
+
+**Answer:** "'Handle it' = managing distress silently. Co-occurs with protecting parents. Is it strength or loyalty? Next interview: ask what handling it protects."
+:::
+
+## Software
+
+Computer-assisted qualitative data analysis software (CAQDAS) such as NVivo, ATLAS.ti, MAXQDA and Dedoose helps store, code, retrieve and organize data, and R can summarize coded data as in this chapter. Software doesn't analyze for you: you still decide what segments mean and how categories fit together.
+
+::: {.box .remember}
+Code as you go, compare constantly, build a few categories that answer the question, check them against the five criteria, and write memos throughout.
+:::
+
+::: {.box .yourturn}
+List your categories, check them against the five criteria, and explain how together they answer your question.
+
+<a class="simlink" href="../lessons/3-1-coding.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Analysis turns many words into a few well-supported answers; it begins during data collection.
+- Manage data from the start with an inventory and consistent names.
+- Open coding labels anything potentially relevant; in vivo codes use participants' words.
+- The constant comparative method groups codes into categories, which are abstractions supported by coded segments.
+- Good categories are responsive, exhaustive, mutually exclusive, sensitizing and conceptually congruent; a handful is usually enough.
+- Distinguish how many segments mention a code from how many participants do.
+- Memos are where interpretation happens and they document your analytic path.
+
+**Read more.** Merriam (2009), Chapter 8, "Qualitative data analysis"; Saldaña, J. (2021), *The coding manual for qualitative researchers* (4th ed.).

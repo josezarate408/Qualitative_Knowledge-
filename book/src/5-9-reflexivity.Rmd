@@ -1,0 +1,138 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Is a sentence listing your identities enough to show reflexivity?
+
+Many qualitative articles include a sentence like: "The first author is a bilingual Latina clinician, which may have influenced the findings." Reviewers increasingly call this a confessional checkbox: it names identities but never shows how they shaped the research or what was done about it. Strong reflexivity is an analytic practice, not a disclosure.
+
+This chapter defines reflexivity, distinguishes its kinds, introduces Finlay's five variants, describes practical tools, and shows how to write a positionality statement that does analytic work.
+
+## Turning the lens around
+
+**Reflexivity** is the ongoing, critical self-awareness of how the researcher (identities, experiences, assumptions, theoretical commitments, relationships and institutional position) shapes every stage of research, together with the practice of making that influence visible and accountable. It runs from the first idea to the final draft.
+
+Three kinds are often distinguished.
+
+- **Personal reflexivity:** how who you are shapes the research, and how the research changes you.
+- **Epistemological reflexivity:** how your questions, design and methods limited what could be found (Willig, 2013).
+- **Methodological reflexivity:** how specific procedures shaped the data (for example, interviewing in English first).
+
+::: {.box .worked}
+**Problem.** Classify: (a) "My interview questions asked about barriers, so students talked mostly about barriers." (b) "My own family's silence about mental health drew me to this topic." (c) "Interviews held in the counselor's office may have made students more guarded."
+
+1. (a) the design constrained the findings: **epistemological**.
+2. (b) the researcher's biography: **personal**.
+3. (c) a procedure shaped the data: **methodological**.
+
+**Answer:** epistemological, personal, methodological.
+:::
+
+## Finlay's five variants
+
+Finlay (2002) describes five variants of reflexivity, each doing different work.
+
+| Variant | Focus | Puentes example |
+|---|---|---|
+| **Introspection** | the researcher's own experience as a source of insight | journaling about how your family's silence shapes what you hear |
+| **Intersubjective reflection** | the dynamics between researcher and participant | why students became guarded when you mentioned being a clinician |
+| **Mutual collaboration** | participants as co-researchers in reflection | youth researchers critique and revise your interpretations |
+| **Social critique** | power and social position | how age, institutional role and citizenship shaped access |
+| **Discursive deconstruction** | language and ambiguity of meaning | how the phrase "mental health" itself constructed the interviews |
+
+```{r finlay, hide=TRUE, fig.height=2.7, fig.cap="Finlay's five variants of reflexivity, from the self outward to language."}
+flow(c("Introspection", "Intersubjective", "Collaboration", "Social critique", "Discursive"), fills = c(blue, orange, green, purple, red), w = 12, size = 4.2)
+```
+
+::: {.box .worked}
+**Problem.** A researcher analyzes how power differences of age, school role and citizenship status shaped what students disclosed. Which variant, and what might it add?
+
+1. Focus on power and social position: **social critique**.
+2. It adds an explanation for silences: some students may have withheld information because the researcher was an adult connected to the school, especially on immigration-related topics.
+
+**Answer:** social critique, which helps interpret what wasn't said.
+:::
+
+::: {.box .sim}
+Match five reflexive moves to Finlay's variants.
+
+<a class="simlink" href="../lessons/5-9-reflexivity.html#mainsim">Open the simulation: Which kind of reflexivity? →</a>
+:::
+
+## Tools for practicing reflexivity
+
+- A **reflexive journal** from the proposal onward, with dated entries tied to decisions.
+- A **positionality (or bracketing) interview**: a colleague interviews you about your assumptions before fieldwork.
+- **Post-interview reflections** on relational dynamics (Chapter 2.2).
+- **Analytic memos** that flag where interpretation draws on your experience.
+- **Peer debriefing** and **critical friends** who challenge interpretations.
+- **Reflexive passages** in the written report that show specific effects.
+
+::: {.box .worked}
+**Problem.** Write a reflexive journal entry after coding three interviews in which you labeled several segments "avoidance."
+
+1. **Notice:** "I coded 'handle it' as avoidance three times."
+2. **Question:** "Is that my clinical lens? Students describe it as protecting their mothers."
+3. **Act:** "Recode with a neutral label ('managing alone') and ask a peer without a clinical background to review."
+4. **Plan:** "In the next interview, ask what handling it protects."
+
+**Answer:** an entry that links a self-observation to a concrete analytic decision.
+:::
+
+## Writing an analytic positionality statement
+
+A positionality statement does analytic work when it names **specific** identities and experiences relevant to the study, shows **specific effects** on access, data or interpretation, and describes **what you did** about each.
+
+::: {.box .mistake}
+Listing demographics ("I am a Latina woman and a clinician") without showing their effects is a disclosure, not reflexivity.
+:::
+
+::: {.box .worked}
+**Problem.** Write an analytic positionality statement for a Puentes researcher.
+
+1. **Identity:** "I am a bilingual Latinx former school-based clinician, raised in an immigrant family where distress was rarely named."
+2. **Effect 1:** "Shared language eased rapport, but students sometimes said 'you know how it is' and left things unexplained."
+3. **Response 1:** "I probed explicitly whenever students assumed shared understanding."
+4. **Effect 2:** "My clinical training inclined me to read 'handling it' as avoidance."
+5. **Response 2:** "I memoed each such code, and a critical friend outside clinical work reviewed them, which led me to reframe several as protective agency."
+
+**Answer:** identities, effects and responses, each specific.
+:::
+
+## Debates about reflexivity
+
+Can reflexivity remove bias? Views differ.
+
+- **Validation view:** reflexivity is a credibility strategy that reduces bias.
+- **Constructionist view:** subjectivity isn't bias to remove but a resource to understand and use (Braun & Clarke; Gadamer).
+- **Critical view:** Pillow (2003) warns that reflexivity can become a comfortable ritual of confession that reasserts the researcher's authority, and calls for a "reflexivity of discomfort" that acknowledges what can't be known.
+
+::: {.box .worked}
+**Problem.** A reader asks: "What would an outsider have seen that you didn't?" Give a reflexive answer.
+
+1. Acknowledge a blind spot: practices that felt normal to you, such as religious coping, may not have registered as findings.
+2. Show what you did: a colleague from outside the community read transcripts looking for exactly this.
+3. Report the result: "staying busy and praying" became a subcategory of "Coping on my own."
+
+**Answer:** name the blind spot, the check and what changed.
+:::
+
+::: {.box .remember}
+Reflexivity shows how you shaped the study and what you did about it. Name specific effects, act on them, and report what changed.
+:::
+
+::: {.box .yourturn}
+Write an analytic positionality statement: identities, two specific effects, and what you did about each.
+
+<a class="simlink" href="../lessons/5-9-reflexivity.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Reflexivity is ongoing critical self-awareness of how the researcher shapes the study, made visible and accountable.
+- Personal, epistemological and methodological reflexivity address different influences.
+- Finlay's variants: introspection, intersubjective reflection, mutual collaboration, social critique and discursive deconstruction.
+- Tools include a reflexive journal, a positionality interview, post-interview reflections, memos, critical friends and reflexive passages.
+- Strong positionality statements show specific effects and responses; views differ on whether reflexivity reduces bias or uses subjectivity as a resource.
+
+**Read more.** Finlay, L. (2002), *Qualitative Health Research, 12*(4), 531–545; Pillow, W. (2003), *International Journal of Qualitative Studies in Education, 16*(2), 175–196; Berger, R. (2015), *Qualitative Research, 15*(2), 219–234; Olmos-Vega, F. M., et al. (2023), *Medical Teacher, 45*(3), 241–251.

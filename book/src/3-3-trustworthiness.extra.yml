@@ -1,0 +1,76 @@
+quiz_from:
+- '3-3-trustworthiness: all'
+practice_from:
+- '3-3-trustworthiness: all'
+recall:
+- - How do you know your findings are credible?
+  - I triangulated across interviews, observations and documents; took tentative categories back to six participants, who confirmed and refined them; collected until saturation and examined negative cases;
+    disclosed my position and monitored it in a reflexive journal; and had peers review my coding and claims.
+- - Would another researcher get the same results?
+  - Not necessarily identical, because meaning is constructed and contexts change. The question is whether my results are consistent with my data. My audit trail lets someone follow every step from raw
+    data to findings and judge that.
+- - Can your findings generalize?
+  - Not statistically. I provide thick description of the setting and participants and sought maximum variation, so readers can judge how well the findings transfer to their own contexts.
+- - What does <b>Member check</b> mean?
+  - Taking tentative findings back to participants to see whether they ring true.
+- - What does <b>Audit trail</b> mean?
+  - A detailed record of how the study was conducted and how decisions were made.
+- - What does <b>Reflexivity</b> mean?
+  - Critical self-reflection on your biases, assumptions and relationship to the study.
+terms:
+- - Member check
+  - Taking tentative findings back to participants to see whether they ring true.
+- - Audit trail
+  - A detailed record of how the study was conducted and how decisions were made.
+- - Reflexivity
+  - Critical self-reflection on your biases, assumptions and relationship to the study.
+- - Thick description
+  - Detailed description of setting, participants and findings, with evidence.
+challenges:
+- title: How widely is each category supported?
+  task: <p>For each category, count how many <b>different students</b> have at least one segment in it.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    support <- tapply(seg$id, seg$category, function(x) length(___(x)))
+
+    sort(support, decreasing = TRUE)
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    support <- tapply(seg$id, seg$category, function(x) length(unique(x)))
+
+    sort(support, decreasing = TRUE)
+
+    '
+  check: if (!exists("support") || max(support) > 18) "Count unique students, not segments." else TRUE
+  hint: Use <code>unique()</code> to drop repeats.
+  win: Now you know how widely each category is supported.
+- title: Find the negative cases
+  task: <p>List the students who have <b>no</b> segments in the category <i>Words from home</i>.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    all_ids <- unique(seg$id)
+
+    with_cat <- unique(seg$id[seg$category == "Words from home"])
+
+    neg <- ___(all_ids, with_cat)
+
+    neg
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    all_ids <- unique(seg$id)
+
+    with_cat <- unique(seg$id[seg$category == "Words from home"])
+
+    neg <- setdiff(all_ids, with_cat)
+
+    neg
+
+    '
+  check: s <- read.csv('puentes_segments.csv'); if (!exists("neg") || !setequal(neg, setdiff(unique(s$id), unique(s$id[s$category == 'Words from home'])))) "Use the set function that keeps ids in the first
+    set but not the second." else TRUE
+  hint: <code>setdiff(a, b)</code> keeps what's in a but not in b.
+  win: These are the students to read closely for negative-case analysis.

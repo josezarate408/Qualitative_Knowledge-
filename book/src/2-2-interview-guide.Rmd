@@ -1,0 +1,140 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+What should you say right after a participant answers?
+
+Daniela, a 10th grader, says: "In my house we just don't do that. You handle it." Most of the meaning in that sentence is hidden in two words: *that* and *handle*. Your next sentence, the **probe**, decides whether you ever find out what she means.
+
+This chapter covers the follow-up probe, the interview guide, the relationship between interviewer and participant, and what to do with an interview once it's recorded.
+
+## Probes: the art of the follow-up
+
+The planned questions start the conversation. The **probes**, the unplanned follow-ups, are where most of the good data come from. A probe takes something the participant just said and asks for more: an example, a clarification, a sequence, the people involved, the feeling.
+
+| Probe asks for | Example |
+|---|---|
+| Detail | "Who else was there?" "What happened next?" |
+| Clarification | "What do you mean by 'handle it'?" |
+| An example | "Can you give me an example?" |
+| Elaboration | "Tell me more about that." |
+| Space | silence, "mm-hmm" |
+
+The best probes use the participant's own words. Echoing "Kind of?" back to someone who said "My tía helped, kind of" invites them to explain the hedge without you supplying an interpretation.
+
+::: {.box .worked}
+**Problem.** Marco says: "After the unit I kind of started noticing stuff more." Write a good probe and explain why two alternatives are weaker: "Great, so the unit worked" and "Did you like the unit?"
+
+1. **Good probe:** "Can you give me an example of something you noticed?" It asks for concrete detail in his terms.
+2. "Great, so the unit worked" puts your conclusion in his mouth.
+3. "Did you like the unit?" is yes/no and changes the subject.
+
+**Answer:** ask for an example; avoid concluding for him or changing the topic.
+:::
+
+::: {.box .sim}
+Choose the best probe at four moments in real-feeling interviews.
+
+<a class="simlink" href="../lessons/2-2-interview-guide.html#mainsim">Open the simulation: Choose the best probe →</a>
+:::
+
+## The interview guide
+
+An **interview guide** lists the questions you intend to ask, sometimes with planned probes. In a semistructured interview it's a guide, not a script: follow the participant, then return to the guide.
+
+- Begin with neutral, descriptive questions that are easy to answer.
+- Put the most sensitive questions in the middle, after rapport is built.
+- Put demographic questions at the end or on a short form.
+- End with an open invitation.
+- **Pilot** the guide with one or two people like your participants, then revise.
+
+```{r guide, hide=TRUE, fig.height=2.6, fig.cap="The shape of a semistructured interview: easy to sensitive and back to an open close."}
+flow(c("Warm-up", "Concrete experiences", "Meaning and feeling", "Check and close"), fills = c(blue, orange, purple, green),
+     sub = c("easy, descriptive", "the last time...", "what it means", "interpretive question; anything else?"))
+```
+
+::: {.box .worked}
+**Problem.** A pilot participant answered "I don't know" to "How do you conceptualize mental health?" and gave a long story in response to "Tell me about a time someone close to you was going through something hard." What do you change?
+
+1. The first question is abstract and uses researcher language; participants find it hard.
+2. The second asks for a concrete episode, which produces stories.
+3. Replace the abstract question with concrete ones and ask about meaning later, using the participant's own words from their story.
+
+**Answer:** cut or move the abstract question; lead with concrete experiences. That's exactly what piloting is for.
+:::
+
+## A whole interview, simulated
+
+Probes and question order work together. In the branching simulation, you interview Daniela, and every choice you make changes what she says next: leading and judgmental questions make her guarded, while open questions and good probes deepen the data.
+
+::: {.box .sim}
+Interview Daniela. A depth meter shows how rich your data are, and a coach comments on each choice. Reach the end with rich data.
+
+<a class="simlink" href="../lessons/2-2-interview-guide.html#sec-4">Open the simulation: Interviewing Daniela →</a>
+:::
+
+::: {.box .worked}
+**Problem.** Early in the interview Daniela asks, "Is this for a grade?" Write a response that sets up the rest of the interview.
+
+1. Answer her worry directly: it isn't graded and teachers won't see her answers.
+2. Explain briefly what you're interested in, in plain words.
+3. Move to an easy, descriptive question.
+
+**Answer:** "No, it's not for a grade, and nothing you say goes to your teachers. I'm interested in your experiences. Can you start by telling me a bit about your family?"
+:::
+
+## The interviewer and the participant
+
+The interview is a relationship. Be respectful, nonjudgmental and nonthreatening. Explain the purpose, confidentiality and its limits, how the data will be used, and how long it will take.
+
+Your **positionality** matters: whether you're an insider or outsider to the group, and the intersections of race, gender, class, age, language and role. Insiders may gain trust and understand references, but participants may also assume shared knowledge and explain less, or hold back to avoid judgment from "one of us." Outsiders may need things explained, which can produce rich data, but may struggle for access. Neither position is automatically better; both need reflection.
+
+::: {.box .mistake}
+If you're a teacher, counselor or clinician, an interview can slide into teaching or therapy. Stay in the research role; if someone needs help, refer them after the interview.
+:::
+
+::: {.box .worked}
+**Problem.** You're a bilingual Latinx former school counselor. Name one way your position might help and one way it might limit the data, with a strategy for the limit.
+
+1. **Help:** shared language and background may ease rapport and code-switching.
+2. **Limit:** students may say "you know how it is" and leave things unexplained.
+3. **Strategy:** probe explicitly for what's taken for granted ("Tell me how it is for you").
+
+**Answer:** partial insider status helps rapport but hides assumptions; probe for the taken-for-granted.
+:::
+
+## Recording, transcribing and reflecting
+
+Ask permission to audio-record and explain who will hear the recording. Transcribe **verbatim** when you can, including pauses, laughter and language switches. In a bilingual interview, switching from English to Spanish is itself meaningful. Transcribing your own interviews is slow but is also a first round of analysis.
+
+Right after each interview, write a short **post-interview reflection**: the setting, the participant's mood, nonverbal cues, what surprised you, what you'd ask differently, and how your presence might have shaped the talk. These notes become part of your data and your audit trail (Chapter 3.3).
+
+::: {.box .worked}
+**Problem.** Write a three-sentence post-interview reflection for the Daniela interview.
+
+1. **Setting and mood:** "Interview held in the library study room; Daniela was hesitant at first and checked her phone when I asked about her parents."
+2. **Insight:** "She opened up when I used her phrase 'handle it'; indirect disclosure through talking about the class seems important."
+3. **Next time:** "Ask earlier about siblings; avoid my habit of summarizing too soon."
+
+**Answer:** a short note on setting, insight and changes, written the same day.
+:::
+
+::: {.box .remember}
+The best data come from probes built on the participant's own words. Plan the guide, pilot it, then listen and follow.
+:::
+
+::: {.box .yourturn}
+Build your interview guide with planned probes, and write a positionality statement.
+
+<a class="simlink" href="../lessons/2-2-interview-guide.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Probes are unplanned follow-ups that ask for detail, clarification, examples or elaboration; silence is a probe too.
+- The best probes use the participant's own words and avoid supplying your interpretation.
+- An interview guide orders questions from easy to sensitive and ends with an open invitation; pilot it and revise.
+- Interviews are relationships shaped by positionality; insiders and outsiders each face tradeoffs.
+- Record with permission, transcribe verbatim, and write a reflection after every interview.
+
+**Read more.** Merriam (2009), Chapter 5; Roulston, K. (2010), *Reflective interviewing*; Dwyer, S. C., & Buckle, J. L. (2009), *International Journal of Qualitative Methods, 8*(1), 54–63.

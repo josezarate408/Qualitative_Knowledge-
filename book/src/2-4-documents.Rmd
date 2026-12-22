@@ -1,0 +1,132 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+What can a flyer, a curriculum or a school's social media page tell you that a student can't?
+
+The district's mental health flyer went home with every student. It's in English, mentions "behavioral health services," and lists a phone line answered 9 to 5. Nobody had to interview anyone to learn that, and it says a great deal about whom the services were designed for.
+
+This chapter covers documents as qualitative data: what counts as a document, how to find and judge documents, their strengths and limitations, and the special issues raised by online data.
+
+## What counts as a document
+
+"Documents" is an umbrella term for written, visual, digital and physical material relevant to a study that **already exists** or that participants produce. Merriam distinguishes several types.
+
+| Type | Examples | Puentes example |
+|---|---|---|
+| **Public records** | policies, minutes, program documents, websites | district flyer, curriculum, board minutes |
+| **Personal documents** | diaries, letters, social media posts | a student's journal she chooses to share |
+| **Popular culture** | film, TV, magazines, social media content | TikTok videos about therapy in Latino families |
+| **Visual documents and artifacts** | photographs, video, objects, physical traces | the sign-in tablet; the room layout |
+| **Researcher-generated** | journals, photos or logs made at the researcher's request | students' photos of "where I go when I'm stressed" |
+
+::: {.box .worked}
+**Problem.** Classify: (a) board meeting minutes on the interpreter policy; (b) a two-week diary students keep for the study; (c) a popular YouTube video about anxiety; (d) a student's existing Instagram post about stress she shares with you.
+
+1. (a) official, ongoing record: **public record**.
+2. (b) produced at your request after the study began: **researcher-generated**.
+3. (c) media for public consumption: **popular culture**.
+4. (d) a first-person account that already existed: **personal document**.
+
+**Answer:** public record, researcher-generated, popular culture, personal document.
+:::
+
+::: {.box .sim}
+Sort six Puentes sources by document type.
+
+<a class="simlink" href="../lessons/2-4-documents.html#mainsim">Open the simulation: What kind of document is it? →</a>
+:::
+
+## Finding documents
+
+Search for documents systematically, and keep an open mind about what might count. Ask participants what they read, receive and create; search district websites, archives and social media; notice objects and signs during observation. Keep a **document log**: what you found, where, when, and why it matters.
+
+::: {.box .worked}
+**Problem.** List four places to find documents about how the district communicates mental health services, and one question each document could help answer.
+
+1. **District website:** How are services described, and in which languages?
+2. **Board minutes:** Who argued for or against interpreter funding?
+3. **Teacher curriculum binder:** Which idioms of distress does the unit use?
+4. **Forms students must sign to see the counselor:** What barriers (consent, visibility) do they create?
+
+**Answer:** four sources, each tied to a question.
+:::
+
+## Judging authenticity and purpose
+
+Documents weren't produced for your study, so you must assess their **authenticity** and context: who produced it, when, for what purpose and audience, and whether it's complete and genuine. Distinguish **primary** sources (firsthand accounts) from **secondary** sources (reports of others' accounts).
+
+```{r authcheck, hide=TRUE, fig.height=2.6, fig.cap="Questions to ask of every document before treating it as evidence."}
+flow(c("Who made it?", "When and why?", "For whom?", "Complete and genuine?"), fills = c(blue, orange, green, purple))
+```
+
+::: {.box .worked}
+**Problem.** Assess the district flyer's authenticity and purpose.
+
+1. **Who:** district communications office.
+2. **When and why:** fall 2026, to inform families about services after the new curriculum.
+3. **For whom:** families of all students; but it's in English, with Spanish only on request.
+4. **Complete and genuine:** compare the paper version that went home with the online version; check whether a Spanish version exists.
+
+**Answer:** a genuine public record whose language and framing are themselves findings about whom services were designed for.
+:::
+
+## Strengths and limitations
+
+**Strengths.** Documents are **stable** (your presence doesn't change them), **unobtrusive**, often free, and grounded in the setting. They can reveal institutional framings, histories and taken-for-granted assumptions.
+
+**Limitations.** They weren't produced for research, so they may be incomplete, hard to interpret without context, or not in a usable form. Their authenticity can be hard to establish. And they reflect the purposes of whoever made them.
+
+::: {.box .mistake}
+A document says what its author wanted it to say. Treat a district flyer as evidence of the district's framing, not as proof of what services actually exist or how students experience them.
+:::
+
+## Analyzing documents
+
+Code documents like transcripts, using the same evolving codebook (Chapter 3.1), and **compare** what documents say with what people say and do. A flyer promising "services in your language" while the counselor speaks only English is a finding. Counting how often terms appear (**content analysis**) is one option but isn't required.
+
+::: {.box .worked}
+**Problem.** The curriculum describes mental health using clinical terms ("anxiety disorder," "depression"); students in interviews use "nervios" and "estrés." How might you analyze this?
+
+1. Code both sources for terms used to describe distress.
+2. Compare: whose language does the curriculum use, and whose does it leave out?
+3. Link to findings: do students connect more with the lessons that use familiar terms?
+
+**Answer:** the mismatch between institutional and student language becomes an analytic thread connecting documents and interviews.
+:::
+
+## Online data
+
+Online sources (social media, forums, comments, videos) raise their own issues: how online and offline selves differ, how the platform shapes what's said, and **ethics**. Public availability doesn't equal consent. Ask whether people expect privacy, whether they're vulnerable (minors especially), and whether a quoted post could be searched back to its author. Get consent where expectations of privacy exist, and paraphrase or disguise quotes that could identify people.
+
+::: {.box .worked}
+**Problem.** You find a public forum where local teens discuss stress and school counselors. Can you quote their posts?
+
+1. **Privacy expectations:** members may see it as their space, even if it's technically public.
+2. **Vulnerability:** they're minors discussing mental health.
+3. **Traceability:** exact quotes can be searched.
+4. **Decision:** don't quote directly; if you use the forum at all, seek permission from moderators, describe patterns in paraphrase, and consult your ethics board.
+
+**Answer:** treat it as sensitive data; publicly visible doesn't mean consented.
+:::
+
+::: {.box .remember}
+Documents are data in their own right. Ask who made each one, for whom and why, and compare what they say with what people say and do.
+:::
+
+::: {.box .yourturn}
+Plan your document collection, assess one document's authenticity, and decide how you'll handle online data.
+
+<a class="simlink" href="../lessons/2-4-documents.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Documents include public records, personal documents, popular culture, visual materials and artifacts, and researcher-generated documents.
+- Search systematically and keep a document log.
+- Assess authenticity, purpose, audience and completeness before treating a document as evidence.
+- Documents are stable and unobtrusive but weren't made for research and reflect their authors' purposes.
+- Code documents with the same codebook as other data and compare them with interviews and observation.
+- Online data require attention to privacy expectations, vulnerability and identifiability.
+
+**Read more.** Merriam (2009), Chapter 7, "Mining data from documents"; Bowen, G. A. (2009), *Qualitative Research Journal, 9*(2), 27–40; franzke, a. s., et al. (2020), *Internet research: Ethical guidelines 3.0*, Association of Internet Researchers.

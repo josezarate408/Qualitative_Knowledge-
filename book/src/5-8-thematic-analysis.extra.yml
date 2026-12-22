@@ -1,0 +1,71 @@
+quiz_from:
+- '5-8-thematic-analysis: all'
+practice_from:
+- '5-8-thematic-analysis: all'
+recall:
+- - Why reflexive TA rather than IPA or grounded theory?
+  - My aim is to identify patterns of meaning across a moderately sized, varied sample, not to analyze idiographically (IPA) or build a theory of a process (GT). Reflexive TA is theoretically flexible and
+    consistent with my constructionist stance.
+- - How did you ensure your themes weren't biased?
+  - 'In reflexive TA the aim isn''t to remove the researcher but to make analysis reflexive and transparent: I journaled, discussed interpretations with peers as dialogue, checked themes against the full
+    dataset, and reported my position and analytic orientation.'
+- - How did you decide on sample size without saturation?
+  - Using information power (Malterud et al., 2016) and pragmatic considerations, consistent with Braun and Clarke's (2021) argument that saturation is incoherent with reflexive TA.
+- - What does <b>Central organizing concept</b> mean?
+  - The core idea that unites a theme's diverse data.
+- - What does <b>Semantic vs. latent</b> mean?
+  - Coding explicit meaning vs. underlying ideas, assumptions, and conceptualizations.
+- - What does <b>Topic summary</b> mean?
+  - A domain-level grouping, not a fully developed theme.
+terms:
+- - Central organizing concept
+  - The core idea that unites a theme's diverse data.
+- - Semantic vs. latent
+  - Coding explicit meaning vs. underlying ideas, assumptions, and conceptualizations.
+- - Topic summary
+  - A domain-level grouping, not a fully developed theme.
+- - Framework analysis
+  - A codebook approach using a matrix of cases by themes (Ritchie & Spencer).
+challenges:
+- title: Pull the extracts for one theme
+  task: <p>List the codes (with how many segments each) that make up the category <i>Protecting the family</i>, most frequent first.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    fam <- seg[seg$category == "___", ]
+
+    sort(table(fam$code), decreasing = TRUE)
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    fam <- seg[seg$category == "Protecting the family", ]
+
+    sort(table(fam$code), decreasing = TRUE)
+
+    '
+  check: if (!exists("fam") || nrow(fam) == 0 || any(fam$category != 'Protecting the family')) "Use the exact category name." else TRUE
+  hint: The name is <code>Protecting the family</code>.
+  win: These are the codes a theme about protecting the family would draw on.
+- title: Prevalence across students
+  task: <p>Compute the percentage of the 18 students who have at least one segment in each category.</p>
+  starter: 'seg <- read.csv("puentes_segments.csv")
+
+    students <- tapply(seg$id, seg$category, function(x) length(unique(x)))
+
+    pct <- round(100 * students / ___)
+
+    sort(pct, decreasing = TRUE)
+
+    '
+  solution: 'seg <- read.csv("puentes_segments.csv")
+
+    students <- tapply(seg$id, seg$category, function(x) length(unique(x)))
+
+    pct <- round(100 * students / 18)
+
+    sort(pct, decreasing = TRUE)
+
+    '
+  check: if (!exists("pct") || max(pct) != 100) "Divide by the number of students, 18." else TRUE
+  hint: There are 18 students.
+  win: Prevalence, reported honestly. Remember it doesn't decide importance.

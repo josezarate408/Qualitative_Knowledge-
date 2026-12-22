@@ -1,0 +1,145 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+What philosophical lens sits behind a methodology, and how does it change what you see in the same data?
+
+Between your epistemology and your methodology sits a **theoretical perspective**: a philosophical stance on what people and society are like. It gives a methodology its logic. Grounded theory makes sense because of symbolic interactionism's idea that meanings arise in interaction. Participatory action research makes sense because critical theory holds that research should help people change unjust conditions.
+
+This chapter introduces the main theoretical perspectives, shows how each reads the same data differently, and explains how to choose and combine them.
+
+## Perspective and framework
+
+Two terms are easy to confuse.
+
+- A **theoretical perspective** is a philosophical lens on human beings and society (for example, symbolic interactionism or critical theory). It informs your methodology.
+- A **theoretical framework** is a substantive theory of your topic (for example, mental health literacy or community cultural wealth). It informs your problem, questions and interpretation (Chapter 1.4).
+
+A study usually has both: the perspective in the methodology chapter, the framework in the literature review.
+
+::: {.box .worked}
+**Problem.** Classify each as a perspective or a framework: (a) symbolic interactionism; (b) culturally relevant mental health literacy; (c) critical race theory; (d) ecological systems theory.
+
+1. (a) a philosophical lens on meaning and interaction: **perspective**.
+2. (b) a substantive theory of the topic: **framework**.
+3. (c) a lens on race, power and law that informs methodologies such as counter-storytelling: **perspective** (it can also serve as a framework).
+4. (d) a substantive theory of development in nested contexts: **framework**.
+
+**Answer:** perspective, framework, perspective (sometimes framework), framework.
+:::
+
+## Interpretivism
+
+**Interpretivism** seeks culturally derived and historically situated interpretations of the social world. Three traditions are especially important.
+
+- **Symbolic interactionism** (Mead; Blumer, 1969): people act toward things on the basis of the meanings those things have for them; meanings arise from social interaction; and meanings are handled and modified through interpretation. It underlies grounded theory and much ethnography.
+- **Phenomenology** (Husserl, Merleau-Ponty): return to lived experience as it appears to consciousness; it underlies phenomenological research (Chapter 5.5).
+- **Hermeneutics** (Heidegger, Gadamer): understanding is always interpretive and historical; we understand parts through wholes and wholes through parts. It underlies hermeneutic phenomenology and some narrative work.
+
+::: {.box .worked}
+**Problem.** Apply Blumer's three premises to Itzel's decision not to sign in at the wellness center.
+
+1. She acts toward the wellness center on the basis of what it means to her: a place where "something's wrong at home."
+2. That meaning arose in interaction: friends' jokes, her grandmother's sayings about family business.
+3. The meaning can change through interpretation: the unit's talk about *nervios* reframes distress as something that "happens to people."
+
+**Answer:** her action follows from a meaning formed and revised in interaction, which is exactly what a symbolic interactionist analysis looks for.
+:::
+
+## Critical inquiry
+
+**Critical inquiry** sees research as a tool for exposing and transforming domination. Its forms include:
+
+- **Critical theory** (the Frankfurt School; Freire's critical pedagogy and *conscientização*, critical consciousness);
+- **Feminism**, including standpoint theory (knowledge is situated; marginalized standpoints reveal what dominant ones obscure), Black feminist thought (Collins) and **Chicana feminist epistemology**;
+- **Critical race theory (CRT)** and **LatCrit**: racism is ordinary and structural; experiential knowledge and counter-stories matter; **intersectionality** (Crenshaw, 1989) names interlocking systems of oppression. LatCrit extends CRT to language, immigration and ethnicity.
+
+::: {.box .worked}
+**Problem.** How would a LatCrit analysis read the finding that most students feel exposed by the public sign-in tablet?
+
+1. Shift the focus from students' attitudes to the **institution**: whose comfort was the system designed for?
+2. Look for **intersections**: visibility plus language (English-only counselor) plus immigration climate.
+3. Center **counter-stories**: students' accounts challenge the narrative that "Latino families don't believe in mental health."
+
+**Answer:** the finding becomes evidence of institutional design that excludes, rather than of individual reluctance.
+:::
+
+## Postmodernism, poststructuralism and posthumanism
+
+**Postmodern and poststructural** perspectives (Lyotard, Foucault, Derrida) are suspicious of grand narratives and fixed categories. For Foucault, discourses produce the subjects they describe: a category like "at-risk youth" isn't a natural kind but a product of power and knowledge.
+
+**Posthumanism and new materialism** (Barad, Braidotti) decenter the human: matter, objects and affect have agency. Agency is distributed across assemblages of people and things, so the tablet, the doorway and the policy all act. These perspectives underlie post-qualitative inquiry (Chapter 5.12).
+
+**Pragmatism** (Dewey) judges knowledge by its consequences and underlies much mixed methods and action research. **Decolonial and Indigenous** perspectives center relationality, sovereignty and the refusal of extractive research.
+
+| Perspective | Core idea | Typical methodologies |
+|---|---|---|
+| Post-positivism | fallible but real knowledge; control bias | some case study, coding-reliability analysis |
+| Symbolic interactionism | meaning arises in interaction | grounded theory, ethnography |
+| Phenomenology / hermeneutics | lived experience; interpretive understanding | phenomenology, IPA, narrative |
+| Critical theory, feminism, CRT/LatCrit | expose and transform domination | critical ethnography, PAR, counter-storytelling |
+| Poststructuralism | discourse produces subjects | discourse analysis, deconstruction |
+| Posthumanism / new materialism | distributed agency of people and things | post-qualitative inquiry |
+| Pragmatism | knowledge judged by consequences | mixed methods, action research |
+| Decolonial / Indigenous | relationality, sovereignty | Indigenous and community-based methodologies |
+
+```{r perspfig, hide=TRUE, fig.height=4.4, fig.cap="A rough map of theoretical perspectives: how much each focuses on individual meaning versus social structure, and on understanding versus change."}
+d <- data.frame(x = c(1.5, 2.2, 3.5, 7.5, 8.3, 6, 5, 9), y = c(2, 5, 3.3, 8.5, 6.3, 2.2, 6, 9.3),
+                lab = c("Post-positivism", "Symbolic interactionism", "Phenomenology & hermeneutics", "Critical theory & CRT", "Feminism", "Poststructuralism", "Pragmatism", "Decolonial"),
+                fill = c(grey, blue, blue, orange, orange, purple, green, red))
+bubbles(d, "individual meaning  →  social structure and discourse", "understanding  →  change")
+```
+
+::: {.box .worked}
+**Problem.** Read one line from Itzel, "To go you have to sign in on the iPad by the door where everyone sees," through new materialism. What becomes the finding?
+
+1. The tablet, the doorway and the visibility of the room are **actors**, not just background.
+2. Together with peers and policies they form an **assemblage** that produces non-attendance.
+3. The implication shifts from changing attitudes to changing material arrangements (a private sign-in).
+
+**Answer:** the finding becomes how people and things together produce (non)help-seeking.
+:::
+
+::: {.box .sim}
+Match seven assumptions to the theoretical perspectives they come from.
+
+<a class="simlink" href="../lessons/5-2-theoretical-perspectives.html#mainsim">Open the simulation: Which perspective is this? →</a>
+:::
+
+## Choosing and combining perspectives
+
+Choose the perspective that follows from your epistemology and fits your question. Combining perspectives is common (for example, constructivist grounded theory informed by CRT), but some combinations conflict: post-positivist validity tests sit uneasily with poststructural claims that meaning is unstable. Name your primary perspective and say how any second lens is used.
+
+::: {.box .mistake}
+Citing CRT in the introduction and then analyzing only individual attitudes is a common mismatch. If you name a critical perspective, your analysis has to attend to power and structure.
+:::
+
+::: {.box .worked}
+**Problem.** Choose a primary and secondary perspective for Puentes and explain how they work together.
+
+1. **Primary:** symbolic interactionism, because the question is how meanings of help-seeking form and change in interaction.
+2. **Secondary:** LatCrit, used to analyze how institutional structures (language policy, visibility, immigration climate) shape those interactions.
+3. **Coherence:** both are compatible with constructionism; LatCrit directs attention to the structures within which meanings form.
+
+**Answer:** symbolic interactionism as the primary lens, with LatCrit as a structural lens on the contexts of interaction.
+:::
+
+::: {.box .remember}
+Your theoretical perspective decides what counts as an explanation. Name it, follow it through your analysis, and keep it distinct from your substantive framework.
+:::
+
+::: {.box .yourturn}
+Choose your theoretical perspective, justify it from your epistemology, and say how it changes what you look for in the data.
+
+<a class="simlink" href="../lessons/5-2-theoretical-perspectives.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- A theoretical perspective is the philosophical lens that gives a methodology its logic; a framework is a substantive theory of the topic.
+- Interpretivism includes symbolic interactionism, phenomenology and hermeneutics.
+- Critical inquiry includes critical theory, feminism and CRT/LatCrit; it aims to expose and transform domination.
+- Poststructuralism treats categories as products of discourse; posthumanism distributes agency across people and things.
+- The same data read through different perspectives yield different findings; choose by fit and use combinations carefully.
+
+**Read more.** Crotty (1998), Chapters 4–9; Blumer, H. (1969), *Symbolic interactionism*; Solórzano, D. G., & Yosso, T. J. (2002), *Qualitative Inquiry, 8*(1), 23–44; Jackson, A. Y., & Mazzei, L. A. (2012), *Thinking with theory in qualitative research*.

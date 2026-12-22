@@ -1,0 +1,145 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Is writing up findings just reporting what analysis already found?
+
+The last stage of the qualitative process is **representation**: how findings become a text, performance or image that others encounter. For a long time this was treated as "writing up." Since the "crisis of representation" of the 1980s, many qualitative researchers treat writing and other forms of representation as part of inquiry itself, with ethical stakes for the people represented.
+
+This chapter covers the crisis of representation, writing as a method of inquiry, the main forms of representation from realist tales to ethnodrama, arts-based research, and the ethics of representing others.
+
+## The crisis of representation
+
+From the mid-1980s, anthropologists and qualitative researchers questioned whether texts could transparently represent other people's lives. *Writing Culture* (Clifford & Marcus, 1986) showed that ethnographies are constructed by authors using literary conventions, with interests and power. Denzin and Lincoln describe this as a "crisis of representation" in the history of qualitative research.
+
+Responses included **reflexive** texts that show the researcher's role, **polyvocal** texts that include several voices, and **experimental genres**.
+
+::: {.box .worked}
+**Problem.** A findings chapter presents students' quotes as if they speak for themselves, with no mention of how quotes were selected. What issue does the crisis of representation raise, and how do you address it?
+
+1. Quotes are selected, edited and framed by the researcher, so "speaking for themselves" hides authorial choices.
+2. Address it by stating selection criteria, showing variation and exceptions, and including reflexive passages about framing.
+
+**Answer:** make the researcher's role in representation visible rather than hidden.
+:::
+
+## Writing as a method of inquiry
+
+Laurel Richardson argues that writing is a way of knowing: we discover what we think by writing, and different genres reveal different things (Richardson & St. Pierre, 2005). She proposed **crystallization** as an alternative to triangulation: approaching a phenomenon through multiple genres and angles yields a deeper but always partial understanding. Ellingson (2009) develops crystallization as a methodology that combines analytic and creative genres.
+
+::: {.box .worked}
+**Problem.** How could crystallization be used to represent the Puentes finding "Help-seeking as a test of loyalty"?
+
+1. An **analytic** section with categories and evidence.
+2. A **found poem** from one student's words to convey the felt experience.
+3. A **composite vignette** of a family conversation to show the dynamics.
+
+**Answer:** three genres, each showing a different facet of the same finding.
+:::
+
+## Forms of representation
+
+| Form | What it does |
+|---|---|
+| **Realist tale** | third-person findings by theme, quotes as evidence, researcher largely absent (the dominant genre; Van Maanen, 2011) |
+| **Confessional tale** | foregrounds the researcher's fieldwork experience, doubts and changes of mind |
+| **Impressionist tale** | vivid, dramatic reconstruction of events |
+| **Poetic inquiry** | participants' words arranged as poems, preserving rhythm and repetition |
+| **Ethnodrama / ethnotheatre** | data scripted into performance (Saldaña, 2011) |
+| **Composite counter-story** | several accounts woven into one story to protect identity and challenge dominant narratives (Solórzano & Yosso, 2002) |
+| **Portraiture** | an aesthetically crafted, evidence-based portrait searching for goodness (Lawrence-Lightfoot & Davis, 1997) |
+
+```{r repfig, hide=TRUE, fig.height=2.9, fig.cap="Forms of representation range from conventional reports to performance."}
+spectrum(c("Realist tale", "Confessional tale", "Poetic inquiry", "Ethnodrama"), "conventional, analytic", "evocative, performed",
+         notes = c("themes and quotes", "researcher's experience", "found poems", "scripted performance"), col = purple)
+```
+
+::: {.box .worked}
+**Problem.** Write a short found poem from Itzel's words: "I couldn't sleep, like for weeks. I didn't tell my mom. She already had so much. In my house you just handle it. Then Ms. Reyes said *nervios* and I was like, wait, my mom has that. It's something that happens to people, like in our family too."
+
+1. Keep her words and order where possible.
+2. Break lines at pauses and turns.
+3. Let the turning point stand alone.
+
+**Answer:**
+I couldn't sleep, like for weeks.
+I didn't tell my mom.
+She already had so much.
+In my house you just handle it.
+Then Ms. Reyes said *nervios*
+and I was like, wait—
+my mom has that.
+It happens to people.
+Like in our family too.
+:::
+
+::: {.box .sim}
+Name six forms of representation from short descriptions.
+
+<a class="simlink" href="../lessons/5-10-representation.html#mainsim">Open the simulation: Which form is this? →</a>
+:::
+
+## Arts-based research
+
+**Arts-based research (ABR)** uses poetry, drama, fiction, visual art, film and music to represent and sometimes generate knowledge (Barone & Eisner, 2012; Leavy, 2020). ABR can evoke empathy, provoke reflection and reach audiences beyond academia. Its quality criteria include **resonance**, aesthetic power and usefulness, alongside transparency about how the work was made.
+
+Skeptics ask how readers can evaluate claims when evidence and art blur. Advocates answer that ABR produces knowledge through evocation and can be anchored in an audit trail of the data it draws on.
+
+::: {.box .worked}
+**Problem.** Plan an ethnodrama of the Puentes findings for teachers and families.
+
+1. **Source:** interview excerpts and field notes, used verbatim where possible.
+2. **Structure:** three short scenes (a dinner table, the wellness center doorway, a health class).
+3. **Ethics:** composite characters; participants review the script.
+4. **Format:** bilingual performance followed by discussion.
+
+**Answer:** a short, bilingual, composite-based play with participant review and a facilitated discussion.
+:::
+
+## The ethics of representation
+
+- **Protect identity**: composites and altered details, especially in small communities.
+- **Avoid deficit portraits**: show participants as whole people with strengths, not only problems.
+- **Preserve participants' language**, including original-language quotes alongside translations.
+- **Return findings** to participants and communities in accessible forms.
+- **Be transparent** about creative choices: what was composite, condensed or rearranged.
+
+Alcoff (1991) asks whether and how researchers should speak for others at all; participatory representation, such as co-authorship and youth-made media, is one response.
+
+::: {.box .mistake}
+A composite story or poem presented without saying it's constructed can mislead readers. Always disclose how a creative representation was made.
+:::
+
+::: {.box .worked}
+**Problem.** Your poem rearranged Itzel's lines and cut some words. What should you do before publishing it?
+
+1. Disclose that it's a found poem constructed from her interview, with lines condensed and reordered.
+2. Ask Itzel (and her parent) to review it.
+3. Keep the original excerpt in your audit trail.
+
+**Answer:** disclose, seek review, and keep the source traceable.
+:::
+
+## Reporting standards
+
+Conventional journal articles increasingly follow reporting standards: **JARS-Qual** (Levitt et al., 2018), **COREQ** for interviews and focus groups, or **SRQR**. These specify what to report about the researcher, participants, data collection, analysis and methodological integrity. Arts-based work usually appears in venues such as *Qualitative Inquiry* and needs its own justification.
+
+::: {.box .remember}
+Every representation selects and frames. Choose forms that fit your audience and purpose, protect and respect participants, and be transparent about how the representation was made.
+:::
+
+::: {.box .yourturn}
+Represent one finding in a non-standard form and reflect on what it reveals and what you changed.
+
+<a class="simlink" href="../lessons/5-10-representation.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- The crisis of representation questioned whether texts transparently represent others; responses include reflexive, polyvocal and experimental writing.
+- Writing is a method of inquiry; crystallization uses multiple genres for deeper, partial understanding.
+- Forms include realist, confessional and impressionist tales, poetic inquiry, ethnodrama, composite counter-stories and portraiture.
+- Arts-based research evokes and reaches new audiences and needs transparency and its own quality criteria.
+- Ethical representation protects identity, avoids deficit portraits, preserves language, returns findings and discloses creative choices.
+
+**Read more.** Clifford, J., & Marcus, G. E. (Eds.) (1986), *Writing culture*; Richardson, L., & St. Pierre, E. A. (2005), Writing: A method of inquiry; Ellingson, L. L. (2009), *Engaging crystallization in qualitative research*; Barone, T., & Eisner, E. W. (2012), *Arts based research*.

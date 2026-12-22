@@ -1,151 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn qualitative research by doing</title>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--soft:light-dark(#f3f4f7,#1b1e25);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5b6070,#a2a8b6);--line:light-dark(#dfe2e8,#2c313b);--hero:light-dark(#15171c,#0b0c10)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.06;margin:0}
-a{color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
-.hero-in{max-width:980px;margin:0 auto;padding:40px 18px 30px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:820px){.hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;padding:56px 18px 44px}}
-.hero h1{font-size:clamp(42px,9vw,68px);letter-spacing:-.01em}
-.hero h1 em{font-style:italic;color:#f4a261}
-.hero p{color:#cfd3dc;font-size:17px;max-width:46ch;margin:14px 0 0}
-#galton{width:100%;height:250px;display:block}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none}
-.cta .go{background:#f4a261;color:#15171c}.cta .alt{border:1.5px solid #4a505c;color:#fff}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:980px;margin:-1px auto 0;padding:0 18px}
-.stat{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:18px}
-.stat b{display:block;font:600 30px/1.1 Newsreader,serif}.stat span{font-size:13px;color:var(--mute)}
-</style>
-<header class="hero">
-<div class="hero-in">
-<div>
-<h1>Learn qualitative research <em>by doing.</em></h1>
-<p>An interactive textbook in 28 chapters. It starts from first principles with Merriam's guide to design, data collection, analysis and writing, then takes you to advanced understanding of the whole research process: epistemology, theoretical perspectives, methodologies, methods, analysis, representation and current trends in education. Every chapter has simulations that let you learn by doing.</p>
-<div class="cta"><a class="go" id="continue" href="lessons/1-1-what-is-qualitative.html">Start reading: chapter 1.1 →</a><a class="alt" href="case-study.html">Meet the case study</a><a class="alt" href="notebook.html">My notebook</a></div>
-</div>
-<svg id="galton" role="img" aria-label="Animated codes drifting together into a few labeled categories, illustrating qualitative analysis"></svg>
-</div>
-</header>
-<div class="stats" aria-live="polite">
-<div class="stat"><b id="s-done">0</b><span>chapters complete</span></div>
-<div class="stat"><b id="s-streak">0</b><span>day streak</span></div>
-<div class="stat"><b id="s-days">0</b><span>days studied</span></div>
-</div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome — Learn Qualitative Research by Doing</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/book.css">
+<script>try{var t=localStorage.getItem('qk-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head><body data-rel="">
+<a class="skip" href="#main">Skip to main content</a>
+<div class="bd-container">
+<nav id="sidebar" class="bd-sidebar-primary" aria-label="Book contents">
+<a class="navbar-brand" href="index.html"><svg viewBox="0 0 120 80" width="150" aria-hidden="true"><rect x="6" y="8" width="46" height="26" rx="8" fill="none" stroke="#459db9" stroke-width="4"/><path d="M16 34 L12 44 L26 34" fill="#459db9"/><rect x="40" y="40" width="46" height="26" rx="8" fill="none" stroke="#ee9040" stroke-width="4"/><path d="M76 66 L80 76 L66 66" fill="#ee9040"/><circle cx="98" cy="16" r="6" fill="#00854d"/><circle cx="108" cy="32" r="6" fill="#00854d"/><circle cx="96" cy="44" r="6" fill="#00854d"/><line x1="16" y1="21" x2="42" y2="21" stroke="#323232" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="53" x2="76" y2="53" stroke="#323232" stroke-width="3" stroke-linecap="round"/></svg><span>Learn Qualitative Research by Doing</span></a>
+<button class="sb-search" id="sbsearch"><span class="si"><svg viewBox="0 0 512 512" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span><span>Search this book...</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+<div class="bd-toc-item"><a class="sb-home on" href="index.html">Welcome: how to use this book</a><p class="sb-part">Part 1: Designing a qualitative study</p><ul><li><a href="chapters/1-1-what-is-qualitative.html"><span class="cn">1.1.</span> What qualitative research is</a></li><li><a href="chapters/1-2-types.html"><span class="cn">1.2.</span> Types of qualitative research</a></li><li><a href="chapters/1-3-case-study.html"><span class="cn">1.3.</span> Qualitative case study research</a></li><li><a href="chapters/1-4-problem-framework.html"><span class="cn">1.4.</span> The research problem and theoretical framework</a></li><li><a href="chapters/1-5-sampling.html"><span class="cn">1.5.</span> Purposeful sampling and sample size</a></li></ul><p class="sb-part">Part 2: Collecting qualitative data</p><ul><li><a href="chapters/2-1-interview-questions.html"><span class="cn">2.1.</span> Interviews: structure and questions</a></li><li><a href="chapters/2-2-interview-guide.html"><span class="cn">2.2.</span> Probes, the interview guide and the interview itself</a></li><li><a href="chapters/2-3-observation.html"><span class="cn">2.3.</span> Being a careful observer</a></li><li><a href="chapters/2-4-documents.html"><span class="cn">2.4.</span> Documents and online data</a></li></ul><p class="sb-part">Part 3: Analyzing qualitative data</p><ul><li><a href="chapters/3-1-coding.html"><span class="cn">3.1.</span> Coding and category construction</a></li><li><a href="chapters/3-2-theoretical.html"><span class="cn">3.2.</span> From categories to theory</a></li><li><a href="chapters/3-3-trustworthiness.html"><span class="cn">3.3.</span> Validity, reliability and trustworthiness</a></li><li><a href="chapters/3-4-ethics.html"><span class="cn">3.4.</span> Ethics</a></li></ul><p class="sb-part">Part 4: Writing it up</p><ul><li><a href="chapters/4-1-writing.html"><span class="cn">4.1.</span> Writing the qualitative report</a></li><li><a href="chapters/4-2-methods-section.html"><span class="cn">4.2.</span> The methodology section</a></li></ul><p class="sb-part">Part 5: The research process in depth</p><ul><li><a href="chapters/5-1-epistemology.html"><span class="cn">5.1.</span> Epistemology and ontology</a></li><li><a href="chapters/5-2-theoretical-perspectives.html"><span class="cn">5.2.</span> Theoretical perspectives</a></li><li><a href="chapters/5-3-methodologies.html"><span class="cn">5.3.</span> Choosing a methodology</a></li><li><a href="chapters/5-4-grounded-theory.html"><span class="cn">5.4.</span> Grounded theory</a></li><li><a href="chapters/5-5-phenomenology.html"><span class="cn">5.5.</span> Phenomenology</a></li><li><a href="chapters/5-6-narrative-critical.html"><span class="cn">5.6.</span> Narrative, critical and participatory approaches</a></li><li><a href="chapters/5-7-methods.html"><span class="cn">5.7.</span> Methods beyond the interview</a></li><li><a href="chapters/5-8-thematic-analysis.html"><span class="cn">5.8.</span> Thematic analysis and other analytic approaches</a></li><li><a href="chapters/5-9-reflexivity.html"><span class="cn">5.9.</span> Reflexivity</a></li><li><a href="chapters/5-10-representation.html"><span class="cn">5.10.</span> Representation: writing and arts-based inquiry</a></li><li><a href="chapters/5-11-mixed-methods.html"><span class="cn">5.11.</span> Qualitative research in mixed methods</a></li><li><a href="chapters/5-12-trends-education.html"><span class="cn">5.12.</span> Current trends in qualitative research in education</a></li><li><a href="chapters/5-13-comps-defense.html"><span class="cn">5.13.</span> Putting it together: a coherent study</a></li></ul></div></nav>
+<div class="bd-main">
+<header class="bd-header-article"><button class="hb" id="navbtn" aria-label="Toggle primary sidebar" aria-expanded="true" title="Toggle primary sidebar"><svg viewBox="0 0 448 512" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 96c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zm0 160c0-17.7 14.3-32 32-32h384c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zm448 160c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h384c17.7 0 32 14.3 32 32z"/></svg></button>
+<div class="hb-right"><a class="hb" href="https://github.com/josezarate408/Qualitative_Knowledge-" aria-label="Source repository" title="Source repository"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+<button class="hb" id="fullbtn" aria-label="Fullscreen mode" title="Fullscreen mode"><svg viewBox="0 0 448 512" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zm32 320c0-17.7-14.3-32-32-32S0 334.3 0 352v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64v-64zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32h-96zm128 320c0-17.7-14.3-32-32-32s-32 14.3-32 32v64h-64c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32v-96z"/></svg></button>
+<button class="hb" id="themebtn" aria-label="Color mode" title="Light/Dark"><svg viewBox="0 0 512 512" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M448 256c0-106-86-192-192-192v384c106 0 192-86 192-192zm64 0c0 141.4-114.6 256-256 256S0 397.4 0 256 114.6 0 256 0s256 114.6 256 256z"/></svg></button>
+<button class="hb" id="searchbtn" aria-label="Search" title="Search"><svg viewBox="0 0 512 512" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></button>
+</div></header>
+<div class="bd-content"><main id="main" class="bd-article"><article class="page"><h1>Learn Qualitative Research by Doing</h1><p class="lead">Designing, conducting, analyzing and writing qualitative research, from first principles to advanced methodology</p>
+<p>This book teaches you how to design, carry out, analyze and write up qualitative research, starting from first principles and going all the way to advanced questions of epistemology, methodology and representation. You don't need any prior research training. Every idea is explained in plain English first, then shown with a worked example from one running study, and then practiced. A few chapters also show how to organize coded qualitative data in R; the companion <a href="https://josezarate408.github.io/Learn_Statistics/">Learning Statistics</a> and <a href="https://josezarate408.github.io/Tool_Development-/">Learn Psychometrics by Doing</a> books work the same way.</p>
+<h2 id="how-to-use">How to use this book</h2>
+<ul class="howto"><li><b>Read a section, then work through its <span class="chip check">Worked example</span>.</b> Cover the steps and try the problem yourself first.</li>
+<li><b>Look for the boxes.</b> <span class="chip plain">In plain English</span> boxes translate ideas into everyday words, <span class="chip mistake">Watch out</span> boxes flag common mistakes, and <span class="chip remember">Remember</span> boxes hold the one idea to keep.</li>
+<li><b>Try the simulations.</b> Each chapter links to a simulation where you learn by doing: sorting, deciding, interviewing a simulated student, coding a transcript, building a coherent study.</li>
+<li><b>Finish each chapter with the Memory check and Test yourself</b>, and, where there is one, <b>Code it yourself</b>.</li></ul>
+<p>Throughout the book you'll design and carry out one study: <b>Puentes</b>, a (fictional) qualitative study of how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help after a culturally responsive mental health literacy unit. See the <a href="case-study.html">case study</a> for the setting, participants and data. The exercises build a proposal in your <a href="notebook.html">research notebook</a>. Parts 1–4 follow the organization of Sharan Merriam's <i>Qualitative Research: A Guide to Design and Implementation</i>; Part 5 goes further into the whole research process and current trends in education.</p>
+<h2 id="contents">Contents</h2><h3>Part 1: Designing a qualitative study</h3><ul class="toclist"><li><a href="chapters/1-1-what-is-qualitative.html"><span class="cn">1.1.</span> What qualitative research is</a><span class="prog" data-ch="1.1"></span></li><li><a href="chapters/1-2-types.html"><span class="cn">1.2.</span> Types of qualitative research</a><span class="prog" data-ch="1.2"></span></li><li><a href="chapters/1-3-case-study.html"><span class="cn">1.3.</span> Qualitative case study research</a><span class="prog" data-ch="1.3"></span></li><li><a href="chapters/1-4-problem-framework.html"><span class="cn">1.4.</span> The research problem and theoretical framework</a><span class="prog" data-ch="1.4"></span></li><li><a href="chapters/1-5-sampling.html"><span class="cn">1.5.</span> Purposeful sampling and sample size</a><span class="prog" data-ch="1.5"></span></li></ul><h3>Part 2: Collecting qualitative data</h3><ul class="toclist"><li><a href="chapters/2-1-interview-questions.html"><span class="cn">2.1.</span> Interviews: structure and questions</a><span class="prog" data-ch="2.1"></span></li><li><a href="chapters/2-2-interview-guide.html"><span class="cn">2.2.</span> Probes, the interview guide and the interview itself</a><span class="prog" data-ch="2.2"></span></li><li><a href="chapters/2-3-observation.html"><span class="cn">2.3.</span> Being a careful observer</a><span class="prog" data-ch="2.3"></span></li><li><a href="chapters/2-4-documents.html"><span class="cn">2.4.</span> Documents and online data</a><span class="prog" data-ch="2.4"></span></li></ul><h3>Part 3: Analyzing qualitative data</h3><ul class="toclist"><li><a href="chapters/3-1-coding.html"><span class="cn">3.1.</span> Coding and category construction</a><span class="prog" data-ch="3.1"></span></li><li><a href="chapters/3-2-theoretical.html"><span class="cn">3.2.</span> From categories to theory</a><span class="prog" data-ch="3.2"></span></li><li><a href="chapters/3-3-trustworthiness.html"><span class="cn">3.3.</span> Validity, reliability and trustworthiness</a><span class="prog" data-ch="3.3"></span></li><li><a href="chapters/3-4-ethics.html"><span class="cn">3.4.</span> Ethics</a><span class="prog" data-ch="3.4"></span></li></ul><h3>Part 4: Writing it up</h3><ul class="toclist"><li><a href="chapters/4-1-writing.html"><span class="cn">4.1.</span> Writing the qualitative report</a><span class="prog" data-ch="4.1"></span></li><li><a href="chapters/4-2-methods-section.html"><span class="cn">4.2.</span> The methodology section</a><span class="prog" data-ch="4.2"></span></li></ul><h3>Part 5: The research process in depth</h3><ul class="toclist"><li><a href="chapters/5-1-epistemology.html"><span class="cn">5.1.</span> Epistemology and ontology</a><span class="prog" data-ch="5.1"></span></li><li><a href="chapters/5-2-theoretical-perspectives.html"><span class="cn">5.2.</span> Theoretical perspectives</a><span class="prog" data-ch="5.2"></span></li><li><a href="chapters/5-3-methodologies.html"><span class="cn">5.3.</span> Choosing a methodology</a><span class="prog" data-ch="5.3"></span></li><li><a href="chapters/5-4-grounded-theory.html"><span class="cn">5.4.</span> Grounded theory</a><span class="prog" data-ch="5.4"></span></li><li><a href="chapters/5-5-phenomenology.html"><span class="cn">5.5.</span> Phenomenology</a><span class="prog" data-ch="5.5"></span></li><li><a href="chapters/5-6-narrative-critical.html"><span class="cn">5.6.</span> Narrative, critical and participatory approaches</a><span class="prog" data-ch="5.6"></span></li><li><a href="chapters/5-7-methods.html"><span class="cn">5.7.</span> Methods beyond the interview</a><span class="prog" data-ch="5.7"></span></li><li><a href="chapters/5-8-thematic-analysis.html"><span class="cn">5.8.</span> Thematic analysis and other analytic approaches</a><span class="prog" data-ch="5.8"></span></li><li><a href="chapters/5-9-reflexivity.html"><span class="cn">5.9.</span> Reflexivity</a><span class="prog" data-ch="5.9"></span></li><li><a href="chapters/5-10-representation.html"><span class="cn">5.10.</span> Representation: writing and arts-based inquiry</a><span class="prog" data-ch="5.10"></span></li><li><a href="chapters/5-11-mixed-methods.html"><span class="cn">5.11.</span> Qualitative research in mixed methods</a><span class="prog" data-ch="5.11"></span></li><li><a href="chapters/5-12-trends-education.html"><span class="cn">5.12.</span> Current trends in qualitative research in education</a><span class="prog" data-ch="5.12"></span></li><li><a href="chapters/5-13-comps-defense.html"><span class="cn">5.13.</span> Putting it together: a coherent study</a><span class="prog" data-ch="5.13"></span></li></ul></article>
+<footer class="bd-footer">By JZ<br>© Copyright 2026.</footer></main>
 
-<style>
-main{max-width:980px;margin:0 auto;padding:12px 18px 80px}
-.level{margin-top:34px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.lv-head{background:var(--c);color:#fff;padding:20px 20px 18px;display:flex;justify-content:space-between;gap:14px;align-items:flex-end}
-.lv-head h2{font-size:clamp(24px,4.6vw,32px)}
-.lv-head p{margin:0 0 4px;opacity:.9;font-size:14px}
-.ring{flex:none;width:58px;height:58px}
-.lv-body{display:grid;grid-template-columns:minmax(0,1fr)}
-@media(min-width:720px){.lv-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lv-body .les{display:flex;gap:12px;align-items:center;padding:14px 18px;text-decoration:none;border-top:1px solid var(--line);min-height:64px}
-.lv-body .les:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
-.dot{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;border:2px solid var(--c);color:var(--c)}
-.dot.full{background:var(--c);color:#fff}
-.lv-body .les b{display:block;font-weight:600;font-size:15px;line-height:1.3}
-.lv-body .les small{color:var(--mute);font-size:13px}
-.study{margin-top:30px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);background:var(--soft);border-radius:20px;padding:22px}
-@media(min-width:720px){.study{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}}
-.study h2{font-size:30px;margin-bottom:8px}
-.study p{margin:0 0 10px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.facts div{background:var(--bg);border-radius:14px;padding:12px}
-.facts b{display:block;font:600 26px/1 Newsreader,serif}
-.facts span{font-size:13px;color:var(--mute)}
-footer{margin-top:40px;font-size:14px;color:var(--mute)}
-</style>
-<main>
-<section class="study">
-<div><h2>One study, start to finish</h2><p>Every chapter's exercise works on the same invented study, <b>Puentes</b>: how first-generation Latinx 10th graders make sense of mental health and decide whether to seek help after a culturally responsive literacy unit. Or use your own topic. Everything you write is saved and assembled into a draft proposal and methods section in your notebook.</p><p><a href="case-study.html"><b>About the Puentes study →</b></a></p></div>
-<div class="facts"><div><b>28</b><span>chapters</span></div><div><b>5</b><span>parts</span></div><div><b>30+</b><span>simulations</span></div><div><b>1</b><span>proposal you build</span></div></div>
-</section>
-<style>
-.proc{margin-top:30px;border:1px solid var(--line);border-radius:20px;padding:22px}
-.proc h2{font-size:30px;margin-bottom:6px}
-.proc>p{margin:0 0 14px;color:var(--mute)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:st}
-.step{background:var(--soft);border-radius:14px;padding:12px 14px;position:relative;border-top:4px solid var(--sc)}
-.step b{display:block;font:600 18px/1.2 Newsreader,serif;margin-bottom:4px}
-.step b::before{counter-increment:st;content:counter(st) ". ";color:var(--sc)}
-.step p{margin:0 0 6px;font-size:13.5px;color:var(--mute)}
-.step a{display:inline-block;font-size:12.5px;margin:2px 6px 0 0;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
-</style>
-<section class="proc"><h2>The qualitative research process</h2><p>Every study moves through these stages, and each must be justified by the one before it (Crotty, 1998). Tap a chapter to study that stage.</p>
-<div class="steps">
-<div class="step" style="--sc:#0f8f7e"><b>Epistemology</b><p>What is knowledge? Ontology, epistemology, axiology, paradigms.</p><a href="lessons/1-1-what-is-qualitative.html">1.1</a><a href="lessons/5-1-epistemology.html">5.1</a></div>
-<div class="step" style="--sc:#0f8f7e"><b>Theoretical perspective</b><p>Interpretivism, critical, feminist, CRT/LatCrit, poststructural, posthuman.</p><a href="lessons/5-2-theoretical-perspectives.html">5.2</a><a href="lessons/1-4-problem-framework.html">1.4</a></div>
-<div class="step" style="--sc:#7a5af0"><b>Methodology</b><p>Phenomenology, grounded theory, ethnography, narrative, case study, PAR.</p><a href="lessons/1-2-types.html">1.2</a><a href="lessons/1-3-case-study.html">1.3</a><a href="lessons/5-3-methodologies.html">5.3</a><a href="lessons/5-4-grounded-theory.html">5.4</a><a href="lessons/5-5-phenomenology.html">5.5</a><a href="lessons/5-6-narrative-critical.html">5.6</a></div>
-<div class="step" style="--sc:#e8643c"><b>Methods</b><p>Sampling, interviews, observation, documents, focus groups, visual and digital.</p><a href="lessons/1-5-sampling.html">1.5</a><a href="lessons/2-1-interview-questions.html">2.1</a><a href="lessons/2-2-interview-guide.html">2.2</a><a href="lessons/2-3-observation.html">2.3</a><a href="lessons/2-4-documents.html">2.4</a><a href="lessons/5-7-methods.html">5.7</a></div>
-<div class="step" style="--sc:#7a5af0"><b>Analysis</b><p>Coding, categories, theory, thematic analysis and the analysis landscape.</p><a href="lessons/3-1-coding.html">3.1</a><a href="lessons/3-2-theoretical.html">3.2</a><a href="lessons/5-8-thematic-analysis.html">5.8</a></div>
-<div class="step" style="--sc:#c2185b"><b>Quality, reflexivity & ethics</b><p>Trustworthiness frameworks, reflexivity, ethics in practice.</p><a href="lessons/3-3-trustworthiness.html">3.3</a><a href="lessons/3-4-ethics.html">3.4</a><a href="lessons/5-9-reflexivity.html">5.9</a></div>
-<div class="step" style="--sc:#2f6fe0"><b>Representation</b><p>Writing as inquiry, reporting standards, arts-based forms, the methods chapter.</p><a href="lessons/4-1-writing.html">4.1</a><a href="lessons/4-2-methods-section.html">4.2</a><a href="lessons/5-10-representation.html">5.10</a></div>
-<div class="step" style="--sc:#c27400"><b>Current trends in education</b><p>Humanizing and decolonizing research, post-qualitative inquiry, GenAI, YPAR.</p><a href="lessons/5-12-trends-education.html">5.12</a><a href="lessons/5-11-mixed-methods.html">5.11</a><a href="lessons/5-13-comps-defense.html">5.13</a></div>
-</div></section>
-<div id="levels"></div>
-<footer>Parts 1–4 follow Merriam, S. B. (2009). <i>Qualitative research: A guide to design and implementation</i> (3rd ed.). Jossey-Bass. Chapter text, cases and data are original to this site; read the book for the full treatment. Your progress is saved in this browser only.</footer>
-</main>
-
-<script>
-{
-const LV=['#0f8f7e','#e8643c','#7a5af0','#2f6fe0','#c2185b'];/* module list mirrors assets/shell.js */
-const L=[
-['Part 1','Designing a qualitative study','Merriam chapters 1–4',[['1.1','What is qualitative research?','1-1-what-is-qualitative'],['1.2','Types of qualitative research','1-2-types'],['1.3','Qualitative case study','1-3-case-study'],['1.4','Problem, purpose and theoretical framework','1-4-problem-framework'],['1.5','Purposeful sampling','1-5-sampling']]],
-['Part 2','Collecting qualitative data','Merriam chapters 5–7',[['2.1','Interviews: structure and questions','2-1-interview-questions'],['2.2','Probes, the guide and the interview itself','2-2-interview-guide'],['2.3','Being a careful observer','2-3-observation'],['2.4','Mining documents and online data','2-4-documents']]],
-['Part 3','Analyzing qualitative data','Merriam chapters 8–9',[['3.1','Coding and category construction','3-1-coding'],['3.2','Becoming more theoretical; analysis by type','3-2-theoretical'],['3.3','Validity and reliability','3-3-trustworthiness'],['3.4','Ethics','3-4-ethics']]],
-['Part 4','Writing it up','Merriam chapter 10 and appendix',[['4.1','Writing the qualitative report','4-1-writing'],['4.2','Your methodology section','4-2-methods-section']]],
-['Part 5','Advanced: the research process in depth','From epistemology to representation and current trends',[['5.1','Epistemology and ontology','5-1-epistemology'],['5.2','Theoretical perspectives','5-2-theoretical-perspectives'],['5.3','Choosing a methodology: the landscape','5-3-methodologies'],['5.4','Grounded theory: three schools','5-4-grounded-theory'],['5.5','Phenomenology: descriptive, hermeneutic, IPA','5-5-phenomenology'],['5.6','Narrative, critical and participatory approaches','5-6-narrative-critical'],['5.7','Methods beyond the interview','5-7-methods'],['5.8','Analysis in depth: reflexive TA and beyond','5-8-thematic-analysis'],['5.9','Reflexivity in depth','5-9-reflexivity'],['5.10','Representation: writing and arts-based inquiry','5-10-representation'],['5.11','Qualitative work in mixed methods','5-11-mixed-methods'],['5.12','Current trends in qualitative research in education','5-12-trends-education'],['5.13','Putting it all together: a coherent study','5-13-comps-defense']]]];
-const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-const prog=id=>{const s=get('qk-lesson-'+id);if(!s||!s.ans)return 0;return((s.pick!==null&&s.pick!==undefined)+(!!s.lab)+s.ans.filter(a=>a!==null).length)/(2+s.ans.length)};
-let done=0;
-const ring=p=>{const r=24,C=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="${r}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="6"/><circle cx="29" cy="29" r="${r}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-size="14" font-weight="600" fill="#fff" font-family="Inter,sans-serif">${Math.round(p*100)}%</text></svg>`};
-document.getElementById('levels').innerHTML=L.map(([lv,name,sub,ms],i)=>{const ps=ms.map(m=>prog(m[0]));ps.forEach(p=>{if(p>=1)done++});const avg=ps.reduce((a,b)=>a+b,0)/ps.length;
- return`<section class="level" style="--c:${LV[i]}"><div class="lv-head"><div><p>${lv} · ${sub}</p><h2>${name}</h2></div>${ring(avg)}</div><div class="lv-body">${ms.map(([id,t,f],j)=>{const p=ps[j];return`<a class="les" href="lessons/${f}.html"><span class="dot ${p>=1?'full':''}">${p>=1?'✓':id}</span><span><b>${t}</b><small>${p>=1?'Complete':p>0?Math.round(p*100)+'% done':'Not started'}</small></span></a>`}).join('')}</div></section>`}).join('');
-document.getElementById('s-done').textContent=done+' / '+L.reduce((a,l)=>a+l[3].length,0);
-const days=get('qk-days')||[];document.getElementById('s-days').textContent=days.length;
-const key=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;let streak=0,d=new Date();if(!days.includes(key(d)))d.setDate(d.getDate()-1);while(days.includes(key(d))){streak++;d.setDate(d.getDate()-1)}
-document.getElementById('s-streak').textContent=streak;
-const last=get('qk-last');if(last&&last.href){const c=document.getElementById('continue');c.href='lessons/'+last.href;c.textContent=`Continue: ${last.id} ${last.title} →`}
-
-// Codes drift in and cluster into a few categories (open coding → category construction)
-const svg=document.getElementById('galton');const NS='http://www.w3.org/2000/svg';
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cats=[['Protecting the family','#f4a261'],['Bridge adults','#2a9d8f'],['Visible barriers','#e76f51'],['Familiar words','#8ab4f8']];
-const words=[['handle it',0],['not a burden',0],['family stuff',0],['betraying family',0],['pray, stay busy',0],['my tía',1],['texts at night',1],['named anxiety',1],['someone who gets it',1],['English only',2],['sign-in iPad',2],['friends will see',2],['loca',2],['nervios',3],['ansiedad',3],['in our family too',3],['told mom about class',3],['estrés',3]];
-let W=400,H=250,nodes=[];
-const setup=()=>{W=svg.clientWidth||400;svg.innerHTML='';nodes=[];
- const cx=i=>W*(0.16+0.225*i);
- cats.forEach(([n,c],i)=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',cx(i));t.setAttribute('y',H-8);t.setAttribute('text-anchor','middle');t.setAttribute('fill',c);t.setAttribute('font-size',W<520?8:11);t.setAttribute('font-weight','600');t.setAttribute('font-family','Inter,sans-serif');t.textContent=n;t.style.opacity=0;t.style.transition='opacity .8s';svg.appendChild(t);cats[i].el=t;cats[i].x=cx(i)});
- (W<520?words.filter(([w,k],j)=>words.slice(0,j).filter(x=>x[1]===k).length<3):words).forEach(([w,k],j)=>{const g=document.createElementNS(NS,'g');const t=document.createElementNS(NS,'text');t.setAttribute('font-size',W<520?8.5:11.5);t.setAttribute('font-family','Inter,sans-serif');t.setAttribute('fill','#cfd3dc');t.setAttribute('text-anchor','middle');t.textContent=w;g.appendChild(t);svg.appendChild(g);
-  const n={g,t,k,x:20+Math.random()*(W-40),y:16+Math.random()*(H-80),tx:0,ty:0};nodes.push(n);g.setAttribute('transform',`translate(${n.x},${n.y})`)});
- const per=[0,0,0,0];nodes.forEach(n=>{n.tx=cats[n.k].x;n.ty=H-30-per[n.k]++*(W<520?15:17)});};
-let phase=0,t0=0;
-const tick=t=>{if(!t0)t0=t;const u=(t-t0)/1000;
- if(u>2.2&&phase===0){phase=1;nodes.forEach(n=>n.t.setAttribute('fill',cats[n.k][1]))}
- if(phase>=1){nodes.forEach(n=>{n.x+=(n.tx-n.x)*0.035;n.y+=(n.ty-n.y)*0.035;n.g.setAttribute('transform',`translate(${n.x},${n.y})`)});if(u>3.4)cats.forEach(c=>c.el.style.opacity=1)}
- else nodes.forEach((n,i)=>{n.g.setAttribute('transform',`translate(${n.x+Math.sin(u*1.3+i)*4},${n.y+Math.cos(u+i)*3})`)});
- if(u>11){t0=t;phase=0;setup()}
- requestAnimationFrame(tick)};
-setup();new ResizeObserver(()=>{if(Math.abs((svg.clientWidth||400)-W)>20){setup();t0=0;phase=0}}).observe(svg);
-if(reduce){nodes.forEach(n=>{n.t.setAttribute('fill',cats[n.k][1]);n.g.setAttribute('transform',`translate(${n.tx},${n.ty})`)});cats.forEach(c=>c.el.style.opacity=1)}else requestAnimationFrame(tick);
-}
-</script>
-<script src="assets/shell.js"></script><script>Shell({prefix:"",current:"home",pager:false,title:"Learn qualitative research by doing"})</script>
-</body>
-</html>
+</div></div></div>
+<div id="scrim" hidden></div>
+<div id="searchpanel" role="dialog" aria-label="Search" hidden><div class="sp-box"><span class="si"><svg viewBox="0 0 512 512" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></span><input id="sq" type="search" placeholder="Search this book..." autocomplete="off"><button class="hb" id="spclose" aria-label="Close search">✕</button></div><div id="sres"></div></div>
+<script src="assets/book.js" defer></script>
+</body></html>

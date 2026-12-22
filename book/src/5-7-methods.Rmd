@@ -1,0 +1,126 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+What can a group conversation, a photograph or a walk show you that a one-on-one interview can't?
+
+Some students in the Puentes study talk most freely with friends. Others show more in photos than in words. Others live much of their emotional life online. Interviews are the workhorse of qualitative research, but they aren't the only tool, and they aren't always the best one. Each method produces a different kind of data, so choosing a method is also choosing what you can know.
+
+This chapter surveys methods beyond the individual interview: focus groups, visual and participatory visual methods, arts-based methods, longitudinal and diary methods, go-along interviews, and digital and remote methods.
+
+## Methods produce kinds of knowledge
+
+Methods aren't interchangeable containers for the same data. A focus group produces **interactional** data: how people agree, disagree and build meaning together. A photograph produces **visual and embodied** data and shifts authority toward the person who took it. A diary produces data about **change over time**. Choose a method by the kind of knowledge your question needs.
+
+::: {.box .worked}
+**Problem.** For each goal, choose a method: (a) see how students collectively talk about stigma and challenge each other; (b) understand "where I feel safe at school" from students who struggle to say it; (c) follow how distress and help-seeking change across a semester.
+
+1. (a) group interaction is the point: **focus groups**.
+2. (b) images anchor talk and give students control: **photovoice or photo-elicitation**.
+3. (c) change over time: **diaries or repeated interviews**.
+
+**Answer:** focus groups, photovoice, diaries or longitudinal interviews.
+:::
+
+::: {.box .sim}
+Choose the best method for five situations in the Puentes study.
+
+<a class="simlink" href="../lessons/5-7-methods.html#mainsim">Open the simulation: Which method fits? →</a>
+:::
+
+## Focus groups
+
+A focus group is a group discussion, typically of 5–10 people who share knowledge of a topic, guided by a moderator. Kitzinger (1994) argued that **interaction among participants** is the defining feature and should be analyzed, not ignored: how norms are invoked, how people agree and disagree, what gets laughed at, what goes unsaid.
+
+Focus groups are efficient and good for shared meanings and group norms. They're poor for very private disclosures, and dominant voices can shape the talk.
+
+::: {.box .worked}
+**Problem.** In a Puentes focus group, one student says "therapy is for crazy people," others laugh, and a quieter student says nothing. How do you analyze this moment?
+
+1. Treat the exchange as data about **peer norms**: stigma is voiced and reinforced through laughter.
+2. Note the **silence**: the quieter student may disagree but not feel safe to say so.
+3. Follow up in an **individual interview** where private views are safer.
+
+**Answer:** analyze the interaction itself, and triangulate with individual interviews for private views.
+:::
+
+## Visual and arts-based methods
+
+**Photovoice** (Wang & Burris, 1997) asks participants to photograph their realities, discuss the photos, and use them to reach policymakers. It has three goals: to record community strengths and concerns, to promote critical dialogue, and to reach decision-makers. **Photo-elicitation** uses images (participants' or researcher's) to prompt interviews (Harper, 2002). Drawing, mapping and timelines do similar work.
+
+**Arts-based methods** such as collage, drama, poetry and music generate data, not just represent findings (Leavy, 2020). They can access embodied and affective knowledge and are often more accessible for young people.
+
+```{r methodsfig, hide=TRUE, fig.height=4.4, fig.cap="Methods differ in how much they center talk versus images and objects, and individuals versus groups."}
+d <- data.frame(x = c(1.5, 2, 8, 7.5, 4.6, 8.3, 4.8, 2.5), y = c(2, 6.5, 2.3, 6.6, 9, 9, 4.6, 9),
+                lab = c("Individual interview", "Diary", "Focus group", "Photovoice", "Go-along", "Arts-based workshop", "Photo-elicitation", "Digital ethnography"),
+                fill = c(blue, blue, orange, green, purple, red, green, grey))
+bubbles(d, "individual  →  group", "talk  →  images, places and objects")
+```
+
+::: {.box .worked}
+**Problem.** Plan a photovoice project for Puentes.
+
+1. **Prompt:** "Photograph places and things that help or make it hard to get help when you're stressed."
+2. **Ethics:** consent for images; no identifiable faces without permission.
+3. **Discussion:** group sessions where each student explains photos (the SHOWeD questions are a common guide: what do we See, what's Happening, how does it relate to Our lives, Why does it exist, what can we Do?).
+4. **Action:** an exhibit for the school board.
+
+**Answer:** a photovoice cycle of photographing, discussing and advocating, with image ethics built in.
+:::
+
+## Longitudinal, diary and go-along methods
+
+**Longitudinal interviews** and **diaries** (written, audio or app-based) capture how experiences change over time and catch events close to when they happen. **Go-along interviews** (Kusenbach, 2003) are conducted while accompanying participants through their environments, such as walking the route from class to the wellness center, so that place and movement become part of the data.
+
+::: {.box .worked}
+**Problem.** Why might a go-along interview to the wellness center reveal something a sit-down interview wouldn't?
+
+1. Walking the route shows **visibility**: who can see you, where friends hang out.
+2. The participant may react to places in the moment ("this is where everyone sees you").
+3. It grounds abstract talk about stigma in concrete spaces.
+
+**Answer:** it brings place, visibility and in-the-moment reactions into the data.
+:::
+
+## Digital and remote methods
+
+**Video and phone interviews** became routine after 2020. Studies comparing them with in-person interviews generally report comparable depth, with tradeoffs in rapport, nonverbal cues, connectivity and privacy (Archibald et al., 2019). Text or chat interviews can suit sensitive topics. **Digital ethnography** studies online communities and practices (Pink et al., 2016). All digital methods raise questions about privacy, platform terms and consent (Chapter 2.4).
+
+::: {.box .mistake}
+A teenager on a home video call may have family members within earshot. For sensitive topics, plan for privacy: offer a school-based room, headphones, a chat option or a different time.
+:::
+
+::: {.box .worked}
+**Problem.** A rural Puentes participant can only join by video from home. How do you protect the quality and ethics of the interview?
+
+1. Ask beforehand about a private space and time.
+2. Offer chat for sensitive questions, and agree on a signal to pause.
+3. Check consent for recording on the platform and how recordings are stored.
+4. Note in your reflection how the setting may have shaped the talk.
+
+**Answer:** plan for privacy and consent, offer flexible modes, and reflect on the effects of the setting.
+:::
+
+## Combining methods
+
+Using several methods lets each answer what it's good at. Analyze each type of data on its own terms first, then compare across methods, treating differences as informative. Some researchers call this **crystallization** rather than triangulation: multiple angles produce a deeper, more complex understanding instead of a single convergent answer (Ellingson, 2009; Chapter 5.10).
+
+::: {.box .remember}
+Each method produces a different kind of knowledge. Choose methods for what your question needs to know, and analyze each on its own terms before combining.
+:::
+
+::: {.box .yourturn}
+Add a second method to your design: what it produces that interviews don't, and its ethical and practical issues.
+
+<a class="simlink" href="../lessons/5-7-methods.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Methods produce different kinds of knowledge; choose by what your question needs.
+- Focus groups produce interactional data; analyze the interaction and protect private views.
+- Photovoice, photo-elicitation and arts-based methods access visual, embodied and affective knowledge and can shift authority to participants.
+- Longitudinal and diary methods capture change; go-along interviews capture place.
+- Digital and remote methods widen access but require planning for privacy and consent.
+
+**Read more.** Kitzinger, J. (1994), *Sociology of Health & Illness, 16*(1), 103–121; Wang, C., & Burris, M. A. (1997), *Health Education & Behavior, 24*(3), 369–387; Leavy, P. (2020), *Method meets art* (3rd ed.); Kusenbach, M. (2003), *Ethnography, 4*(3), 455–485; Pink, S., et al. (2016), *Digital ethnography*.

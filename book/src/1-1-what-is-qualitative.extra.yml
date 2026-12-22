@@ -1,0 +1,29 @@
+quiz_from:
+- '1-1-what-is-qualitative: all'
+practice_from:
+- '1-1-what-is-qualitative: all'
+recall:
+- - Why is your study qualitative rather than a survey?
+  - My question asks how students make sense of help-seeking and how they decide, which is about meaning and process. That can't be specified in advance as items on a scale; I need participants' own words,
+    follow-up questions, and context. A survey could tell me how many students seek help, but not how they understand it.
+- - How can findings from 15 students be meaningful?
+  - The goal is depth of understanding, not statistical generalization. A purposeful sample of information-rich cases lets me describe the phenomenon richly; readers judge whether it transfers to their
+    setting through thick description (Chapter 3.3).
+- - What is your epistemological stance, and how does it show up in your design?
+  - 'Constructivist: I assume meaning is constructed by participants in interaction with their world, so I use open-ended interviews, attend to their language (in vivo codes), check interpretations with
+    them (member checks), and treat my own perspective as part of the analysis to be monitored.'
+- - What does <b>Ontology</b> mean?
+  - Assumptions about the nature of reality.
+- - What does <b>Epistemology</b> mean?
+  - Assumptions about how knowledge is produced and what counts as knowing.
+- - What does <b>Emic / etic</b> mean?
+  - The insider's view / the outsider's (researcher's) view.
+terms:
+- - Ontology
+  - Assumptions about the nature of reality.
+- - Epistemology
+  - Assumptions about how knowledge is produced and what counts as knowing.
+- - Emic / etic
+  - The insider's view / the outsider's (researcher's) view.
+- - Inductive
+  - Building concepts from data, rather than testing hypotheses deduced from theory.

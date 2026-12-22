@@ -1,0 +1,141 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+What makes a qualitative findings section convincing: the quotes, or the claims?
+
+One draft of a Puentes findings section is three pages of student quotes, one after another, each with a sentence of introduction. Another is three pages of the researcher's interpretation with no quotes at all. Neither convinces a reader. Good qualitative writing balances **description** (the evidence) and **analysis** (what it means).
+
+This chapter covers preparing to write, the contents of a qualitative report, writing findings that persuade, presenting evidence, and sharing findings with different audiences.
+
+## Writing is part of analysis
+
+Many people imagine research as: collect data, analyze data, then "write it up." In qualitative research, writing is where much of the thinking happens. Drafting a findings section forces you to decide what each category means, which evidence supports it and how the categories fit together. Expect to discover things as you write.
+
+Before drafting, answer two questions.
+
+1. **Who is the audience?** Instructors, a journal's readers, teachers, families or policymakers. The audience changes emphasis, length and style.
+2. **What is the main message?** If you can't say it in one sentence, keep thinking.
+
+Then **outline**: sort your categories and evidence into an order before writing paragraphs.
+
+::: {.box .worked}
+**Problem.** Write a one-sentence main message for the Puentes study.
+
+1. Name the central finding: students weigh getting help against protecting their families.
+2. Add what opens a path: familiar words and trusted bridge adults.
+3. Add the practical point: school structures can make help riskier.
+
+**Answer:** "First-generation Latinx students weighed getting help against loyalty to their families; culturally familiar language and trusted bridge adults opened family-safe paths to help, while public school procedures closed them."
+:::
+
+## The contents of a qualitative report
+
+Most qualitative reports, whether a thesis or an article, contain the same core parts.
+
+| Part | What it does |
+|---|---|
+| Introduction and problem | context, gap, purpose, research questions (Chapter 1.4) |
+| Literature and framework | what's known and the lens of the study |
+| **Methodology** | design, sample, data collection, analysis, trustworthiness, researcher position, ethics (Chapter 4.2) |
+| **Findings** | the categories or themes, with evidence |
+| Discussion | findings in relation to the literature; implications and recommendations |
+
+Findings are usually organized by category, often with an overview table or figure showing how the categories relate, followed by one subsection per category.
+
+```{r report, hide=TRUE, fig.height=2.6, fig.cap="The usual order of a qualitative report. Findings are organized by category."}
+flow(c("Problem", "Literature & framework", "Methodology", "Findings", "Discussion"), fills = c(grey, blue, orange, green, purple))
+```
+
+::: {.box .worked}
+**Problem.** Where does each sentence belong? (a) "Fifteen of 18 students described an aunt, older sibling or other trusted adult as someone they turned to." (b) "Interviews were conducted in the student's preferred language." (c) "These findings extend help-seeking models by showing that disclosure can be indirect."
+
+1. (a) a pattern with evidence: **Findings**.
+2. (b) a procedure: **Methodology**.
+3. (c) relates findings to prior work: **Discussion**.
+
+**Answer:** findings, methodology, discussion.
+:::
+
+## Writing a finding
+
+A strong finding usually follows the same structure.
+
+1. **Name the category** in a claim-like heading ("Speaking sideways: indirect disclosure"), not a topic label ("Disclosure").
+2. **State the claim** in one or two sentences.
+3. **Present evidence** from several participants: short quotes woven into your sentences, with a longer block quote only when the wording itself matters.
+4. **Interpret** what the evidence shows, including variation and exceptions.
+5. **Connect** back to the research question and forward to the next category.
+
+::: {.box .mistake}
+Don't let quotes do your arguing. A string of quotes leaves interpretation to the reader; a claim without quotes asks the reader to trust you. Lead with the claim, then show and interpret the evidence.
+:::
+
+::: {.box .worked}
+**Problem.** Turn these excerpts into a findings paragraph. Itzel: "I told my mom about the class. Not about me, just the class." Daniela: "My dad laughed at 'mental health' but when I said 'estrés' he was like, oh yeah, that." Marco: "When she said 'ansiedad' in Spanish it hit different."
+
+1. **Claim:** culturally familiar words made distress speakable inside families.
+2. **Evidence:** Marco on *ansiedad*; Daniela's father accepting *estrés*.
+3. **Interpretation:** students used this language to open indirect conversations that protected the family.
+4. **Evidence for that:** Itzel's "not about me, just the class."
+
+**Answer:** "Culturally familiar words made distress speakable at home. Marco said *ansiedad* in Spanish 'hit different,' and Daniela's father dismissed 'mental health' but readily accepted *estrés*. Students used this language to open indirect conversations: Itzel told her mother 'about the class. Not about me,' a disclosure that protected the family while testing whether the topic was safe."
+:::
+
+::: {.box .sim}
+Draft a findings paragraph from student excerpts, then compare it with an expert version.
+
+<a class="simlink" href="../lessons/4-1-writing.html#mainsim">Open the simulation: Claim, evidence, interpretation →</a>
+:::
+
+## Balancing description and analysis
+
+Readers need enough concrete description to see the evidence and enough analysis to know what it means. Too much description leaves the reader to interpret; too little leaves claims unsupported. A useful habit: every quote should be followed by at least one sentence of your own that says what it shows.
+
+Describe the **participants and setting** so readers can judge transferability (Chapter 3.3): a table of participants with pseudonyms and relevant characteristics is common.
+
+::: {.box .worked}
+**Problem.** A paragraph has four long quotes and one sentence of commentary. How do you revise it?
+
+1. Keep the two quotes that best show the claim; cut or shorten the others.
+2. Add a claim at the start.
+3. After each quote, add a sentence interpreting it.
+4. End with a sentence connecting to the research question.
+
+**Answer:** fewer, shorter quotes, each framed by a claim and an interpretation.
+:::
+
+## Sharing findings with different audiences
+
+The same study can be shared as a thesis, a journal article, a conference presentation, a policy brief, a workshop for teachers, or a bilingual summary for families. Each needs different length, emphasis and language. Case study reports often open with a short **vignette**, a vivid portrait of a scene or person, before the analytic findings.
+
+::: {.box .worked}
+**Problem.** Plan a two-page brief of the Puentes findings for the school board.
+
+1. **Lead** with the main message and three recommendations.
+2. **Show** one short student quote per finding.
+3. **Recommend** concrete changes: private sign-in, bilingual counseling hours, recognizing family "bridge adults."
+4. **Point** to the full report for methods.
+
+**Answer:** a short, action-oriented brief, not a shortened thesis.
+:::
+
+::: {.box .remember}
+Lead with the claim, support it with evidence from several participants, interpret what the evidence shows, and write for your audience.
+:::
+
+::: {.box .yourturn}
+Outline your report: audience, main message, findings with evidence, and implications.
+
+<a class="simlink" href="../lessons/4-1-writing.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Writing is part of analysis; decide audience and main message, then outline.
+- Qualitative reports typically include problem, literature and framework, methodology, findings and discussion.
+- Each finding: a claim-like heading, a claim, evidence from several participants, interpretation, and a connection.
+- Balance description and analysis; describe participants and setting for transferability.
+- Adapt the format to each audience: thesis, article, brief, workshop or community summary.
+
+**Read more.** Merriam (2009), Chapter 10, "Writing qualitative research reports"; Wolcott, H. F. (2009), *Writing up qualitative research* (3rd ed.).

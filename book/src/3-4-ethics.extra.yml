@@ -1,0 +1,26 @@
+quiz_from:
+- '3-4-ethics: all'
+practice_from:
+- '3-4-ethics: all'
+recall:
+- - How did you protect minors in your study?
+  - Parental permission and student assent in the family's language; recruitment by someone without authority over students; a stated, IRB-approved protocol for risk disclosures; pseudonyms and removal
+    of immigration and other identifying details; encrypted storage.
+- - You're a clinician. Did that compromise the research relationship?
+  - It created a dual role. I clarified at the start that I was there as a researcher, didn't provide therapy, referred students to school or community resources when needed, and documented these moments
+    in my reflexive journal.
+- - How did you decide what not to report?
+  - Anything that could identify participants or expose families to harm, and that wasn't necessary to answer the question, was excluded or masked. I still reported data that contradicted my categories.
+- - What does <b>Informed consent</b> mean?
+  - Voluntary agreement based on understanding the study, risks and rights; for minors, parental permission plus the youth's assent.
+- - What does <b>Deductive disclosure</b> mean?
+  - Identifying a participant from contextual details despite pseudonyms.
+- - What does <b>Dual role</b> mean?
+  - Being both researcher and teacher, clinician or colleague to participants.
+terms:
+- - Informed consent
+  - Voluntary agreement based on understanding the study, risks and rights; for minors, parental permission plus the youth's assent.
+- - Deductive disclosure
+  - Identifying a participant from contextual details despite pseudonyms.
+- - Dual role
+  - Being both researcher and teacher, clinician or colleague to participants.

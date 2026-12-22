@@ -1,0 +1,150 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+seg <- read.csv("puentes_segments.csv")
+```
+
+Do themes "emerge" from data, or does the researcher make them?
+
+"Three themes emerged from the data" is one of the most common sentences in qualitative articles, and one that Virginia Braun and Victoria Clarke have spent years arguing against. Themes don't bubble up on their own; researchers **generate** them through active interpretive work. Thematic analysis is also not one method but a family, and many papers cite Braun and Clarke (2006) while doing something quite different.
+
+This chapter explains the types of thematic analysis, the six phases of reflexive thematic analysis, what a good theme is, the debate about intercoder agreement, and the wider landscape of analytic approaches.
+
+## Three kinds of thematic analysis
+
+At its simplest, **thematic analysis (TA)** identifies patterns of meaning across a dataset. Braun and Clarke distinguish three families with different assumptions.
+
+| Type | Themes are… | Typical practices | Assumptions |
+|---|---|---|---|
+| **Coding reliability TA** | domain summaries, often defined early | fixed codebook; multiple coders; agreement statistics (e.g., Cohen's kappa) | a correct coding exists (post-positivist) |
+| **Codebook TA** | developed with a structured codebook | template analysis (King), framework analysis (Ritchie & Spencer), matrices | pragmatic; common in applied and team research |
+| **Reflexive TA** | patterns of shared meaning generated late in analysis | organic, evolving coding by a reflexive researcher | interpretive; the researcher's subjectivity is a resource |
+
+::: {.box .worked}
+**Problem.** Classify: (a) two coders apply a fixed codebook and report κ = .82; (b) a team charts every case into a matrix of a priori and inductive themes for a policy report; (c) one researcher codes organically over repeated passes and treats her subjectivity as a resource.
+
+1. (a) agreement statistics on a fixed codebook: **coding reliability TA**.
+2. (b) a structured matrix: **codebook TA** (framework analysis).
+3. (c) organic, reflexive coding: **reflexive TA**.
+
+**Answer:** coding reliability, codebook, reflexive.
+:::
+
+::: {.box .sim}
+Sort six practices into the kind of thematic analysis they belong to.
+
+<a class="simlink" href="../lessons/5-8-thematic-analysis.html#mainsim">Open the simulation: Which TA is this? →</a>
+:::
+
+## The six phases of reflexive thematic analysis
+
+1. **Familiarization** with the dataset: reading, re-reading and noting initial ideas.
+2. **Coding**: systematic and organic, from **semantic** (explicit) to **latent** (underlying ideas and assumptions).
+3. **Generating initial themes**: clustering codes into candidate themes.
+4. **Developing and reviewing themes** against the coded extracts and the full dataset.
+5. **Refining, defining and naming themes**, each with a central organizing concept.
+6. **Writing up**: analysis continues in the writing.
+
+The phases are **recursive**, not linear. State your **analytic orientation**: inductive or deductive, semantic or latent, experiential (participants' meanings) or critical (how meanings are produced), and essentialist or constructionist.
+
+```{r phases, hide=TRUE, fig.height=2.6, fig.cap="The six phases of reflexive thematic analysis. You move back and forth between them."}
+flow(c("Familiarize", "Code", "Generate themes", "Review", "Define & name", "Write"), fills = c(grey, blue, orange, green, purple, red), w = 10, size = 4.2)
+```
+
+::: {.box .worked}
+**Problem.** Code this extract semantically and latently: "My mom says if you think about problems too much they get bigger."
+
+1. **Semantic:** *mother's advice to not dwell on problems*.
+2. **Latent:** *distress as something talk makes worse*; *a family theory of coping that discourages disclosure*.
+
+**Answer:** the semantic code stays with what was said; the latent code names the assumption underneath it.
+:::
+
+## What is a theme?
+
+Braun and Clarke distinguish a **topic summary**, a domain the data talked about ("Family," "Barriers"), from a **theme**: a pattern of **shared meaning** united by a **central organizing concept** ("Help-seeking as a test of loyalty"). Topic summaries often come straight from interview questions; themes are claims.
+
+::: {.box .mistake}
+"Three themes emerged" hides the researcher's work, and a theme called "Barriers" is a topic summary. Say themes were generated, and name each with its central organizing concept.
+:::
+
+::: {.box .worked}
+**Problem.** Turn the topic summary "Family" into a theme.
+
+1. Ask what students shared about family, at the level of meaning: they protected parents from worry and kept problems inside the family.
+2. Find the central organizing concept: help-seeking was weighed against loyalty.
+3. Name it as a claim.
+
+**Answer:** "Help-seeking as a test of loyalty," defined as students' framing of getting help as a potential betrayal of family privacy and of parents already under strain.
+:::
+
+## Prevalence is not importance
+
+How often a theme appears doesn't decide whether it matters. A theme mentioned by a few students can be central to the research question; a common one can be trivial. R can show prevalence, but interpretation decides what to report.
+
+```{r prev}
+seg %>% group_by(category) %>% summarise(students = n_distinct(id), segments = n()) %>% arrange(desc(students))
+```
+
+::: {.box .worked}
+**Problem.** "Bridge adults" appears in fewer interviews than "Coping on my own." Does that make it less important?
+
+1. Prevalence describes how widely a theme appears, not its role in answering the question.
+2. Earlier analysis (Chapter 3.2) linked bridge adults to actually seeking help, which makes it central to the research question.
+3. Report prevalence honestly ("15 of 18 students") and explain the theme's significance.
+
+**Answer:** no; its importance comes from what it explains, not how often it's mentioned.
+:::
+
+## The intercoder agreement debate
+
+Should qualitative coding be checked by having two people code the same data and computing agreement?
+
+- **For:** agreement statistics increase transparency and are expected in some fields, especially with codebook and coding-reliability approaches (O'Connor & Joffe, 2020).
+- **Against:** in reflexive, interpretive analysis, coding isn't meant to be reproducible by another person; agreement measures imply an objectivist epistemology (Braun & Clarke, 2021; Smith & McGannon, 2018).
+- **A middle path:** use multiple analysts for dialogue, to expand and challenge interpretations (critical friends, consensus coding), rather than to prove accuracy.
+
+::: {.box .worked}
+**Problem.** A manuscript reports "reflexive thematic analysis (Braun & Clarke, 2006), two coders, κ = .85, data saturation at 12 interviews." What's wrong, and what should it say?
+
+1. Kappa implies a correct coding, which contradicts reflexive TA's assumptions.
+2. Saturation is also inconsistent with reflexive TA (Braun & Clarke, 2021).
+3. Citing only the 2006 paper misses the authors' later clarifications.
+4. Fix: either reframe consistently as codebook or coding-reliability TA, or keep reflexive TA, remove kappa and saturation, describe reflexive practices, and justify sample size with information power.
+
+**Answer:** align the quality practices with the type of TA claimed.
+:::
+
+## Beyond thematic analysis
+
+| Approach | Analyzes | Typical use |
+|---|---|---|
+| Qualitative content analysis | manifest and latent content; conventional, directed or summative (Hsieh & Shannon, 2005) | documents, open-ended responses |
+| Framework / matrix analysis | cases × themes in a chart | applied policy, team projects |
+| Grounded theory coding | processes, toward a theory (Chapter 5.4) | theory-building |
+| IPA | lived experience, idiographically (Chapter 5.5) | small homogeneous samples |
+| Narrative analysis | whole stories (Chapter 5.6) | life stories, testimonios |
+| Discourse analysis | how language builds identities, relationships and power | policy, classroom talk |
+| Conversation analysis | the sequential organization of talk | recorded natural talk |
+| Situational analysis | human and nonhuman elements and discourses in a situation | postmodern grounded theory |
+| Thinking with theory | reading data and theory through each other | post-qualitative inquiry (Chapter 5.12) |
+
+::: {.box .remember}
+Themes are made, not found. Say which kind of thematic analysis you're doing, name each theme by its central organizing concept, and keep your quality practices consistent with your assumptions.
+:::
+
+::: {.box .yourturn}
+State your analytic orientation, build one theme with a central organizing concept, and sketch a thematic map.
+
+<a class="simlink" href="../lessons/5-8-thematic-analysis.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Thematic analysis is a family: coding reliability, codebook and reflexive approaches rest on different assumptions.
+- Reflexive TA moves recursively through six phases; state your analytic orientation.
+- A theme is a pattern of shared meaning with a central organizing concept, not a topic summary.
+- Prevalence isn't importance; report it honestly and explain significance.
+- Intercoder agreement fits coding-reliability approaches, not reflexive ones; dialogue among analysts is the reflexive alternative.
+- Other approaches include content, framework, discourse, conversation, narrative and situational analysis.
+
+**Read more.** Braun, V., & Clarke, V. (2006), *Qualitative Research in Psychology, 3*(2), 77–101; Braun, V., & Clarke, V. (2022), *Thematic analysis: A practical guide*; O'Connor, C., & Joffe, H. (2020), *International Journal of Qualitative Methods, 19*; Hsieh, H.-F., & Shannon, S. E. (2005), *Qualitative Health Research, 15*(9), 1277–1288.

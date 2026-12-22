@@ -1,0 +1,147 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+What can you learn by watching that you can't learn by asking?
+
+Students tell you they'd "totally go" to the wellness center if they needed to. Then you spend a week watching its doorway at lunch. Students walk past in pairs, glance in, and keep walking. A boy stands in the doorway for a minute, looks at the counselor, and leaves. The sign-in tablet sits right where everyone can see it. None of this came up in interviews.
+
+This chapter explains when observation is the right method, what to observe, how your role as observer shapes what you see, and how to write field notes that you can analyze later.
+
+## Why observe?
+
+Interviews tell you what people **say** they do. Observation shows you what **happens**, firsthand and in the natural setting. Observation is especially useful when:
+
+- you want a firsthand account rather than a secondhand report;
+- people can't or won't describe something (it's routine, it's sensitive, or they haven't noticed it);
+- you need context for interviews;
+- you want to triangulate what people tell you (Chapter 3.3);
+- you want incidents to ask about later ("I noticed most students don't sign in. What's that about?").
+
+::: {.box .worked}
+**Problem.** Interviews suggest students avoid the wellness center because of stigma. What could observation add?
+
+1. **Behavior:** how many students enter, hover or pass by, and when.
+2. **Setting:** where the sign-in tablet is, who can see the door, what the room looks like.
+3. **Interaction:** how the counselor greets students, in which language.
+4. **Leads:** incidents to bring back to interviews.
+
+**Answer:** observation shows how stigma plays out in the physical and social setting, and suggests concrete barriers (like visible sign-in) that students may not mention.
+:::
+
+## What to observe
+
+What you observe depends on your purpose, but a checklist keeps you systematic.
+
+| Element | Questions to ask |
+|---|---|
+| **Physical setting** | What's the space like? What objects, signs and technologies are there? |
+| **Participants** | Who's here? How many? What roles? Who's missing? |
+| **Activities and interactions** | What happens? In what sequence? Who interacts with whom? |
+| **Conversation** | What's said, in which language, by whom? What silences are there? |
+| **Subtle factors** | Informal and unplanned activities, symbolic meanings, nonverbal communication, and what does *not* happen |
+| **Your own behavior** | How is your presence affecting the scene? |
+
+::: {.box .worked}
+**Problem.** Using the checklist, list one observation for each element in a 30-minute lunch observation of the wellness center.
+
+1. **Setting:** English poster about "naming your feelings"; sign-in tablet at the door.
+2. **Participants:** one counselor; three girls together; one boy at the door.
+3. **Activities:** girls sit without signing in; boy leaves after a minute.
+4. **Conversation:** counselor speaks English; a girl answers "estamos bien."
+5. **Subtle factors:** nobody signs in; the boy doesn't enter.
+6. **Your behavior:** you sat near the door; the boy may have seen you.
+
+**Answer:** one concrete, low-inference observation per element.
+:::
+
+## The observer's role
+
+An observer is never invisible. Gold (1958) described four stances, which Merriam discusses.
+
+```{r stance, hide=TRUE, fig.height=2.9, fig.cap="Observer stances, from full participation to observation only. Each trades access against influence."}
+spectrum(c("Complete participant", "Participant as observer", "Observer as participant", "Complete observer"), "insider, role hidden", "outsider, unseen",
+         notes = c("deep access; deception risk", "known role; participation first", "known role; observation first", "little influence; little meaning"), col = orange)
+```
+
+| Stance | What it means | Tradeoff |
+|---|---|---|
+| **Complete participant** | a member whose research role is concealed | insider access, but deception and over-closeness |
+| **Participant as observer** | research role known; participation comes first | rich access and trust, but hard to record and easy to influence |
+| **Observer as participant** | research role known; observation comes first | the most common stance; the group controls what you see |
+| **Complete observer** | unseen or ignored, e.g., in a public space | little influence, but little insider meaning |
+
+::: {.box .worked}
+**Problem.** You volunteer at the wellness center's lunch hours every week, and staff and students know you're studying it. Which stance is this, and what's one risk?
+
+1. Your research role is known and you participate actively: **participant as observer**.
+2. **Risk:** while helping, you may influence what happens (for example, encouraging students to sign in) and have less time to record.
+3. **Mitigation:** write field notes immediately after, and note your own actions as data.
+
+**Answer:** participant as observer; watch for your influence and record it.
+:::
+
+::: {.box .sim}
+Slide across the four observer stances and read the tradeoffs of each in the wellness center.
+
+<a class="simlink" href="../lessons/2-3-observation.html#mainsim">Open the simulation: Observer stance →</a>
+:::
+
+## Writing field notes
+
+In the field, you'll usually take brief **jottings**: key words, phrases, times and a quick sketch. The same day, you expand them into full **field notes**. Good field notes:
+
+- start with the date, time, place, who's present and your role;
+- describe the setting concretely, often with a diagram;
+- record talk as close to verbatim as possible, using quotation marks only for exact words;
+- describe actions in **low-inference** language ("turned away and looked at her phone," not "seemed bored");
+- keep your interpretations, feelings and hunches separate, marked as **observer comments (OC)**.
+
+Separating description from interpretation is what makes field notes analyzable later.
+
+::: {.box .mistake}
+"The counselor seemed annoyed" is an interpretation, not a description. Write what you saw ("sighed and turned back to her laptop") and put the interpretation in an OC.
+:::
+
+::: {.box .worked}
+**Problem.** Rewrite this field note so description and interpretation are separate: "The boy was too scared to come in because the counselor looked unfriendly."
+
+1. **Description:** "12:15. A boy stands in the doorway for about one minute, looks toward the counselor eating lunch at the back table, then walks away without entering."
+2. **Observer comment:** "OC: Was he afraid of being seen, unsure he was allowed in, or put off by something? Ask students what makes someone come in versus stand at the door."
+
+**Answer:** describe what happened in low-inference terms; move "scared" and "unfriendly" into an OC as questions to follow up.
+:::
+
+## Combining observation and interviews
+
+Observation and interviews strengthen each other. Observed incidents become interview prompts; interview accounts tell you what to watch for. When they disagree (students say they'd go, but no one goes), the discrepancy is often a finding in itself.
+
+::: {.box .worked}
+**Problem.** In interviews, 12 of 15 students say they'd use the wellness center "if needed." In 10 lunch observations, 4 students entered in total. How do you treat this difference?
+
+1. Don't decide that one source is "true."
+2. Treat the discrepancy as data: what makes intention and action diverge?
+3. Bring the observation into later interviews ("Most students don't go in at lunch. What do you think makes it hard?").
+
+**Answer:** the gap between what students say and what they do becomes a question to investigate, and possibly a key finding.
+:::
+
+::: {.box .remember}
+Describe what you see in plain, low-inference language, and keep your interpretations separate, marked OC.
+:::
+
+::: {.box .yourturn}
+Write field notes on a lunchtime scene, separating description from observer comments, and plan follow-up interview questions.
+
+<a class="simlink" href="../lessons/2-3-observation.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Observation gives a firsthand account in the natural setting; use it when people can't or won't describe something, for context, for triangulation and for leads.
+- Observe the setting, participants, activities and interactions, conversation, subtle factors (including what doesn't happen) and your own behavior.
+- Observer stances run from complete participant to complete observer, trading access against influence.
+- Write full field notes the same day, separating low-inference description from observer comments.
+- Discrepancies between what people say and what they do are data.
+
+**Read more.** Merriam (2009), Chapter 6, "Being a careful observer"; Emerson, R. M., Fretz, R. I., & Shaw, L. L. (2011), *Writing ethnographic fieldnotes* (2nd ed.); Spradley, J. P. (1980), *Participant observation*.

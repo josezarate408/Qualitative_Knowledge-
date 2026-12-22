@@ -1,0 +1,149 @@
+```{r setup, include=FALSE}
+source(Sys.getenv("QK_HELPERS"))
+```
+
+Why do some interviews produce rich stories while others produce "yeah," "I guess" and "it was fine"?
+
+A new researcher's first interview lasted nine minutes. Her questions were "Did the unit help you?", "Don't you think stigma stops people?" and "How was your counselor and would you go back and did your parents know?" Her participant answered "Yeah," "I guess" and "It was fine." The participant wasn't the problem. The questions were.
+
+This chapter explains when to interview, how structured an interview should be, which kinds of questions open people up, which kinds shut them down, and how to order questions.
+
+## What interviews are for
+
+An interview is a conversation with a purpose. You interview when you **can't observe** what you want to know: feelings, interpretations, past events, decisions, how people make sense of their world. In applied fields, interviews are the most common source of qualitative data and sometimes the only one.
+
+A good interview feels like a conversation to the participant but is carefully designed by the researcher. Everything depends on the questions: their wording, their order and how you follow up.
+
+::: {.box .worked}
+**Problem.** For each piece of information, decide whether you'd interview or observe: (a) how often students enter the wellness center at lunch; (b) what a student felt the first time she considered going; (c) how the counselor greets students.
+
+1. (a) is visible behavior: **observe** (and count).
+2. (b) is an inner experience in the past: **interview**.
+3. (c) is visible interaction: **observe**, then perhaps interview the counselor about intentions.
+
+**Answer:** observe (a) and (c); interview for (b).
+:::
+
+## How structured should an interview be?
+
+Interviews sit on a continuum of structure.
+
+```{r structure, hide=TRUE, fig.height=2.9, fig.cap="The continuum of interview structure. Most qualitative interviews are semistructured."}
+spectrum(c("Highly structured", "Semistructured", "Unstructured"), "fixed wording and order", "conversational, exploratory",
+         notes = c("an oral survey", "guide of open questions; flexible order", "follows the participant"))
+```
+
+| Highly structured | Semistructured | Unstructured |
+|---|---|---|
+| Fixed wording and order; essentially an oral survey. Useful for demographics; limits access to participants' own perspectives. | A guide of open questions and topics, with flexible wording and order. Some specific information is wanted from everyone. **The most common qualitative format.** | Conversational and exploratory. Used when you don't yet know enough to ask good questions; often part of fieldwork. |
+
+A **focus group** is a group interview with people who share knowledge of a topic. The data are constructed in the group's interaction, which is both its strength and its limit (Chapter 5.7).
+
+::: {.box .worked}
+**Problem.** Choose a structure: (a) collecting each student's age, grade and home languages; (b) the main Puentes interviews about meaning and help-seeking; (c) a first visit to a youth group you know nothing about.
+
+1. (a) Same factual items from everyone: **highly structured** (a short form).
+2. (b) Some topics for everyone, plus room to follow each student: **semistructured**.
+3. (c) You don't yet know what to ask: **unstructured**.
+
+**Answer:** structured, semistructured, unstructured.
+:::
+
+## Kinds of questions that open people up
+
+The key to good data is asking good questions in language familiar to participants. Patton's classic types include questions about **experience and behavior**, **opinions and values**, **feelings**, **knowledge**, **sensory** experience and **background**. Four further types, described by Strauss and colleagues and highlighted by Merriam, are especially productive.
+
+| Type | What it does | Puentes example |
+|---|---|---|
+| **Hypothetical** | asks what someone might do or what something might be like | Suppose your cousin hadn't slept for weeks. What would you do? |
+| **Devil's advocate** | presents a controversial view as someone else's | Some people say therapy is only for people who are "locos." What would you say to them? |
+| **Ideal position** | asks for an ideal, which reveals both opinions and information | What would the perfect place to get help at school look like? |
+| **Interpretive** | offers a tentative interpretation to check | So telling your mom feels like adding to her worries? |
+
+Devil's advocate questions let participants respond to a sensitive view without owning it. Interpretive questions check your understanding in the moment, but use them only after the participant has raised the idea.
+
+::: {.box .worked}
+**Problem.** Write a hypothetical, an ideal-position and a devil's advocate question for the Puentes study.
+
+1. **Hypothetical:** "Imagine a friend told you she'd been crying in the bathroom every day. What would you do?"
+2. **Ideal position:** "If you could design how students get help at this school, what would it look like?"
+3. **Devil's advocate:** "Some people say talking to a counselor is airing your family's business. How would you respond?"
+
+**Answer:** three questions that explore sensitive views from a safe distance.
+:::
+
+## Questions to avoid
+
+| Problem | Example | Fix |
+|---|---|---|
+| **Multiple** questions | "How was the counselor, and how did your parents react, and would you go back?" | Ask one at a time. |
+| **Leading** questions | "What problems did stigma cause you?" | "What, if anything, made it harder to get help?" |
+| **Yes/no** questions | "Did the unit help?" | "What, if anything, from the unit has stayed with you?" |
+| **Jargon** | "How would you characterize your help-seeking self-efficacy?" | "If a friend were struggling, how sure would you feel about what to do?" |
+
+"Why" questions can also sound accusatory and invite speculation about causes; "What led you to…?" is usually gentler.
+
+::: {.box .mistake}
+Leading questions are easy to write without noticing because they contain your own hypothesis. Read each question and ask: does it assume the answer?
+:::
+
+::: {.box .worked}
+**Problem.** Diagnose and fix: "Why didn't you tell anyone, and don't you think that was unhealthy?"
+
+1. It's a **multiple** question (two in one).
+2. "Why didn't you…" can sound **accusatory**.
+3. "Don't you think that was unhealthy?" is **leading** and judgmental.
+4. Rewrite as one open, neutral question.
+
+**Answer:** "What went through your mind when you were deciding whether to tell someone?"
+:::
+
+::: {.box .sim}
+Diagnose six questions as good open questions or as leading, multiple, yes/no or jargon-heavy.
+
+<a class="simlink" href="../lessons/2-1-interview-questions.html#mainsim">Open the simulation: Question doctor →</a>
+:::
+
+## Ordering questions
+
+Question order matters as much as wording. A common pattern moves from easy to sensitive and from concrete to abstract.
+
+1. **Warm-up:** easy and descriptive ("Tell me about a typical school day").
+2. **Experience and behavior:** concrete events ("Tell me about the last time…").
+3. **Meaning and feeling**, once trust is built.
+4. **Hypothetical, devil's advocate and ideal-position** questions to explore sensitive views at a distance.
+5. **Interpretive** questions to check understanding.
+6. **Closing:** "Is there anything I didn't ask that I should know?"
+7. **Background** questions at the end or on a short form.
+
+::: {.box .worked}
+**Problem.** Put these in a good order: (a) "What languages do you speak at home?" (b) "Tell me about a typical day." (c) "What does 'getting help' mean in your family?" (d) "Is there anything else I should know?" (e) "Tell me about the last time you felt stressed."
+
+1. Start easy and concrete: (b).
+2. A specific experience: (e).
+3. Meaning, once trust is built: (c).
+4. Closing: (d).
+5. Background at the end: (a).
+
+**Answer:** b, e, c, d, a.
+:::
+
+::: {.box .remember}
+Ask open questions about concrete experiences, in the participant's language, one at a time, and move from easy to sensitive.
+:::
+
+::: {.box .yourturn}
+Rewrite three weak questions and draft a devil's advocate question for your own study.
+
+<a class="simlink" href="../lessons/2-1-interview-questions.html#doit">Open the exercise →</a>
+:::
+
+## Summary
+
+- Interview when you can't observe what you want to know: feelings, interpretations, past events and decisions.
+- Structure runs from highly structured to semistructured (most common) to unstructured.
+- Useful question types include experience, opinion, feeling, knowledge, sensory, background, hypothetical, devil's advocate, ideal-position and interpretive.
+- Avoid multiple, leading, yes/no and jargon-heavy questions; prefer "What led you to…" over "Why".
+- Order questions from easy and concrete to sensitive and reflective; close with an open invitation.
+
+**Read more.** Merriam (2009), Chapter 5, "Conducting effective interviews"; Brinkmann, S., & Kvale, S. (2015), *InterViews* (3rd ed.); Patton (2015), Chapter 7.

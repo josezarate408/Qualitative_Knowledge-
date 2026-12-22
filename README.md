@@ -1,21 +1,30 @@
 # Learn Qualitative Research by Doing
 
-An interactive textbook in 28 chapters that takes you from beginner to advanced understanding of qualitative research.
+An interactive textbook in 28 chapters that takes you from first principles to advanced understanding of qualitative research: designing, conducting, analyzing and writing it up. It is a sibling of the *Learn Statistics* and *Learn Psychometrics by Doing* sites and works the same way.
 
-- **Parts 1–4 (chapters 1.1–4.2)** follow Merriam's guide: designing a study, collecting data, analyzing it and writing it up.
-- **Part 5 (chapters 5.1–5.13)** goes further, through the whole research process in order: epistemology, theoretical perspectives, methodologies (grounded theory, phenomenology, narrative, critical and participatory approaches), methods, analysis, reflexivity, representation, mixed methods and current trends in education. It ends by putting everything together into a coherent study.
+| Part | Chapters | Topics |
+|---|---|---|
+| 1. The design of qualitative research | 1.1–1.5 | What qualitative research is, types of qualitative research, case study, problem and theoretical framework, sampling and saturation |
+| 2. Collecting qualitative data | 2.1–2.4 | Interview questions, the interview guide and conducting interviews, observation and field notes, documents and artifacts |
+| 3. Analyzing and reporting | 3.1–3.4 | Coding and categories, from categories to theory, validity, reliability and trustworthiness, ethics |
+| 4. Writing it up | 4.1–4.2 | Writing the qualitative report, the methodology section |
+| 5. The research process in depth | 5.1–5.13 | Epistemology and ontology, theoretical perspectives, choosing a methodology, grounded theory, phenomenology, narrative, critical and participatory approaches, methods beyond the interview, thematic analysis, reflexivity, representation and arts-based inquiry, mixed methods, current trends in education, and putting it all together in a coherent study |
 
-Each chapter reads like a book chapter: learning goals, an opening case, numbered sections marked *Foundations*, *Core* and *Going further*, simulations embedded where each idea is taught, an exercise on the running *Puentes* case study, a summary, key terms, a practice simulation, review questions, questions to think with, a write-to-learn prompt, and further reading.
+Each chapter is laid out like the companion books (a Jupyter Book–style interface): plain-English explanations, numbered sections, figures made with R, live R code with its real output where data are analyzed, a **worked example in every section**, "Watch out" and "Remember" boxes, links to **simulations** where you learn by doing, an "Apply it to your study" exercise, a summary with further reading, a memory check, a quiz ("Test yourself") and, in data chapters, "Code it yourself" challenges that run R in the browser with [webR](https://docs.r-wasm.org/webr/latest/). Parts 1–4 follow the structure of Sharan Merriam's *Qualitative Research: A Guide to Design and Implementation* (2009); Part 5 goes beyond it.
 
-Simulations include a sorting lab, decision scenarios, an observer-stance explorer, a branching interview simulator, a saturation simulator, a coding lab with exportable codebook, a write-and-compare activity, and a study-alignment builder.
+## Files
 
-- Home page: `index.html`
-- Chapters: `lessons/` (each loads `assets/lesson.js`, `assets/lesson.css`, `assets/shell.js`)
-- Case study: `case-study.html`; notebook: `notebook.html` (exports Markdown; backup/restore JSON)
+- Home page: `index.html`; chapters: `chapters/`; figures: `figures/`; search index: `search.json`
+- Chapter sources: `book/src/*.Rmd` (text, R code, worked examples), `book/src/*.extra.yml` (key terms, memory check, quiz) and `book/src/*.challenges.yml` (code challenges); shared R helpers in `book/src/_helpers.R`
+- Build: `python3 book/make_extras.py && python3 book/build.py` (all chapters) or `python3 book/build.py 3.1` (one chapter). Needs R with knitr, ggplot2, dplyr and tidyr, plus pandoc and Node (KaTeX in `book/node_modules`; run `npm install` in `book/`).
+- Interactive lessons with the simulations: `lessons/` (linked from every chapter)
+- Case study: `case-study.html`; research notebook: `notebook.html` (exports Markdown; backup/restore JSON)
+- Practice data: `data/puentes_students.csv` and `data/puentes_segments.csv` (simulated with `data/make_data.R`; run `Rscript data/make_data.R` from the repository root to regenerate)
 
-Progress is stored in the browser under keys starting with `qk-`, separate from the statistics site.
+Progress is stored in the browser under keys starting with `qk-`, separate from the other sites.
 
-Parts 1–4 are organized around Merriam, S. B. (2009), *Qualitative Research: A Guide to Design and Implementation* (3rd ed.), Jossey-Bass. All chapter text, cases and data are original; the book itself is not included.
+All chapter text, the Puentes study and its data are original and invented for teaching. Book references are cited, not reproduced.
 
 ## Publish with GitHub Pages
-Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)`.
+
+Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)`. The site is at `https://josezarate408.github.io/Qualitative_Knowledge-/`.
